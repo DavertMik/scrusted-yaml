@@ -89,7 +89,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 
 /* Laravel for Rust panel */
 .promo{background:#F53003;color:#fff;border-radius:22px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin:clamp(16px,2vw,32px) 0}
-.promo h2{font-size:clamp(30px,3.4vw,46px);font-weight:800;letter-spacing:-.03em}
+.promo h2{font-size:clamp(28px,2.8vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
 .promo-lead{font-size:clamp(18px,1.4vw,21px);line-height:1.5;margin:16px 0 0;color:#fff;opacity:.95;max-width:46ch}
 .promo ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
 .promo li{font-size:18px;line-height:1.5;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
@@ -206,14 +206,14 @@ body.lock{overflow:hidden}
 
 <section class="promo" id="laravel" aria-labelledby="laravel-h">
   <div>
-    <h2 id="laravel-h">Made for Laravel for Rust</h2>
-    <p class="promo-lead">Laravel for Rust gives you the routes, middleware, policies, notifications and workflows. Scrusted-yaml keeps the decisions inside them in files you can read and change.</p>
-    <div class="promo-links"><a class="btn-light" href="https://laravel.com/rust/docs">Laravel for Rust docs</a><a class="btn-line" href="https://github.com/DavertMik/scrusted-yaml#readme">Get started</a></div>
+    <h2 id="laravel-h">Laravel Rust compiles your app. Scrusted-yaml keeps the rules editable.</h2>
+    <p class="promo-lead">In Laravel Rust, agents write the code and the compiler checks it. So a free-plan limit, a discount or who may publish a post ends up compiled too, and changing it takes a rebuild and a deploy. Keep those parts in YAML: your app reads them as typed structs and picks up an edit without a restart.</p>
+    <div class="promo-links"><a class="btn-light" href="https://github.com/DavertMik/scrusted-yaml#readme">Get started</a><a class="btn-line" href="https://laravel.com/rust">Laravel Rust</a></div>
   </div>
   <ul>
-    <li><b>Configurable.</b> Change a limit, a permission or a price in YAML. No rebuild, no deploy.</li>
-    <li><b>Visible.</b> Business logic is a file your team reads, not code an agent wrote and buried in a handler.</li>
-    <li><b>Safe.</b> A change goes live only after it validates, its tests pass and it still fits your Rust types.</li>
+    <li><b>Like config/ in Laravel PHP</b>You edited a config file and refreshed the page. Rule files bring that back in Rust, for conditions and formulas as well as values.</li>
+    <li><b>Not buried in agent code</b>The agent writes the handlers, policies and jobs. The decisions inside them stay in a file you read and own.</li>
+    <li><b>Checked like Rust</b>An edit goes live only after it validates, its tests pass and it still fits your struct. Otherwise the running version stays.</li>
   </ul>
 </section>
 
