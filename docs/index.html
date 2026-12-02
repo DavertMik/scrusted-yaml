@@ -103,6 +103,28 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .btn-line{color:#fff;border:1.5px solid rgba(255,255,255,.7)}
 .promo a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
+
+/* GitHub button */
+.gh{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px;border:1px solid var(--edge);border-radius:9px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.gh:hover{border-color:var(--muted)}
+.gh svg{width:17px;height:17px}
+.gh-count{display:inline-flex;align-items:center;gap:4px;padding-left:9px;margin-left:2px;border-left:1px solid var(--edge);font:500 14px "Fira Code",monospace}
+.gh-count svg{width:14px;height:14px;color:#e3a008}
+.gh-count[hidden]{display:none}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skill{border:1px solid var(--edge);border-radius:16px;padding:22px;background:var(--ground)}
+.skill code{display:block;font-size:17px;font-weight:600;margin:14px 0 6px;color:var(--ink)}
+.skill p{margin:0;font-size:17px;color:var(--muted)}
+.skill p code{display:inline;font-size:.86em;font-weight:400;margin:0}
+.skill .ico{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--red);color:#fff}
+.skill .ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cmds{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:20px}
+.cmd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cmd code{font-size:16px;background:var(--code-bg);color:var(--code-ink);padding:10px 16px;border-radius:9px}
+.cmd code::before{content:"$ ";color:#8f8a83}
+.cmd span{color:var(--muted);font-size:16px}
+
 /* cases */
 .case{padding:clamp(40px,4vw,64px) 0 8px}
 .case+.case{border-top:1px solid var(--edge)}
@@ -167,7 +189,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px}
 body.lock{overflow:hidden}
 .case.fs{position:fixed;inset:0;z-index:50;margin:0;border:0;background:var(--bg);overflow:auto;padding:20px clamp(12px,2vw,28px) 32px}
 @media(max-width:1100px){.hero,.why,.reload,.promo{grid-template-columns:minmax(0,1fr)}.tools .ghost{display:none}}
-@media(max-width:900px){.cmp{grid-template-columns:minmax(0,1fr);gap:12px}.gut{display:none}.sm,.two{grid-template-columns:minmax(0,1fr)}.scroll{display:none}}
+@media(max-width:900px){.skills{grid-template-columns:minmax(0,1fr)}.gh>span:first-of-type{display:none}.cmp{grid-template-columns:minmax(0,1fr);gap:12px}.gut{display:none}.sm,.two{grid-template-columns:minmax(0,1fr)}.scroll{display:none}}
 @media(max-width:600px){body{font-size:16px}.steps{gap:3px}.step{font-size:12px;padding:8px 2px}.step small{display:none}table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);color:var(--muted);flex:none}}
 @media(prefers-reduced-motion:reduce){.cmp .pane,.step,.gut::before,.seam summary::before{transition:none}}
 </style>
@@ -179,7 +201,8 @@ body.lock{overflow:hidden}
   <a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l8-3 8 3v12l-8 3-8-3z"/><path d="M4 6l8 3 8-3M12 9v12"/></svg>Scrusted-yaml</a>
   <nav class="scroll" id="toc" aria-label="Sections"></nav>
   <div class="tools">
-    <div class="size" role="group" aria-label="Code text size"><button id="fs-dn" aria-label="Smaller code">A−</button><output id="fs-v" aria-live="polite">17</output><button id="fs-up" aria-label="Larger code">A+</button></div>
+    <a class="gh" href="https://github.com/DavertMik/scrusted-yaml" aria-label="Star Scrusted-yaml on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Star</span><span class="gh-count" id="gh-stars" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 01.67.42l1.88 3.81 4.2.61a.75.75 0 01.42 1.28l-3.04 2.96.72 4.19a.75.75 0 01-1.09.79L8 12.33l-3.76 1.98a.75.75 0 01-1.09-.79l.72-4.19L.83 6.37a.75.75 0 01.42-1.28l4.2-.61L7.33.67A.75.75 0 018 .25z"/></svg><b></b></span></a>
+      <div class="size" role="group" aria-label="Code text size"><button id="fs-dn" aria-label="Smaller code">A−</button><output id="fs-v" aria-live="polite">17</output><button id="fs-up" aria-label="Larger code">A+</button></div>
     <button class="ghost" id="cols-reset" title="Drag the bars between columns to resize them">Equal columns</button>
   </div>
 </div></header>
@@ -222,6 +245,20 @@ body.lock{overflow:hidden}
 </section>
 
 <div id="cases"></div>
+
+<section class="case" id="skills" aria-labelledby="skills-h">
+  <h2 id="skills-h">Skills for coding agents</h2>
+  <p class="live">Teach Claude Code, Codex or OpenCode to write rule files, move Rust logic into them, and build an editor for them.</p>
+  <div class="skills">
+    <div class="skill"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg></span><code>scrusted-yaml</code><p>Writes rule files the validator accepts, and reads them into Rust structs.</p></div>
+    <div class="skill"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h11M11 3l4 4-4 4M20 17H9M13 13l-4 4 4 4"/></svg></span><code>scrusted-yaml-convert</code><p>Moves a <code>match</code> out of Rust into YAML, with a test that proves nothing changed.</p></div>
+    <div class="skill"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span><code>scrusted-yaml-ui</code><p>Builds an admin page that edits rules on the live server, with rollback.</p></div>
+  </div>
+  <div class="cmds">
+    <div class="cmd"><code>scrusted-yaml skill --install</code><span>into this project</span></div>
+    <div class="cmd"><code>scrusted-yaml skill --install global</code><span>into your home directory</span></div>
+  </div>
+</section>
 
 <section class="case" id="guarantees" aria-labelledby="g-h">
   <h2 id="g-h">What live reload guarantees</h2>
@@ -929,7 +966,7 @@ fn shared_props(request: &Request) -> laravel::Result<Navigation> {
 
 const NAV={'rate-limits':'Rate limits',validation:'Validation',notifications:'Notifications',authorization:'Authorization',workflows:'Workflows','order-states':'Order states',pricing:'Pricing',navigation:'Navigation UI'};
 const COLS=[['rust','Rust today'],['yaml','Rules'],['after','Rules applied in Rust with Scrusted-yaml']];
-document.getElementById('toc').innerHTML='<a href="#laravel">Laravel</a>'+cases.map(c=>'<a href="#'+c.id+'">'+NAV[c.id]+'</a>').join('')+'<a href="#guarantees">Guarantees</a>';
+document.getElementById('toc').innerHTML='<a href="#laravel">Laravel</a>'+cases.map(c=>'<a href="#'+c.id+'">'+NAV[c.id]+'</a>').join('')+'<a href="#skills">Skills</a><a href="#guarantees">Guarantees</a>';
 const pane=(c,k,label)=>{
   const file=k==='yaml'?(c.yaml.match(/^# (\S+)/)||[,''])[1]:'';
   return '<div class="pane'+(k==='yaml'?' sel':'')+'" data-col="'+k+'" tabindex="0" aria-current="'+(k==='yaml')+'"><header><span class="lbl">'+label+'</span>'+(file?'<span class="file">'+esc(file)+'</span>':'')+'<button data-copy="'+c.id+'" data-k="'+k+'">Copy</button></header><pre>'+lines(hl(k==='yaml'?'yaml':'rust',c[k]))+'</pre></div>';
@@ -1048,6 +1085,13 @@ if(smEl){
   smEl.addEventListener('change',()=>{sm.last=null;drawSm()});
   drawSm();
 }
+
+/* ---------- GitHub stars: shown only when GitHub answers ---------- */
+fetch('https://api.github.com/repos/DavertMik/scrusted-yaml').then(r=>r.ok?r.json():null).then(d=>{
+  if(!d||typeof d.stargazers_count!=='number')return;
+  const el=document.getElementById('gh-stars');el.querySelector('b').textContent=d.stargazers_count.toLocaleString('en');el.hidden=false;
+  el.closest('a').setAttribute('aria-label','Star Scrusted-yaml on GitHub, '+d.stargazers_count+' stars');
+}).catch(()=>{});
 
 /* ---------- guarantees ---------- */
 document.getElementById('setup').innerHTML=lines(hlRust(R`// Cargo.toml: scrusted-yaml = { version = "0.1", features = ["live"] }
