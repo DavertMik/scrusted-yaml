@@ -1,28 +1,131 @@
 # Scrusted-yaml
 
-Business rules in YAML files, computed in Rust, changed while the server runs.
+[![CI](https://github.com/DavertMik/scrusted-yaml/actions/workflows/ci.yml/badge.svg)](https://github.com/DavertMik/scrusted-yaml/actions/workflows/ci.yml)
 
-Scrusted-yaml validates, loads and resolves **scripted-yaml** files: YAML where a
-key ending in `!` holds a formula, text holds `{{ }}`, and a few `$` keywords
-declare inputs, conditions, tests and schemas. The same files run in the
-TypeScript library [scripted-yaml](https://github.com/DavertMik/scripted-yaml).
+**Business rules in YAML, computed in Rust, changed while the server runs.**
+
+Rate limits, validation rules, permissions, prices, order states: keep them in
+files you can read and change, and let your Rust application run them.
+
+- **Live reload.** Edit a rule file on a running server. The change goes live only after it validates and its tests pass, in one atomic swap; a broken change is refused and the previous version keeps serving.
+- **Typed results.** A file resolves into your own `serde` structs. A change that no longer fits the struct is refused at reload, not discovered on a request.
+- **Fast.** Formulas are parsed once. Resolving is synchronous, `Send + Sync`, and takes microseconds, so it runs inside a request handler.
+- **Safe to edit.** The validator refuses the formula mistakes that silently give a wrong answer, and evaluation has limits on steps, depth and time.
+- **Same files as [scripted-yaml](https://github.com/DavertMik/scripted-yaml)**, the TypeScript library. One conformance suite of more than 4,000 cases checks that both give the same results.
+- **Self-contained files**, with `$vars` for inputs, `$schema` for structure, `$tests` for examples, and `$extends` for patches and templates (state machines, menus, forms).
+
+## Application code and business rules
+
+**Application code** reads requests, talks to the database and renders pages.
+Along the way it makes decisions: how many requests a free team gets, who may
+publish a post, when an order can ship. Written in Rust, each decision is a
+`match` or an `if` deep in a handler, and changing it means a pull request, a
+build and a deploy.
+
+**Business rules** take those decisions out into a file. The code keeps the
+types, the I/O and the wiring; the file keeps the numbers, the conditions and
+the texts. Someone who does not write Rust can read the file, and change it
+while the server runs.
+
+### Why YAML?
+
+YAML is readable and compact. On top of it, scripted-yaml adds a little:
+
+- formulas in [FEEL](https://www.omg.org/dmn/), the expression language of decision tables: `per_minute!: if vars.plan = "pro" then 600 else 60`
+- `{{ }}` in text: `subject: Invoice #{{ vars.invoice.number }} is paid`
+- `$vars` to declare the inputs a file needs
+- `$schema` (inline) or `$dsl` (shared) to check its structure
+- `$if!`, `$each!`, `$when` to make parts of it conditional
+- functions the application passes in, and ten built-in text functions
+
+## Brief
+
+### Rate limits per plan
+
+The limits live in a middleware. Nobody outside the backend team sees them,
+and raising the free plan's limit takes a deploy:
+
+```rust,ignore
+#[middleware]
+async fn api_limits(request: Request, next: Next) -> Response {
+    let team = request.team();
+    let per_minute = match team.plan {
+        Plan::Free => 60,
+        Plan::Pro => 600,
+        Plan::Enterprise => 3_000,
+    };
+    Throttle::per_minute(per_minute).by(format!("team:{}", team.id)).handle(request, next).await
+}
+```
+
+Write them in a file instead:
 
 ```yaml
-# rate-limits.yml
+# rules/rate-limits.yml
 $vars:
-  plan: { default: free, about: The plan of the team. }
+  plan: { about: The team's plan. }
 
-per_minute!: if vars.plan = "pro" then 600 else 60
-per_day!: if vars.plan = "free" then 1000 else null
-bucket: api-{{ vars.plan }}
+plans:
+  free:
+    per_minute: 60
+  pro:
+    per_minute: 600
+  enterprise:
+    per_minute: 3000
 
-$tests:
-  - about: A pro team gets ten times more
-    vars:
-      plan: pro
-    expect:
-      per_minute: 600
+per_minute!: get value(plans, vars.plan).per_minute
 ```
+
+The middleware reads the version being served now:
+
+```rust,ignore
+#[derive(Deserialize)]
+struct Limits {
+    per_minute: u32,
+}
+
+#[middleware]
+async fn api_limits(request: Request, next: Next) -> Response {
+    let team = request.team();
+    let limits: Limits = SCRUSTED.resolve_as("rate-limits.yml", &vars! { plan: team.plan }, &ResolveOptions::default())?;
+    Throttle::per_minute(limits.per_minute).by(format!("team:{}", team.id)).handle(request, next).await
+}
+```
+
+A free team floods the API during a launch. Lower its limit on the running
+server, and the next request reads the new value:
+
+```diff
+ plans:
+   free:
+-    per_minute: 60
++    per_minute: 30
+```
+
+## Install
+
+```toml
+[dependencies]
+scrusted-yaml = { version = "0.1", features = ["live"] }   # with live reload
+# scrusted-yaml = "0.1"                                    # validate, load, resolve only
+serde = { version = "1", features = ["derive"] }
+```
+
+The command line, to validate and test rule files in CI:
+
+```sh
+cargo install scrusted-yaml-cli
+```
+
+The FEEL evaluator alone is the crate `scrusted-feel`.
+
+### When not to use it
+
+- **Complex logic.** Formulas are for rules a person reads and changes: thresholds, conditions, visibility, prices. Algorithms, I/O and anything async stay in Rust.
+- **Untrusted authors.** A rule file can call the functions and markers your application registers. Let the people who own the rules edit them, not the users of your application.
+- **Static config.** If nothing in a file is computed and nothing changes at runtime, plain `serde` config is simpler.
+
+## Quick start
 
 ```rust
 use scrusted_yaml::{MemoryFiles, ResolveOptions, ScrustedYaml, vars};
@@ -46,31 +149,643 @@ assert_eq!((limits.per_minute, limits.per_day, limits.bucket.as_str()), (600, No
 # Ok::<(), Box<dyn std::error::Error>>(())
 ```
 
-In an application, read the files from a folder with `DiskFiles::new("rules/")`.
+In an application, read the files from a folder with `DiskFiles::new("rules/")`,
+and serve them with live reload (next section).
 
-- **Same files as scripted-yaml.** One conformance suite, generated from
-  scripted-yaml, checks that both give the same results (see [`conformance/`](conformance)).
-- **Safe to edit live.** The parser refuses the formula mistakes that silently
-  give a wrong answer, evaluation has limits, and a change goes live only after
-  it validates and its tests pass.
-- **Fast and shareable.** Formulas are parsed once. Resolving is synchronous,
-  `Send + Sync`, and takes microseconds, so it runs inside a request handler.
+## Live reload
 
-## Install
+This is the reason to use the library on a server. With the feature `live`, the
+files under a folder are loaded at start and watched while the application runs.
 
-```toml
-[dependencies]
-scrusted-yaml = "0.1"                                  # validate, load, resolve
-# scrusted-yaml = { version = "0.1", features = ["live"] }   # and reload while running
+```rust,ignore
+use std::sync::{Arc, LazyLock};
+use scrusted_yaml::{DiskFiles, MarkerOutput, ResolveOptions, ScrustedYaml, live::Live, vars};
+
+pub static SCRUSTED: LazyLock<Live> = LazyLock::new(|| {
+    ScrustedYaml::builder()
+        .files(DiskFiles::new("rules/"))
+        .marker("job", |source| Ok(MarkerOutput::Host(Arc::new(Job::named(source.to_text())))))   // run!job: SendReceipt
+        .strict(true)                             // a warning blocks a change too
+        .run_tests(true)                          // each file's $tests must pass
+        .shape::<Limits>("rate-limits.yml")       // the file must still give a Limits
+        .build()
+        .and_then(|library| library.live())       // loads every file, then watches the folder
+        .expect("rules/ does not load")           // at boot, a bad file stops the app
+});
 ```
 
-The command line:
+When a file changes, it goes through these gates, in order:
 
-```bash
-cargo install scrusted-yaml-cli
+1. **Read** the new text.
+2. **Parse** the YAML and every formula.
+3. **Validate**: names, schema, the refused formula mistakes.
+4. **Dependents**: every file that `$extends`, `$import`s or `$dsl`s it loads again.
+5. **Tests**: the `$tests` of every file in the set pass.
+6. **Shape**: each file registered with `.shape::<T>()` still deserializes into `T`.
+7. **Swap**: the new set is published with one atomic pointer write.
+
+If a gate fails, nothing is published: the previous version keeps serving, and
+the problems, with file and line, go to your listener.
+
+```rust,ignore
+SCRUSTED.on_reload(|event| match event {
+    ReloadEvent::Reloaded { generation, files } => tracing::info!(generation, ?files, "rules reloaded"),
+    ReloadEvent::Refused { files, problems } => tracing::error!(?files, ?problems, "rule change refused"),
+});
 ```
 
-The FEEL evaluator alone is the crate `scrusted-feel`.
+- **No request sees half a change.** `SCRUSTED.snapshot()` gives one generation: a request that reads several files reads them all from the same version, and a request that started on version 6 finishes on 6.
+- **No lock on the request path.** Reading the live version is one atomic load; resolving is in memory.
+- **Admin pages.** `status()` lists each file's live version and its last refused change; `rollback(file)` publishes the previous good version through the same gates; `reload_now()` re-reads everything, for a deploy hook.
+- **Files on disk** are watched, debounced (150 ms by default). **Files in a database**, or any other `impl Files`, are polled with `.poll(Duration::from_secs(5))`; with several servers, each one polls and runs the gates itself.
+
+| Change | Takes effect |
+|---|---|
+| a number, threshold, text, condition | live |
+| an item added to a table or list (a plan, a menu item, a transition) | live, when Rust reads it through a field it already has |
+| a new field your Rust struct must read | deploy: the struct changes |
+| a new marker or host function | deploy: a file can only call what the app passes |
+
+## Examples
+
+The examples use [Laravel for Rust](https://laravel.com/rust/docs): its
+middleware, policies, notifications and workflows. Scrusted-yaml knows no
+framework; the same calls work in an axum or actix handler. Each example shows
+the rule file and the Rust code that reads it, and they are ordered by how much
+a team usually gains from moving the rule out of the code.
+
+All of them read the live library from the section above, `SCRUSTED`.
+
+### 1. Rate limits per plan and route
+
+The full version of the brief above: limits per plan, a smaller share for
+expensive routes, and no daily cap for enterprise.
+
+```yaml
+# rules/rate-limits.yml
+$vars:
+  plan: { about: The team's plan. }
+  route: { optional: true, about: The route group. }
+
+plans:
+  free:
+    per_minute: 60
+    per_day: 1000
+  pro:
+    per_minute: 600
+    per_day: 50000
+  enterprise:
+    per_minute: 3000
+    per_day: null
+
+routes:
+  uploads:
+    share: 6
+  search:
+    share: 2
+
+limit!: get value(plans, vars.plan)
+route_rule!: |
+  if vars.route = null then null
+  else get value(routes, vars.route)
+
+per_minute!: |
+  if route_rule = null then limit.per_minute
+  else floor(limit.per_minute / route_rule.share)
+per_day!: limit.per_day
+bucket!: if vars.route = null then "api" else vars.route
+```
+
+```rust,ignore
+#[derive(Deserialize)]
+struct Limits {
+    per_minute: u32,
+    per_day: Option<u32>,
+    bucket: String,
+}
+
+#[middleware]
+async fn api_limits(request: Request, next: Next) -> Response {
+    let team = request.team();
+    let limits: Limits = SCRUSTED.resolve_as("rate-limits.yml", &vars! {
+        plan: team.plan,
+        route: request.route_group(),
+    }, &ResolveOptions::default())?;
+
+    let mut throttle = Throttle::per_minute(limits.per_minute)
+        .bucket(&limits.bucket)
+        .by(format!("team:{}", team.id));
+    if let Some(day) = limits.per_day {
+        throttle = throttle.and(Limit::per_day(day));
+    }
+    throttle.handle(request, next).await
+}
+```
+
+A free team uploading gets 10 per minute in the bucket `uploads`; an enterprise
+team gets 3,000 per minute and no daily cap.
+
+### 2. Validation rules that depend on plan and tenant
+
+The input struct keeps the types and the fixed checks. Which fields are
+required, and their limits, depend on the plan and the tenant, so they live in
+the file.
+
+```yaml
+# rules/validation/signup.yml
+$vars:
+  input: { about: The submitted fields. }
+  tenant: { about: Settings of the tenant. }
+
+team!: vars.input.plan = "team"
+
+fields:
+  - id: company
+    required!: team
+    max: 120
+  - id: seats
+    required!: team
+    min: 2
+    max!: if vars.tenant.tier = "enterprise" then 500 else 50
+  - id: vat_id
+    required!: vars.input.country in vars.tenant.vat_countries
+    pattern: '^[A-Z]{2}[0-9A-Z]{8,12}$'
+```
+
+```rust,ignore
+#[derive(Deserialize)]
+struct Form {
+    fields: Vec<FieldRule>,
+}
+
+#[derive(Deserialize)]
+struct FieldRule {
+    id: String,
+    required: bool,
+    min: Option<f64>,
+    max: Option<f64>,
+    pattern: Option<String>,
+}
+
+impl ValidatesRequest for Signup {
+    async fn rules(&self, request: &Request, rules: Rules) -> Rules {
+        let form: Form = SCRUSTED.resolve_as("validation/signup.yml", &vars! {
+            input: self,
+            tenant: request.tenant(),
+        }, &ResolveOptions::default())?;
+        for field in &form.fields {
+            rules.field(&field.id, field.to_rules());   // Rule::required(), Rule::max(n), Rule::regex(p)
+        }
+        rules
+    }
+}
+```
+
+`unique` and `exists` stay in Rust: they query the database. The same file can
+also draw the form in the browser, with scripted-yaml.
+
+### 3. Authorization policies
+
+The policy keeps its methods, so `user.authorize(PostPolicy::update, &post)`
+still fails to compile on a typo. The answer comes from the file.
+
+```yaml
+# rules/policies/posts.yml
+$vars:
+  user: { optional: true, about: The signed-in user; null for a guest. }
+  post: { about: The post. }
+
+signed_in!: vars.user != null
+is_owner!: signed_in and vars.user.id = vars.post.user_id
+is_editor!: signed_in and vars.user.role in ["editor", "admin"]
+
+abilities:
+  update:
+    $value!: is_owner or is_editor
+    message: Only the author or an editor can change this post.
+  publish:
+    $value!: is_editor and vars.post.status = "review"
+    message: An editor publishes a post once it is in review.
+  delete:
+    $value!: signed_in and vars.user.role = "admin"
+    message: Only admins delete posts.
+```
+
+```rust,ignore
+#[derive(Deserialize)]
+struct Policy {
+    abilities: HashMap<String, Ability>,
+}
+
+#[derive(Deserialize)]
+struct Ability {
+    #[serde(rename = "$value")]
+    allowed: bool,
+    message: String,
+}
+
+#[policy]
+impl PostPolicy {
+    pub fn update(user: Option<&User>, post: &Post) -> Access { decide("update", user, post) }
+    pub fn publish(user: Option<&User>, post: &Post) -> Access { decide("publish", user, post) }
+    pub fn delete(user: Option<&User>, post: &Post) -> Access { decide("delete", user, post) }
+}
+
+fn decide(ability: &str, user: Option<&User>, post: &Post) -> Access {
+    // every silent null is an error here: a null must never read as "no" or "yes"
+    let options = ResolveOptions { strict_nulls: true, ..Default::default() };
+    match SCRUSTED.resolve_as::<Policy>("policies/posts.yml", &vars! { user: user, post: post }, &options) {
+        Ok(policy) => match policy.abilities.get(ability) {
+            Some(Ability { allowed: true, .. }) => Access::allow(),
+            Some(denied) => Access::deny(&denied.message),
+            None => Access::deny("No rule for this action."),
+        },
+        Err(_) => Access::deny("Permission rules are unavailable."),
+    }
+}
+```
+
+Anything other than `true` denies. Give policy files `$tests`, so a reload
+that would open a door is refused.
+
+### 4. Prices, discounts and shipping options
+
+```yaml
+# rules/shop/discounts.yml
+$vars:
+  cart: { about: The order. Its subtotal is used here. }
+  customer: { about: The buyer. Past orders and tags. }
+
+is_vip!: |
+  count(vars.customer.orders) >= 10
+  or "vip" in vars.customer.tags
+
+discount:
+  loyalty!: if is_vip then vars.cart.subtotal * 0.05 else 0
+  volume!: if vars.cart.subtotal >= 200 then 15 else 0
+  $value!: max(loyalty, volume)
+  note: The bigger of the two discounts applies.
+
+to_pay!: vars.cart.subtotal - discount
+
+shipping:
+  - name: Standard
+    price!: if to_pay >= 50 then 0 else 4.90
+  - name: Express
+    price: 12.90
+    $if!: is_vip
+
+message: You pay {{ to_pay }} and save {{ discount }}.
+```
+
+```rust,ignore
+#[derive(Deserialize, Serialize)]
+struct Checkout {
+    to_pay: Decimal,
+    discount: Discount,
+    shipping: Vec<Shipping>,
+    message: String,
+}
+
+#[derive(Deserialize, Serialize)]
+struct Discount {
+    #[serde(rename = "$value")]
+    amount: Decimal,
+    note: String,
+}
+
+async fn checkout(request: Request) -> laravel::Result<Response> {
+    let cart = Cart::current(&request).await?;
+    let customer = request.user().customer().await?;   // I/O stays in Rust; the results are passed in
+
+    let price: Checkout = SCRUSTED.resolve_as("shop/discounts.yml", &vars! { cart: cart, customer: customer }, &ResolveOptions::default())?;
+    view("checkout", price)
+}
+```
+
+A VIP cart of 240 gets the volume discount of 15 (more than the loyalty 12),
+pays 225, and is offered Express. Numbers are decimals: money adds up exactly.
+
+### 5. Order processing as a state machine
+
+Built on the bundled template `scripted-yaml/state-machine`. The file lists the
+transitions and their guards; the template computes the next state, the events
+allowed now, and the effects to run. The marker `job` turns each `run!job:`
+into a job the application dispatches.
+
+```yaml
+# rules/orders/order-states.yml
+$extends: scripted-yaml/state-machine
+
+$schema:
+  State: [draft, paid, shipped, delivered, cancelled, refunded]
+
+$vars:
+  state: { default: draft }
+  order: { about: "total, in_stock" }
+
+$replace:
+  transitions:
+    - from: draft
+      on: pay
+      to: paid
+      $if!: vars.order.total > 0
+    - from: draft
+      on: cancel
+      to: cancelled
+    - from: paid
+      on: ship
+      to: shipped
+      $if!: vars.order.in_stock
+    - from: paid
+      on: cancel
+      to: refunded
+    - from: shipped
+      on: deliver
+      to: delivered
+    - from: shipped
+      on: return
+      to: refunded
+
+  effects:
+    - name: receipt
+      run!job: SendReceipt
+      $if!: changed and next = "paid"
+    - name: refund
+      run!job: RefundPayment
+      $if!: changed and next = "refunded"
+    - name: audit
+      run!job: WriteAudit
+      $if!: changed
+```
+
+```rust,ignore
+#[derive(Deserialize)]
+struct Machine {
+    next: State,
+    allowed: Vec<Event>,
+    error: Option<String>,
+    effects: Vec<Effect>,
+}
+
+#[derive(Deserialize)]
+struct Effect {
+    name: String,
+    run: Marked<Job>,   // what the `job` marker returned
+}
+
+pub async fn fire(order: &mut Order, event: Event) -> laravel::Result<()> {
+    let machine: Machine = SCRUSTED.resolve_as("orders/order-states.yml", &vars! {
+        state: order.state,
+        event: event,
+        order: &*order,
+    }, &ResolveOptions::default())?;
+    if let Some(error) = machine.error {
+        return Err(Error::conflict(error));   // "Cannot ship from draft"
+    }
+    order.state = machine.next;
+    order.save().await?;
+    for effect in machine.effects {
+        effect.run.get().dispatch_for(order).await?;
+    }
+    Ok(())
+}
+
+// the buttons on the order page: the same file, without an event
+pub fn actions(order: &Order) -> Vec<Event> {
+    SCRUSTED.resolve_as::<Machine>("orders/order-states.yml", &vars! { state: order.state, order: order }, &ResolveOptions::default())
+        .map(|machine| machine.allowed)
+        .unwrap_or_default()
+}
+```
+
+Shipping a paid order in stock moves it to `shipped` and runs only `audit`.
+A new state needs a variant in the Rust enum first: the shape gate refuses a
+file that names one Rust does not know.
+
+### 6. Which channels a notification takes
+
+`channels()` runs once per recipient, is synchronous and cannot query the
+database. Resolving a loaded file has the same shape.
+
+```yaml
+# rules/notifications/invoice-paid.yml
+$vars:
+  user: { about: Who receives it, with their settings. }
+  invoice: { about: The paid invoice. }
+
+large!: vars.invoice.amount >= 1000
+
+channels:
+  - name: mail
+  - name: sms
+    $if!: |
+      vars.user.phone != null
+      and (large or vars.user.sms_receipts)
+
+subject: 'Invoice #{{ vars.invoice.number }} is paid'
+sms: 'Paid: {{ vars.invoice.amount }} {{ vars.invoice.currency }}. Thank you!'
+```
+
+```rust,ignore
+#[derive(Deserialize)]
+struct InvoiceRules {
+    channels: Vec<Channel>,
+    subject: String,
+    sms: String,
+}
+
+impl InvoicePaid {
+    fn rules(&self, user: &User) -> InvoiceRules {
+        SCRUSTED.resolve_as("notifications/invoice-paid.yml", &vars! { user: user, invoice: &self.invoice }, &ResolveOptions::default())
+            .unwrap_or_else(|_| InvoiceRules::mail_only())   // a rule error never drops the email
+    }
+}
+
+#[notification]
+impl InvoicePaid {
+    fn channels(&self, user: &User, channels: &mut Selected<Self, User>) {
+        for channel in &self.rules(user).channels {
+            match channel.name.as_str() {
+                "mail" => channels.add(Mail),
+                "sms" => channels.add(Sms),
+                _ => {}
+            }
+        }
+    }
+
+    fn sms(&self, user: &User) -> String {
+        self.rules(user).sms
+    }
+}
+```
+
+An invoice of 1,200 EUR to a user with a phone goes by mail and SMS, with the
+subject `Invoice #1042 is paid`.
+
+### 7. Throttling sign-in and one-time codes
+
+```yaml
+# rules/attempts.yml
+$vars:
+  action: { about: "login, otp or password_reset" }
+  failures_today: { type: number, about: Failed attempts of this account today. }
+
+actions:
+  login:
+    per_minute: 5
+  otp:
+    per_minute: 3
+  password_reset:
+    per_minute: 2
+
+per_minute!: get value(actions, vars.action).per_minute
+captcha!: vars.failures_today >= 5
+locked!: vars.failures_today >= 20
+message!: |
+  if locked
+  then "Too many failed attempts today. Reset your password to sign in."
+  else "Too many attempts. Try again in a minute."
+```
+
+```rust,ignore
+#[derive(Deserialize)]
+struct Attempts {
+    per_minute: u32,
+    captcha: bool,
+    locked: bool,
+    message: String,
+}
+
+async fn sign_in(request: Request, form: Valid<SignIn>) -> laravel::Result<Response> {
+    let failures = Failures::today(&form.email).await?;   // fetched first, passed in
+    let rules: Attempts = SCRUSTED.resolve_as("attempts.yml", &vars! {
+        action: "login",
+        failures_today: failures,
+    }, &ResolveOptions::default())?;
+
+    if rules.locked {
+        return Err(Error::locked(&rules.message));
+    }
+    if rules.captcha && !form.captcha_passed() {
+        return Ok(Response::needs_captcha());
+    }
+    rate_limit::attempt(&format!("login:{}", form.email), Limit::per_minute(rules.per_minute)).await??;
+    // ... check the password
+}
+```
+
+During an attack, lower the attempts or the captcha threshold without a deploy.
+
+### 8. A navigation menu for each user
+
+Built on the bundled template `scripted-yaml/navigation-ui`, which also
+computes the active item, the breadcrumbs and the sitemap.
+
+```yaml
+# rules/ui/navigation.yml
+$extends: scripted-yaml/navigation-ui
+
+$vars:
+  user: { about: The signed-in user. }
+  features: { about: Feature flags of the team. }
+
+$replace:
+  menu:
+    - label: Dashboard
+      path: /
+    - label: Projects
+      path: /projects
+    - label: Reports
+      path: /reports
+      $if!: vars.features.reports
+    - label: Admin
+      $if!: vars.user.role = "admin"
+      items:
+        - label: Users
+          path: /admin/users
+        - label: Billing
+          path: /admin/billing
+          $if!: vars.user.owner
+```
+
+```rust,ignore
+#[derive(Serialize, Deserialize)]
+struct Navigation {
+    menu: Vec<MenuItem>,
+    active: Vec<String>,
+    breadcrumbs: Vec<Crumb>,
+}
+
+// shared Inertia props, the same for every page
+fn shared_props(request: &Request) -> laravel::Result<Navigation> {
+    Ok(SCRUSTED.resolve_as("ui/navigation.yml", &vars! {
+        path: request.path(),
+        user: request.user(),
+        features: request.team().features(),
+    }, &ResolveOptions::default())?)
+}
+```
+
+At `/admin/users`, an admin who is not the owner sees Dashboard, Projects,
+Reports and Admin with Users only, and the breadcrumbs Admin › Users.
+
+### 9. Decisions inside a durable workflow
+
+A workflow's `handle` replays from the top and must make the same decisions
+every time. Resolve the rule file inside a step: the step's result is recorded,
+so a run in flight keeps the decision it made, even after the file changes.
+The order of steps stays in Rust.
+
+```yaml
+# rules/workflows/onboarding.yml
+$vars:
+  user: { about: The new user, with their plan. }
+  active: { type: boolean, optional: true, about: Logged in since sign-up; null before the check. }
+
+nudge_after_days!: if vars.user.plan = "trial" then 2 else 5
+send_nudge!: vars.active = false
+nudge_template!: |
+  if vars.user.plan = "trial" then "trial-ending"
+  else "getting-started"
+assign_manager!: vars.user.plan = "enterprise"
+```
+
+```rust,ignore
+#[derive(Serialize, Deserialize)]
+struct Onboarding {
+    nudge_after_days: u32,
+    send_nudge: bool,
+    nudge_template: String,
+    assign_manager: bool,
+}
+
+#[workflow(name = "onboard-user", queue = "workflows")]
+impl OnboardUser {
+    async fn handle(self, run: &Run) -> laravel::Result<()> {
+        run.step("send welcome email", self.send_welcome_email()).await?;
+
+        let plan = run.step("decide", self.decide(None)).await?;   // recorded once, replayed as recorded
+        if plan.assign_manager {
+            run.step("assign manager", self.assign_manager()).await?;
+        }
+        run.sleep(plan.nudge_after_days.days()).await?;
+
+        let active = run.step("check activity", self.has_logged_in()).await?;
+        let later = run.step("decide again", self.decide(Some(active))).await?;
+        if later.send_nudge {
+            run.step("send nudge", self.send_nudge(&later.nudge_template)).await?;
+        }
+        Ok(())
+    }
+}
+
+impl OnboardUser {
+    async fn decide(&self, active: Option<bool>) -> laravel::Result<Onboarding> {
+        Ok(SCRUSTED.resolve_as("workflows/onboarding.yml", &vars! { user: self, active: active }, &ResolveOptions::default())?)
+    }
+}
+```
 
 ## The file language
 
@@ -283,42 +998,6 @@ assert!(error.message().contains("missing required variable"));
 - Documents are immutable, cheap to clone, and many threads resolve one at once.
 
 Numbers are decimals: `0.1 + 0.2 = 0.3` is true.
-
-### Live reload
-
-With the feature `live`, a set of files is reloaded while the application runs.
-A change goes live only after it is read, parsed and validated, the files that
-depend on it load again, the `$tests` pass and the results fit their Rust types;
-then it is published in one atomic swap. A broken change is refused and the
-previous version keeps serving.
-
-```rust,ignore
-use std::sync::LazyLock;
-use scrusted_yaml::{DiskFiles, ResolveOptions, ScrustedYaml, live::Live, vars};
-
-pub static RULES: LazyLock<Live> = LazyLock::new(|| {
-    ScrustedYaml::builder()
-        .files(DiskFiles::new("rules/"))
-        .strict(true)
-        .run_tests(true)
-        .shape::<Limits>("rate-limits.yml")      // the file must give a Limits
-        .build()
-        .and_then(|library| library.live())     // loads every file, then watches the folder
-        .expect("rules/ does not load")
-});
-
-// on each request
-let limits: Limits = RULES.resolve_as("rate-limits.yml", &vars! { plan: team.plan }, &ResolveOptions::default())?;
-```
-
-- `RULES.snapshot()` gives one generation for a request that reads several files.
-- `on_reload(|event| …)` receives `Reloaded` and `Refused`; without a listener
-  they go to `tracing`.
-- `status()` lists each file's live version and its last refused change;
-  `rollback(file)` publishes the previous good version; `reload_now()` re-reads
-  everything (for a deploy hook).
-- A folder on disk is watched (debounced, 150 ms by default); another source is
-  polled with `.poll(Duration::from_secs(5))`.
 
 ## The command line
 
