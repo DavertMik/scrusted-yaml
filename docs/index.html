@@ -89,11 +89,14 @@ button:disabled{opacity:.35;cursor:not-allowed}
 
 /* Laravel for Rust panel */
 .promo{background:#A81E00;color:#fff;border-radius:22px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin:clamp(16px,2vw,32px) 0}
-.promo h2{font-size:clamp(28px,2.8vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.promo h2{font-size:clamp(36px,4vw,56px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
 .promo-lead{font-size:clamp(18px,1.4vw,21px);line-height:1.5;margin:16px 0 0;color:#fff;opacity:.95;max-width:46ch}
-.promo ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
-.promo li{font-size:18px;line-height:1.5;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
-.promo li b{display:block;font-size:19px;margin-bottom:2px}
+.promo ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.promo li{display:flex;gap:18px;align-items:center;padding:20px 22px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:18px;line-height:1.4;color:rgba(255,255,255,.88)}
+.promo li b{display:block;font-size:21px;font-weight:700;color:#fff;margin-bottom:3px;letter-spacing:-.01em}
+.promo .ico{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff;color:#A81E00}
+.promo .ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:inline-block;margin:24px 0 6px;padding:8px 16px;border-radius:999px;background:#fff;color:#A81E00;font-weight:700;font-size:16px;line-height:1.35;max-width:none}
 .promo-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .promo-links a{font-weight:700;text-decoration:none;padding:11px 18px;border-radius:10px}
 .btn-light{background:#fff;color:#A81E00}
@@ -207,13 +210,14 @@ body.lock{overflow:hidden}
 
 <section class="promo" id="laravel" aria-labelledby="laravel-h">
   <div>
-    <h2 id="laravel-h">Laravel Rust compiles your app. Scrusted-yaml keeps the rules editable.</h2>
+    <h2 id="laravel-h">Laravel Rust</h2>
+    <p class="pill">Laravel Rust compiles your app. Scrusted-yaml keeps the rules editable.</p>
     <p class="promo-lead">In PHP you change a file on the server and the next request already runs it. In Rust every change means a rebuild, a restart and a deploy. Scrusted-yaml brings the PHP way back for the parts of your app that change most: edit the rule file, and the running server picks it up on the next request.</p>
   </div>
   <ul>
-    <li><b>Like config/ in Laravel PHP</b>You edited a config file and refreshed the page. Rule files bring that back in Rust, for conditions and formulas as well as values.</li>
-    <li><b>Not buried in agent code</b>The agent writes the handlers, policies and jobs. The decisions inside them stay in a file you read and own.</li>
-    <li><b>Checked like Rust</b>An edit goes live only after it validates, its tests pass and it still fits your struct. Otherwise the running version stays.</li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg></span><div><b>Like config/ in PHP</b>Edit a file. The app follows.</div></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>Not buried in agent code</b>The decisions stay in a file you own.</div></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Checked before it goes live</b>Validated, tested, fits your struct.</div></li>
   </ul>
 </section>
 
