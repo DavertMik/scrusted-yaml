@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrusted-yaml</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical proposal for the team that builds it
+   IDEA a Laravel docs page: hairline cards on an off-white ground, one red for links and accents
+   PICTURE each case is a three-up code comparison; the reload pipeline runs live at the top
+   COLOUR #FDFDFC ground, #1b1b18 ink, #F53003 red (#FF4433 at night), white cards with 1px edges
+   TYPE Instrument Sans + JetBrains Mono
+   LAYOUT slim header with section links; intro; reload card; cases at full width, three code columns side by side */
+:root{color-scheme:light dark;--bg:light-dark(#FDFDFC,#0a0a0a);--ink:light-dark(#1b1b18,#EDEDEC);--muted:light-dark(#706f6c,#A1A09A);--card:light-dark(#ffffff,#161615);--edge:light-dark(#e3e3e0,#3E3E3A);--red:light-dark(#F53003,#FF4433);--tint:light-dark(#fff2f2,#1D0002);--code:light-dark(#1b1b18,#0f0f0e);--ok:light-dark(#0f7a3a,#4ade80);--bad:light-dark(#d4210f,#ff6b5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red);text-underline-offset:3px}
+.wrap{max-width:1720px;margin:0 auto;padding:0 max(3vw,16px)}
+.text{max-width:1100px}
+h1,h2,h3{font-weight:500;letter-spacing:-.015em;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4vw,44px)}
+h2{font-size:clamp(22px,2.4vw,28px)}
+h3{font-size:17px;font-weight:600}
+p{margin:.5em 0;max-width:72ch}
+code,pre,.log,.out{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none}
+code{font-size:.88em;overflow-wrap:anywhere}
+p code,td code,li code,.lead code{background:light-dark(#f3f3f1,#232321);padding:1px 5px;border-radius:4px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--edge)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:8px;flex:none}
+.brand svg{width:22px;height:22px;color:var(--red)}
+.scroll{overflow-x:auto;display:flex;gap:2px;scrollbar-width:none}
+.scroll a{flex:none;color:var(--muted);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;white-space:nowrap}
+.scroll a:hover{color:var(--ink);background:var(--card)}
+.intro{padding:clamp(32px,5vw,64px) 0 28px}
+.lead{font-size:18px;color:var(--muted);max-width:75ch}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:clamp(16px,2vw,28px)}
+.reload{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-bottom:12px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px 0}
+.step{border:1px solid var(--edge);border-radius:8px;padding:10px 6px;text-align:center;font-weight:500;font-size:14px;transition:background .25s,border-color .25s}
+.step small{display:block;color:var(--muted);font-size:13px}
+.step.run{border-color:var(--red)}
+.step.pass{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.step.fail{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 14px "Instrument Sans",sans-serif;min-height:40px;padding:8px 14px;border-radius:6px;border:1px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:light-dark(#19140035,#62605b)}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.served{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.badge{background:var(--tint);color:var(--red);border-radius:5px;padding:2px 8px;font:500 13px "JetBrains Mono",monospace;white-space:nowrap}
+.verdict{font-size:15px;margin-top:10px;min-height:1.6em}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.log{background:var(--code);color:#e8e6e1;border-radius:8px;padding:12px 14px;font:12.5px/1.75 "JetBrains Mono",monospace;height:222px;overflow:hidden}
+.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log .v{color:#ff8a7a}.log .x{color:#ffb4a8}
+.cap{font-size:14px;color:var(--muted);margin:8px 0 0}
+.case{padding:clamp(36px,4vw,56px) 0 8px;border-top:1px solid var(--edge);margin-top:clamp(24px,3vw,40px)}
+.case h2 .num{color:var(--red);margin-right:6px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 40px;margin:12px 0 20px;max-width:1300px}
+.meta div{font-size:15px;color:var(--muted)}
+.meta b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pane{display:flex;flex-direction:column;background:var(--code);border-radius:10px;overflow:hidden;border:1px solid light-dark(transparent,#2a2a27)}
+.pane header{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-bottom:1px solid #2e2d2a;color:#e8e6e1;font-size:14px;font-weight:500}
+.pane header .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#F53003;color:#fff;font-size:12px;flex:none}
+.pane header .file{color:#8f8d87;font:12px "JetBrains Mono",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pane header button{margin-left:auto;min-height:30px;padding:3px 10px;font-size:12px;background:#262624;color:#e8e6e1;border-color:#3a3936;flex:none}
+.pane pre{margin:0;padding:14px 16px 18px;color:#e8e6e1;font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;flex:1}
+.k{color:#ff7a6b}.s{color:#c3e88d}.c{color:#7f7c75;font-style:italic}.n{color:#f8b75e}.t{color:#82cfff}.a{color:#c792ea}.m{color:#ff7a6b;font-weight:600}.f{color:#ffe6a8}
+.yk{color:#82cfff}.yd{color:#c792ea;font-weight:600}.yb{color:#ff5a45;font-weight:700}.ym{color:#f8b75e;font-style:italic}
+.tp{background:rgba(245,48,3,.18);border-radius:3px}.v{color:#ff9e8f}
+.sm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 28px;margin-top:12px}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.st{padding:3px 10px;border-radius:99px;border:1px solid var(--edge);font-size:14px;color:var(--muted)}
+.st.on{background:var(--red);border-color:var(--red);color:#fff}
+.out{font:13px/1.8 "JetBrains Mono",monospace;background:var(--bg);border:1px solid var(--edge);border-radius:8px;padding:12px 14px}
+.out b{color:var(--red);font-weight:500}
+label.chk{display:inline-flex;gap:8px;align-items:center;min-height:40px;margin-right:14px;font-size:15px}
+label.chk input{width:18px;height:18px;accent-color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--edge);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:500}
+td b{font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}
+.two .pane{align-self:start}
+footer{border-top:1px solid var(--edge);margin-top:48px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+@media(max-width:1319px){.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp .pane:last-child{grid-column:1/-1}}
+@media(max-width:900px){.cmp,.reload,.meta,.sm,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps{gap:3px}.step{font-size:12px;padding:8px 2px}.step small{display:none}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);color:var(--muted);flex:none}}
+.pane pre .ln{display:block;padding-left:calc(var(--i) + 4ch);text-indent:-4ch}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fsb{display:inline-flex;align-items:center;gap:8px;flex:none}
+.fsb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+body.lock{overflow:hidden}
+.case.fs{position:fixed;inset:0;z-index:50;margin:0;border:0;background:var(--bg);overflow:auto;padding:20px max(2vw,16px) 32px}
+.case.fs .pane pre{font-size:13.5px}
+@media(min-width:901px){.case.fs .cmp{grid-template-columns:repeat(3,minmax(0,1fr))}.case.fs .cmp .pane:last-child{grid-column:auto}}
+pre,code,.log,.out,.badge,.file{font-variant-ligatures:none}
+@media(prefers-reduced-motion:reduce){.step{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l8-3 8 3v12l-8 3-8-3z"/><path d="M4 6l8 3 8-3M12 9v12"/></svg>Scrusted-yaml</div>
+  <nav class="scroll" id="toc" aria-label="Sections"></nav>
+</div></header>
+
+<main class="wrap">
+<section class="intro text">
+  <h1>Business rules in YAML, live-reloaded into a Rust app</h1>
+  <p class="lead">Rust keeps the types, the I/O and the wiring. Limits, conditions, channels, transitions and texts live in rule files that reload while the server runs. A file goes live only after it validates and its output fits the Rust types; a broken edit is refused and the previous version keeps serving.</p>
+  <p class="cap">Every YAML file here validates with scrusted-yaml 0.1 and with the TypeScript scripted-yaml 0.3.0. The Rust code uses the real scrusted-yaml API; Laravel calls are taken from its docs, and signatures the docs do not show are marked as a sketch.</p>
+</section>
+
+<section class="card reload" id="reload" aria-labelledby="reload-h">
+  <div>
+    <h2 id="reload-h">Live reload</h2>
+    <p>A simulation of the reload loop on the rate-limit rules of case 1. Save a change and watch it pass the gates, or get refused, while requests keep flowing.</p>
+    <div class="served">Serving <span class="badge" id="ver">rate-limits.yml v1</span><span id="cfg">free 60/min · pro 600/min</span></div>
+    <div class="steps" id="steps">
+      <div class="step" data-s="0">Parsed<small>YAML, FEEL</small></div>
+      <div class="step" data-s="1">Validated<small>names, schema</small></div>
+      <div class="step" data-s="2">$tests<small>if the file has them</small></div>
+      <div class="step" data-s="3">Rust shape<small>struct Limits</small></div>
+      <div class="step" data-s="4">Swapped<small>ArcSwap</small></div>
+    </div>
+    <div class="btns">
+      <button class="primary" id="b-good">Save: free 60 → 90/min</button>
+      <button id="b-typo">Save: typo vars.plna</button>
+      <button id="b-test">Save: per_minute: sixty</button>
+      <button id="b-reset">Reset</button>
+    </div>
+    <div class="verdict" id="verdict" role="status"></div>
+  </div>
+  <div>
+    <div class="log" id="log" aria-live="off"></div>
+    <p class="cap">Each line is a request: team plan, route group, and the limit the served version gives it.</p>
+  </div>
+</section>
+
+<div id="cases"></div>
+
+<section class="case" id="guarantees" aria-labelledby="g-h">
+  <h2 id="g-h">What live reload guarantees</h2>
+  <div class="two">
+    <div class="pane"><header><span class="file">rules setup, once per app</span></header><pre id="setup"></pre></div>
+    <div class="card" style="padding:4px 8px"><table class="stack"><thead><tr><th>Guarantee</th><th>How</th></tr></thead><tbody id="gt"></tbody></table></div>
+  </div>
+  <h3 style="margin:28px 0 8px">Live, or a deploy?</h3>
+  <div class="card" style="padding:4px 8px"><table class="stack"><thead><tr><th>Change</th><th>Takes effect</th><th>Why</th></tr></thead><tbody id="lt"></tbody></table></div>
+</section>
+</main>
+<footer><div class="wrap">Scrusted-yaml · the Rust port of <a href="https://github.com/DavertMik/scripted-yaml">scripted-yaml</a> · <a href="https://github.com/DavertMik/scrusted-yaml">GitHub</a> · <a href="https://crates.io/crates/scrusted-yaml">crates.io</a> · MIT</div></footer>
+
+<script>
+{
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sp=(c,t)=>'<span class="'+c+'">'+esc(t)+'</span>';
+
+/* ---------- highlighting ---------- */
+const RUST=/(\/\/[^\n]*)|("(?:\\.|[^"\\])*")|(#!?\[[^\n]*\])|(\b[a-z_]+!(?=[\s(\[{]))|(\b(?:fn|let|mut|if|else|match|for|in|return|impl|struct|enum|pub|use|async|await|static|const|self|Self|Some|None|Ok|Err|true|false|where|as|mod|type|move|dyn|while|loop)\b)|(\b[A-Z][A-Za-z0-9_]*\b)|(\b\d[\d_]*(?:\.\d+)?\b)|(\b[a-z_][a-z0-9_]*(?=\())/g;
+function hlRust(src){
+  let out='',i=0,m;RUST.lastIndex=0;
+  while((m=RUST.exec(src))){
+    out+=esc(src.slice(i,m.index));
+    const c=m[1]?'c':m[2]?'s':m[3]?'a':m[4]?'m':m[5]?'k':m[6]?'t':m[7]?'n':'f';
+    out+=sp(c,m[0]);i=RUST.lastIndex;
+  }
+  return out+esc(src.slice(i));
+}
+const FEEL=/("[^"]*")|(\b(?:if|then|else|and|or|in|for|return|some|every|satisfies|between|function|not)\b)|(\b(?:null|true|false)\b)|(\b\d+(?:\.\d+)?\b)|(\b(?:get value|string join|starts with|[a-z_][A-Za-z0-9_]*)(?=\())|(\bvars\b)/g;
+function hlFeel(src){
+  let out='',i=0,m;FEEL.lastIndex=0;
+  while((m=FEEL.exec(src))){
+    out+=esc(src.slice(i,m.index));
+    const c=m[1]?'s':m[2]?'k':m[3]?'n':m[4]?'n':m[5]?'f':'v';
+    out+=sp(c,m[0]);i=FEEL.lastIndex;
+  }
+  return out+esc(src.slice(i));
+}
+const tpl=s=>s.split(/(\{\{[\s\S]*?\}\})/).map((p,j)=>j%2?'<span class="tp">'+esc('{{')+hlFeel(p.slice(2,-2))+esc('}}')+'</span>':esc(p)).join('');
+const VAL=/('[^']*'|"[^"]*")|(\{\{[\s\S]*?\}\})|(\b[A-Za-z_]+(?=:\s))|(\b(?:true|false|null)\b)|(-?\b\d+(?:\.\d+)?\b)/g;
+function hlVal(src){
+  let out='',i=0,m;VAL.lastIndex=0;
+  while((m=VAL.exec(src))){
+    out+=esc(src.slice(i,m.index));
+    if(m[1])out+='<span class="s">'+tpl(m[1])+'</span>';
+    else if(m[2])out+=tpl(m[2]);
+    else out+=sp(m[3]?'yk':'n',m[0]);
+    i=VAL.lastIndex;
+  }
+  return out+esc(src.slice(i));
+}
+function splitComment(v){
+  let q=null;
+  for(let i=0;i<v.length;i++){
+    const c=v[i];
+    if(q){if(c===q)q=null;continue}
+    if(c==="'"||c==='"'){q=c;continue}
+    if(c==='#'&&(i===0||v[i-1]===' '))return[v.slice(0,i),v.slice(i)];
+  }
+  return[v,''];
+}
+function hlYaml(src){
+  let block=-1,blockKind='';
+  return src.split('\n').map(line=>{
+    const ind0=line.match(/^ */)[0].length;
+    if(block>=0){
+      if(line.trim()===''||ind0>block)return blockKind==='formula'?hlFeel(line):blockKind==='marker'?sp('ym',line):hlVal(line);
+      block=-1;
+    }
+    if(/^\s*#/.test(line))return sp('c',line);
+    const m=line.match(/^(\s*)(- )?('[^']*'|[^\s#'"\-][^:#]*?|-(?=\S)[^:#]*?):(?=\s|$)(.*)$/);
+    if(!m){
+      const d=line.match(/^(\s*- )(.*)$/);
+      if(d){const[v,c]=splitComment(d[2]);return esc(d[1])+hlVal(v)+(c?sp('c',c):'')}
+      return hlVal(line);
+    }
+    const[,ind,dash='',key,rest]=m;
+    const bang=key.lastIndexOf('!');
+    let k,kind='text';
+    if(bang>=0&&!key.startsWith("'")){
+      const name=key.slice(0,bang),marker=key.slice(bang+1);
+      kind=marker?'marker':'formula';
+      k=(name.startsWith('$')?sp('yd',name):sp('yk',name))+sp('yb','!'+marker);
+    }else k=key.startsWith('$')?sp('yd',key):sp('yk',key);
+    const[v,c]=splitComment(rest);
+    if(/^\s*[|>][-+]?\s*$/.test(v)){block=(ind+dash).length;blockKind=kind;return esc(ind+dash)+k+':'+sp('k',v)+(c?sp('c',c):'')}
+    const body=kind==='formula'?hlFeel(v):kind==='marker'?sp('ym',v):hlVal(v);
+    return esc(ind+dash)+k+':'+body+(c?sp('c',c):'');
+  }).join('\n');
+}
+const hl=(lang,src)=>lang==='yaml'?hlYaml(src):hlRust(src);
+// one block per line: a wrapped line hangs 4ch under its own indentation
+const lines=h=>h.split('\n').map(l=>{const m=l.match(/^(<span[^>]*>)?( *)/);return '<span class="ln" style="--i:'+m[2].length+'ch">'+((m[1]||'')+l.slice(m[0].length)||' ')+'</span>'}).join('');
+
+/* ---------- the cases ---------- */
+const R=String.raw;
+const cases=[
+{id:'rate-limits',title:'Rate limits per plan and route',
+seam:'A <code>#[middleware]</code> fn that builds the <code>Throttle</code> per request, as the framework docs describe for limits that depend on the team plan.',
+live:'Limits per plan, which routes get a smaller share, bucket names. Tune them under load without a deploy.',
+rust:R`// src/http/middleware/api_limits.rs (sketch: the docs show the builders, not this exact signature)
+#[middleware]
+async fn api_limits(request: Request, next: Next) -> Response {
+    let team = request.team();
+
+    let (per_minute, per_day) = match team.plan {
+        Plan::Free => (60, Some(1_000)),
+        Plan::Pro => (600, Some(50_000)),
+        Plan::Enterprise => (3_000, None),
+    };
+    // uploads and search are expensive: a smaller share of the limit
+    let (per_minute, bucket) = match request.route_group() {
+        "uploads" => (per_minute / 6, "uploads"),
+        "search" => (per_minute / 2, "search"),
+        _ => (per_minute, "api"),
+    };
+
+    let mut throttle = Throttle::per_minute(per_minute)
+        .bucket(bucket)
+        .by(format!("team:{}", team.id));
+    if let Some(day) = per_day {
+        throttle = throttle.and(Limit::per_day(day));
+    }
+    throttle.handle(request, next).await
+}`,
+yaml:R`# rules/rate-limits.yml
+$vars:
+  plan: { about: The team's plan. }
+  route: { optional: true, about: Name of the route group. }
+
+plans:
+  free:
+    per_minute: 60
+    per_day: 1000
+  pro:
+    per_minute: 600
+    per_day: 50000
+  enterprise:
+    per_minute: 3000
+    per_day: null
+
+routes:
+  uploads:
+    share: 6
+    bucket: uploads
+  search:
+    share: 2
+    bucket: search
+
+limit!: get value(plans, vars.plan)
+route_rule!: |
+  if vars.route = null then null
+  else get value(routes, vars.route)
+
+per_minute!: |
+  if route_rule = null then limit.per_minute
+  else floor(limit.per_minute / route_rule.share)
+per_day!: limit.per_day
+bucket!: if route_rule = null then "api" else route_rule.bucket`,
+after:R`#[derive(Deserialize)]
+struct Limits {
+    per_minute: u32,
+    per_day: Option<u32>,
+    bucket: String,
+}
+
+#[middleware]
+async fn api_limits(request: Request, next: Next) -> Response {
+    let team = request.team();
+
+    // reads the version being served now: no lock, no file access
+    let limits: Limits = SCRUSTED.resolve_as("rate-limits.yml", &vars! {
+        plan: team.plan,
+        route: request.route_group(),
+    }, &ResolveOptions::default())?;
+
+    let mut throttle = Throttle::per_minute(limits.per_minute)
+        .bucket(&limits.bucket)
+        .by(format!("team:{}", team.id));
+    if let Some(day) = limits.per_day {
+        throttle = throttle.and(Limit::per_day(day));
+    }
+    throttle.handle(request, next).await
+}`},
+
+{id:'throttling',title:'Throttling sign-in and one-time codes',
+seam:'The code-level limiter: <code>rate_limit::attempt(&amp;key, Limit::per_minute(n)).await??</code>, with <code>check</code> and <code>hit</code> for failed attempts only.',
+live:'Attempts per minute for each action, when to ask for a captcha, when to lock the account, and the message shown.',
+rust:R`async fn sign_in(request: Request, form: Valid<SignIn>) -> laravel::Result<Response> {
+    let key = format!("login:{}", form.email);
+    let failures = Failures::today(&form.email).await?;
+
+    if failures >= 20 {
+        return Err(Error::locked("Too many failed attempts today. Reset your password to sign in."));
+    }
+    if failures >= 5 && !form.captcha_passed() {
+        return Ok(Response::needs_captcha());
+    }
+    rate_limit::attempt(&key, Limit::per_minute(5)).await??;
+    // ... check the password
+}`,
+yaml:R`# rules/attempts.yml
+$vars:
+  action: { about: "login, otp or password_reset" }
+  failures_today: { type: number, about: Failed attempts of this account today. }
+
+actions:
+  login:
+    per_minute: 5
+  otp:
+    per_minute: 3
+  password_reset:
+    per_minute: 2
+
+limit!: get value(actions, vars.action)
+per_minute!: limit.per_minute
+captcha!: vars.failures_today >= 5
+locked!: vars.failures_today >= 20
+message!: |
+  if locked
+  then "Too many failed attempts today. Reset your password to sign in."
+  else "Too many attempts. Try again in a minute."`,
+after:R`#[derive(Deserialize)]
+struct Attempts { per_minute: u32, captcha: bool, locked: bool, message: String }
+
+async fn sign_in(request: Request, form: Valid<SignIn>) -> laravel::Result<Response> {
+    let key = format!("login:{}", form.email);
+    // I/O stays in Rust: the count is fetched first and passed in
+    let failures = Failures::today(&form.email).await?;
+
+    let rules: Attempts = SCRUSTED.resolve_as("attempts.yml", &vars! {
+        action: "login",
+        failures_today: failures,
+    }, &ResolveOptions::default())?;
+
+    if rules.locked {
+        return Err(Error::locked(&rules.message));
+    }
+    if rules.captcha && !form.captcha_passed() {
+        return Ok(Response::needs_captcha());
+    }
+    rate_limit::attempt(&key, Limit::per_minute(rules.per_minute)).await??;
+    // ... check the password
+}`},
+
+{id:'validation',title:'Validation rules that depend on plan and tenant',
+seam:'The struct and <code>#[validate]</code> keep types and fixed checks. <code>ValidatesRequest::rules</code> adds the rules from YAML with <code>rules.field(name, [...])</code>. <code>unique</code> and <code>exists</code> stay in Rust: they query the database.',
+live:'Which fields are required for which plan, limits per tenant tier, formats per country. The same file can draw the form on the client.',
+rust:R`#[laravel::input]
+#[validate(anyone)]
+struct Signup {
+    #[validate(required, max_length(255), unique(User::email))]
+    email: String,
+    plan: Plan,
+    country: String,
+    company: Option<String>,
+    seats: Option<u32>,
+    vat_id: Option<String>,
+}
+
+// sketch: the docs show this trait and rules.field, not the return type
+impl ValidatesRequest for Signup {
+    async fn rules(&self, request: &Request, rules: Rules) -> Rules {
+        let tenant = request.tenant();
+        if self.plan == Plan::Team {
+            rules.field("company", [Rule::required(), Rule::max_length(120)]);
+            let max = if tenant.tier == Tier::Enterprise { 500 } else { 50 };
+            rules.field("seats", [Rule::required(), Rule::min(2), Rule::max(max)]);
+        }
+        if tenant.vat_countries.contains(&self.country) {
+            rules.field("vat_id", [Rule::required(), Rule::regex(r"^[A-Z]{2}[0-9A-Z]{8,12}$")]);
+        }
+        rules
+    }
+}`,
+yaml:R`# rules/validation/signup.yml
+$vars:
+  input: { about: The submitted fields. }
+  tenant: { about: Settings of the tenant the user signs up to. }
+
+team!: vars.input.plan = "team"
+
+fields:
+  - id: company
+    required!: team
+    max: 120
+  - id: seats
+    required!: team
+    min: 2
+    max!: if vars.tenant.tier = "enterprise" then 500 else 50
+  - id: vat_id
+    required!: vars.input.country in vars.tenant.vat_countries
+    pattern: '^[A-Z]{2}[0-9A-Z]{8,12}$'`,
+after:R`#[derive(Deserialize)]
+struct FieldRule {
+    id: String,
+    required: bool,
+    min: Option<f64>,
+    max: Option<f64>,
+    pattern: Option<String>,
+}
+
+impl FieldRule {
+    fn to_rules(&self) -> Vec<Rule> {
+        let mut out = vec![];
+        if self.required { out.push(Rule::required()); }
+        if let Some(n) = self.min { out.push(Rule::min(n)); }
+        if let Some(n) = self.max { out.push(Rule::max(n)); }
+        if let Some(p) = &self.pattern { out.push(Rule::regex(p)); }
+        out
+    }
+}
+
+impl ValidatesRequest for Signup {
+    async fn rules(&self, request: &Request, rules: Rules) -> Rules {
+        let form: Form = SCRUSTED.resolve_as("validation/signup.yml", &vars! {
+            input: self,
+            tenant: request.tenant(),
+        }, &ResolveOptions::default())?;
+        for field in &form.fields {
+            rules.field(&field.id, field.to_rules());
+        }
+        rules
+    }
+}`},
+
+{id:'notifications',title:'Which channels a notification takes, and its texts',
+seam:'<code>channels()</code> runs once per recipient, is synchronous and cannot query the database. Resolving a loaded file has the same shape: sync and in memory.',
+live:'Who gets an SMS, the threshold for a large invoice, the subject and the SMS text.',
+rust:R`#[notification]
+impl InvoicePaid {
+    fn channels(&self, user: &User, channels: &mut Selected<Self, User>) {
+        channels.add(Mail);
+        let large = self.invoice.amount >= 1000;
+        if user.phone.is_some() && (large || user.sms_receipts) {
+            channels.add(Sms);
+        }
+    }
+
+    fn sms(&self, _user: &User) -> String {
+        format!("Paid: {} {}. Thank you!", self.invoice.amount, self.invoice.currency)
+    }
+}
+
+#[derive(Mailable)]
+#[mail(subject = "Invoice #{invoice_id} is paid")]
+struct InvoicePaidMail { invoice_id: u64 }`,
+yaml:R`# rules/notifications/invoice-paid.yml
+$vars:
+  user: { about: Who receives it, with their settings. }
+  invoice: { about: The paid invoice. }
+
+large!: vars.invoice.amount >= 1000
+
+channels:
+  - name: mail
+  - name: sms
+    $if!: |
+      vars.user.phone != null
+      and (large or vars.user.sms_receipts)
+
+subject: 'Invoice #{{ vars.invoice.number }} is paid'
+sms: 'Paid: {{ vars.invoice.amount }} {{ vars.invoice.currency }}. Thank you!'`,
+after:R`#[derive(Deserialize)]
+struct InvoiceRules { channels: Vec<Channel>, subject: String, sms: String }
+
+#[derive(Deserialize)]
+struct Channel { name: String }
+
+impl InvoicePaid {
+    fn rules(&self, user: &User) -> InvoiceRules {
+        SCRUSTED.resolve_as("notifications/invoice-paid.yml", &vars! { user: user, invoice: &self.invoice }, &ResolveOptions::default())
+            .unwrap_or_else(|_| InvoiceRules::mail_only())   // a rule error never drops the email
+    }
+}
+
+#[notification]
+impl InvoicePaid {
+    fn channels(&self, user: &User, channels: &mut Selected<Self, User>) {
+        for channel in &self.rules(user).channels {
+            match channel.name.as_str() {
+                "mail" => channels.add(Mail),
+                "sms" => channels.add(Sms),
+                _ => {}
+            }
+        }
+    }
+
+    fn sms(&self, user: &User) -> String {
+        self.rules(user).sms
+    }
+}`},
+
+{id:'authorization',title:'Authorization policies',
+seam:'Policy methods keep their names, so <code>user.authorize(PostPolicy::update, &amp;post)</code> still fails to compile on a typo. The body asks the rule file. Anything other than <code>true</code> denies.',
+live:'Who may update, publish or delete, and the message a denied user sees.',
+rust:R`#[policy]
+impl PostPolicy {
+    pub fn update(user: &User, post: &Post) -> Access {
+        if user.id == post.user_id || matches!(user.role, Role::Editor | Role::Admin) {
+            Access::allow()
+        } else {
+            Access::deny("Only the author or an editor can change this post.")
+        }
+    }
+
+    pub fn publish(user: &User, post: &Post) -> Access {
+        if matches!(user.role, Role::Editor | Role::Admin) && post.status == Status::Review {
+            Access::allow()
+        } else {
+            Access::deny("An editor publishes a post once it is in review.")
+        }
+    }
+}`,
+yaml:R`# rules/policies/posts.yml
+$vars:
+  user: { optional: true, about: The signed-in user; null for a guest. }
+  post: { about: The post. }
+
+signed_in!: vars.user != null
+is_owner!: signed_in and vars.user.id = vars.post.user_id
+is_editor!: signed_in and vars.user.role in ["editor", "admin"]
+
+abilities:
+  update:
+    $value!: is_owner or is_editor
+    message: Only the author or an editor can change this post.
+  publish:
+    $value!: is_editor and vars.post.status = "review"
+    message: An editor publishes a post once it is in review.
+  delete:
+    $value!: signed_in and vars.user.role = "admin"
+    message: Only admins delete posts.`,
+after:R`#[derive(Deserialize)]
+struct Ability {
+    #[serde(rename = "$value")]
+    allowed: Option<bool>,   // FEEL can give null: null denies
+    message: String,
+}
+
+#[policy]
+impl PostPolicy {
+    pub fn update(user: &User, post: &Post) -> Access { decide("update", user, post) }
+    pub fn publish(user: &User, post: &Post) -> Access { decide("publish", user, post) }
+    pub fn delete(user: &User, post: &Post) -> Access { decide("delete", user, post) }
+}
+
+// a plain impl block: #[policy] would make every pub fn an ability
+fn decide(ability: &str, user: &User, post: &Post) -> Access {
+    #[derive(Deserialize)]
+    struct File { abilities: HashMap<String, Ability> }
+
+    let Ok(file) = SCRUSTED.resolve_as::<File>("policies/posts.yml", &vars! { user: user, post: post }, &ResolveOptions::default()) else {
+        return Access::deny("Permission rules are unavailable.");
+    };
+    match file.abilities.get(ability) {
+        Some(Ability { allowed: Some(true), .. }) => Access::allow(),
+        Some(denied) => Access::deny(&denied.message),
+        None => Access::deny("No rule for this action."),
+    }
+}`},
+
+{id:'workflows',title:'Workflow decisions, recorded so replays stay the same',
+seam:'<code>handle</code> replays from the top and must be deterministic. The rule file is resolved inside <code>run.step</code>, whose result is recorded, so a run in flight replays the decision it already made even after a reload.',
+live:'How long to wait before a nudge, which template to send, who gets a success manager. The order of steps stays in Rust.',
+rust:R`#[workflow(name = "onboard-user", queue = "workflows")]
+impl OnboardUser {
+    async fn handle(self, run: &Run) -> laravel::Result<()> {
+        run.step("send welcome email", self.send_welcome_email()).await?;
+
+        let days = if self.plan == Plan::Trial { 2 } else { 5 };
+        run.sleep(days.days()).await?;
+
+        let active = run.step("check activity", self.has_logged_in()).await?;
+        if !active {
+            let template = if self.plan == Plan::Trial { "trial-ending" } else { "getting-started" };
+            run.step("send nudge", self.send_nudge(template)).await?;
+        }
+        Ok(())
+    }
+}`,
+yaml:R`# rules/workflows/onboarding.yml
+$vars:
+  user: { about: "plan and country of the new user" }
+  active: { type: boolean, optional: true, about: Logged in since sign-up. Null before the check. }
+
+nudge_after_days!: if vars.user.plan = "trial" then 2 else 5
+send_nudge!: vars.active = false
+nudge_template!: |
+  if vars.user.plan = "trial" then "trial-ending"
+  else "getting-started"
+assign_manager!: vars.user.plan = "enterprise"`,
+after:R`#[derive(Serialize, Deserialize)]
+struct Onboarding {
+    nudge_after_days: u32,
+    send_nudge: bool,
+    nudge_template: String,
+    assign_manager: bool,
+}
+
+#[workflow(name = "onboard-user", queue = "workflows")]
+impl OnboardUser {
+    async fn handle(self, run: &Run) -> laravel::Result<()> {
+        run.step("send welcome email", self.send_welcome_email()).await?;
+
+        // decided in a step: recorded once, replayed as recorded
+        let plan = run.step("decide", self.decide(None)).await?;
+        if plan.assign_manager {
+            run.step("assign manager", self.assign_manager()).await?;
+        }
+        run.sleep(plan.nudge_after_days.days()).await?;
+
+        let active = run.step("check activity", self.has_logged_in()).await?;
+        let later = run.step("decide again", self.decide(Some(active))).await?;
+        if later.send_nudge {
+            run.step("send nudge", self.send_nudge(&later.nudge_template)).await?;
+        }
+        Ok(())
+    }
+}
+
+impl OnboardUser {
+    async fn decide(&self, active: Option<bool>) -> laravel::Result<Onboarding> {
+        Ok(SCRUSTED.resolve_as("workflows/onboarding.yml", &vars! { user: self, active: active }, &ResolveOptions::default())?)
+    }
+}`},
+
+{id:'order-states',title:'Order processing as a state machine',
+seam:'One call gives the next state, the events allowed now (for the buttons) and the effects to run. A marker turns <code>run!job:</code> into a job the app dispatches.',
+live:'Transitions and their guards, which effects run on which transition. New states need the Rust enum to know them.',
+rust:R`pub async fn fire(order: &mut Order, event: Event) -> laravel::Result<()> {
+    use {State::*, Event::*};
+    let next = match (order.state, event) {
+        (Draft, Pay) if order.total > 0 => Paid,
+        (Draft, Cancel) => Cancelled,
+        (Paid, Ship) if order.in_stock => Shipped,
+        (Paid, Cancel) => Refunded,
+        (Shipped, Deliver) => Delivered,
+        (Shipped, Return) => Refunded,
+        (state, event) => return Err(Error::conflict(format!("Cannot {event} from {state}"))),
+    };
+    order.state = next;
+    order.save().await?;
+
+    if next == Paid { SendReceipt { order_id: order.id }.dispatch().await?; }
+    if next == Refunded { RefundPayment { order_id: order.id }.dispatch().await?; }
+    WriteAudit { order_id: order.id, event }.dispatch().await?;
+    Ok(())
+}`,
+yaml:R`# rules/orders/order-states.yml
+$extends: scripted-yaml/state-machine
+
+$schema:
+  State: [draft, paid, shipped, delivered, cancelled, refunded]
+
+$vars:
+  state: { default: draft }
+  order: { about: "total, in_stock" }
+
+$replace:
+  transitions:
+    - from: draft
+      on: pay
+      to: paid
+      $if!: vars.order.total > 0
+    - from: draft
+      on: cancel
+      to: cancelled
+    - from: paid
+      on: ship
+      to: shipped
+      $if!: vars.order.in_stock
+    - from: paid
+      on: cancel
+      to: refunded
+    - from: shipped
+      on: deliver
+      to: delivered
+    - from: shipped
+      on: return
+      to: refunded
+
+  effects:
+    - name: receipt
+      run!job: SendReceipt
+      $if!: changed and next = "paid"
+    - name: refund
+      run!job: RefundPayment
+      $if!: changed and next = "refunded"
+    - name: audit
+      run!job: WriteAudit
+      $if!: changed`,
+after:R`#[derive(Deserialize)]
+struct Machine {
+    next: State,
+    allowed: Vec<Event>,
+    error: Option<String>,
+    effects: Vec<Effect>,
+}
+
+#[derive(Deserialize)]
+struct Effect { name: String, run: Job }   // the "job" marker made it at load
+
+pub async fn fire(order: &mut Order, event: Event) -> laravel::Result<()> {
+    let machine: Machine = SCRUSTED.resolve_as("orders/order-states.yml", &vars! {
+        state: order.state,
+        event: event,
+        order: &*order,
+    }, &ResolveOptions::default())?;
+    if let Some(error) = machine.error {
+        return Err(Error::conflict(error));
+    }
+    order.state = machine.next;
+    order.save().await?;
+    for effect in machine.effects {
+        effect.run.dispatch_for(order).await?;
+    }
+    Ok(())
+}
+
+// the buttons on the order page: the same file, no event
+pub fn actions(order: &Order) -> Vec<Event> {
+    SCRUSTED.resolve_as::<Machine>("orders/order-states.yml", &vars! { state: order.state, order: order }, &ResolveOptions::default())
+        .map(|m| m.allowed)
+        .unwrap_or_default()
+}`,demo:true},
+
+{id:'pricing',title:'Pricing, discounts and shipping options',
+seam:'The checkout handler loads the cart and the customer, passes them in, and reads the totals and the options to offer.',
+live:'Who counts as VIP, discount rates and thresholds, free-shipping limit, which options a customer sees, the message.',
+rust:R`fn price(cart: &Cart, customer: &Customer) -> Checkout {
+    let is_vip = customer.orders.len() >= 10 || customer.tags.contains("vip");
+    let loyalty = if is_vip { cart.subtotal * 0.05 } else { 0.0 };
+    let volume = if cart.subtotal >= 200.0 { 15.0 } else { 0.0 };
+    let discount = loyalty.max(volume);
+    let to_pay = cart.subtotal - discount;
+
+    let mut shipping = vec![Shipping::new("Standard", if to_pay >= 50.0 { 0.0 } else { 4.90 })];
+    if is_vip {
+        shipping.push(Shipping::new("Express", 12.90));
+    }
+    let message = format!("You pay {to_pay} and save {discount}.");
+    Checkout { to_pay, discount, shipping, message }
+}`,
+yaml:R`# rules/shop/discounts.yml (examples/discounts.yml of this repo)
+$vars:
+  cart:     { about: The order. Its subtotal is used here. }
+  customer: { about: The buyer. Past orders and tags. }
+
+is_vip!: |
+  count(vars.customer.orders) >= 10
+  or "vip" in vars.customer.tags
+
+discount:
+  loyalty!: if is_vip then vars.cart.subtotal * 0.05 else 0
+  volume!: if vars.cart.subtotal >= 200 then 15 else 0
+  $value!: max(loyalty, volume)
+  note: The bigger of the two discounts applies.
+
+to_pay!: vars.cart.subtotal - discount
+
+shipping:
+  - name: Standard
+    price!: if to_pay >= 50 then 0 else 4.90
+  - name: Express
+    price: 12.90
+    $if!: is_vip
+
+message: You pay {{ to_pay }} and save {{ discount }}.`,
+after:R`#[derive(Deserialize)]
+struct Checkout {
+    to_pay: Decimal,
+    discount: Discounted,
+    shipping: Vec<Shipping>,
+    message: String,
+}
+
+#[derive(Deserialize)]
+struct Discounted {
+    #[serde(rename = "$value")]
+    amount: Decimal,
+    note: String,
+}
+
+async fn checkout(request: Request) -> laravel::Result<Response> {
+    let cart = Cart::current(&request).await?;
+    let customer = request.user().customer().await?;
+
+    let price: Checkout = SCRUSTED.resolve_as("shop/discounts.yml", &vars! { cart: cart, customer: customer }, &ResolveOptions::default())?;
+    view("checkout", price)
+}`},
+
+{id:'navigation',title:'Navigation menu for each user',
+seam:'The shared page props for every page: the menu filtered for the user, the active item and the breadcrumbs, from the bundled <code>navigation-ui</code> template.',
+live:'Menu items, who sees them, which feature flag shows a section. The client renders what it receives.',
+rust:R`fn navigation(user: &User, features: &Features, path: &str) -> Vec<MenuItem> {
+    let mut menu = vec![MenuItem::link("Dashboard", "/"), MenuItem::link("Projects", "/projects")];
+    if features.reports {
+        menu.push(MenuItem::link("Reports", "/reports"));
+    }
+    if user.role == Role::Admin {
+        let mut admin = MenuItem::group("Admin");
+        admin.push(MenuItem::link("Users", "/admin/users"));
+        if user.owner {
+            admin.push(MenuItem::link("Billing", "/admin/billing"));
+        }
+        menu.push(admin);
+    }
+    mark_active(&mut menu, path);   // and breadcrumbs: another 30 lines
+    menu
+}`,
+yaml:R`# rules/ui/navigation.yml
+$extends: scripted-yaml/navigation-ui
+
+$vars:
+  user: { about: The signed-in user. }
+  features: { about: Feature flags of the team. }
+
+$replace:
+  menu:
+    - label: Dashboard
+      path: /
+    - label: Projects
+      path: /projects
+    - label: Reports
+      path: /reports
+      $if!: vars.features.reports
+    - label: Admin
+      $if!: vars.user.role = "admin"
+      items:
+        - label: Users
+          path: /admin/users
+        - label: Billing
+          path: /admin/billing
+          $if!: vars.user.owner`,
+after:R`#[derive(Serialize, Deserialize)]
+struct Navigation {
+    menu: Vec<MenuItem>,
+    active: Vec<String>,
+    breadcrumbs: Vec<Crumb>,
+}
+
+// sketch: shared props, the same for every page
+fn shared_props(request: &Request) -> laravel::Result<Navigation> {
+    Ok(SCRUSTED.resolve_as("ui/navigation.yml", &vars! {
+        path: request.path(),
+        user: request.user(),
+        features: request.team().features(),
+    }, &ResolveOptions::default())?)
+}
+// at /admin/users an admin gets breadcrumbs: Admin › Users`}
+];
+
+const NAV={'rate-limits':'Rate limits',throttling:'Throttling',validation:'Validation',notifications:'Notifications',authorization:'Authorization',workflows:'Workflows','order-states':'Order states',pricing:'Pricing',navigation:'Navigation UI'};
+const tabs=[['rust','Rust today','rust'],['yaml','Rules in YAML','yaml'],['after','Rust with Scrusted-yaml','rust']];
+document.getElementById('toc').innerHTML='<a href="#reload">Live reload</a>'+cases.map(c=>'<a href="#'+c.id+'">'+NAV[c.id]+'</a>').join('')+'<a href="#guarantees">Guarantees</a>';
+const FILES={rust:'today',yaml:'rules',after:'with Scrusted-yaml'};
+const pane=(c,k,j,label)=>{
+  const file=k==='yaml'?(c.yaml.match(/^# (\S+)/)||[,''])[1]:'';
+  return '<div class="pane"><header><span class="n">'+(j+1)+'</span>'+label+(file?' <span class="file">'+esc(file)+'</span>':'')+'<button data-copy="'+c.id+'" data-k="'+k+'">Copy</button></header><pre>'+lines(hl(k==='yaml'?'yaml':'rust',c[k]))+'</pre></div>';
+};
+document.getElementById('cases').innerHTML=cases.map((c,i)=>`
+<section class="case" id="${c.id}" aria-labelledby="${c.id}-h">
+  <div class="chead"><h2 id="${c.id}-h"><span class="num">${i+1}.</span>${esc(c.title)}</h2><button class="fsb" data-fs="${c.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button></div>
+  <div class="meta"><div><b>Where it plugs in</b>${c.seam}</div><div><b>What changes live</b>${c.live}</div></div>
+  <div class="cmp">${tabs.map(([k,l],j)=>pane(c,k,j,l)).join('')}</div>
+  ${c.demo?'<div class="card">'+demoHtml()+'</div>':''}
+</section>`).join('');
+let fsOn=null;
+function setFs(sec,on){
+  if(fsOn&&fsOn!==sec)setFs(fsOn,false);
+  sec.classList.toggle('fs',on);document.body.classList.toggle('lock',on);fsOn=on?sec:null;
+  const b=sec.querySelector('.fsb');b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Exit full screen':'Full screen';
+  try{if(on&&sec.requestFullscreen)sec.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(_){}
+  if(on)sec.scrollTop=0;else sec.scrollIntoView({block:'start'});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn)setFs(fsOn,false)});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsOn)setFs(fsOn,false)});
+document.getElementById('cases').addEventListener('click',e=>{
+  const f=e.target.closest('[data-fs]');if(f){const sec=document.getElementById(f.dataset.fs);setFs(sec,!sec.classList.contains('fs'));return}
+  const cp=e.target.closest('[data-copy]');if(!cp)return;
+  const c=cases.find(x=>x.id===cp.dataset.copy);
+  navigator.clipboard.writeText(c[cp.dataset.k]).then(()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy',1400)},()=>{cp.textContent='Select to copy'});
+});
+
+/* ---------- order state machine demo (mirrors order-states.yml) ---------- */
+function demoHtml(){return `<div class="sm" id="sm" style="margin:0">
+  <div><h3>Try it: what <code>resolve</code> returns</h3>
+    <div class="states" id="sm-states"></div>
+    <label class="chk"><input type="checkbox" id="sm-stock" checked> In stock</label>
+    <label class="chk"><input type="checkbox" id="sm-total" checked> Total above 0</label>
+    <div class="btns" id="sm-events"></div>
+    <p class="cap">A sample order. Buttons are the events; the ones in <code>allowed</code> are enabled.</p></div>
+  <div class="out" id="sm-out" aria-live="polite"></div></div>`}
+const T=[['draft','pay','paid',o=>o.total>0],['draft','cancel','cancelled'],['paid','ship','shipped',o=>o.in_stock],['paid','cancel','refunded'],['shipped','deliver','delivered'],['shipped','return','refunded']];
+const STATES=['draft','paid','shipped','delivered','cancelled','refunded'],EVENTS=['pay','ship','deliver','cancel','return'];
+let sm={state:'draft',last:null};
+function machine(state,event,o){
+  const rows=T.filter(r=>!r[3]||r[3](o));
+  const allowed=rows.filter(r=>r[0]===state).map(r=>r[1]);
+  const match=rows.filter(r=>r[0]===state&&r[1]===event);
+  const changed=match.length>0,next=changed?match[0][2]:state;
+  const effects=[changed&&next==='paid'&&'receipt',changed&&next==='refunded'&&'refund',changed&&'audit'].filter(Boolean);
+  return{allowed,next,changed,final:rows.filter(r=>r[0]===next).length===0,error:event&&!changed?'Cannot '+event+' from '+state:null,effects};
+}
+function drawSm(){
+  const o={in_stock:document.getElementById('sm-stock').checked,total:document.getElementById('sm-total').checked?50:0};
+  const m=machine(sm.state,null,o);
+  document.getElementById('sm-states').innerHTML=STATES.map(s=>'<span class="st'+(s===sm.state?' on':'')+'">'+s+'</span>').join('');
+  document.getElementById('sm-events').innerHTML=EVENTS.map(e=>'<button data-ev="'+e+'"'+(m.allowed.includes(e)?'':' disabled')+'>'+e+'</button>').join('')+'<button data-ev="reset">Reset</button>';
+  const fin=T.filter(t=>t[0]===sm.state&&(!t[3]||t[3](o))).length===0;
+  const r=sm.last;
+  document.getElementById('sm-out').innerHTML=
+    '<div><b>state</b>: '+esc(sm.state)+'</div><div><b>allowed</b>: ['+m.allowed.map(esc).join(', ')+']</div>'+
+    (r?'<div><b>event</b>: '+esc(r.event)+'</div><div><b>error</b>: '+esc(String(r.error))+'</div><div><b>effects</b>: ['+r.effects.join(', ')+']</div>':'<div><b>event</b>: null</div>')+
+    '<div><b>final</b>: '+fin+'</div>';
+}
+const smEl=document.getElementById('sm');
+if(smEl){
+  smEl.addEventListener('click',e=>{
+    const b=e.target.closest('[data-ev]');if(!b)return;
+    if(b.dataset.ev==='reset'){sm={state:'draft',last:null};drawSm();return}
+    const o={in_stock:document.getElementById('sm-stock').checked,total:document.getElementById('sm-total').checked?50:0};
+    const m=machine(sm.state,b.dataset.ev,o);
+    sm={state:m.next,last:{...m,event:b.dataset.ev}};drawSm();
+  });
+  smEl.addEventListener('change',()=>{sm.last=null;drawSm()});
+  drawSm();
+}
+
+/* ---------- live reload simulation (mirrors rate-limits.yml) ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let live={v:1,plans:{free:60,pro:600,enterprise:3000},routes:{uploads:6,search:2}},busy=false;
+const log=document.getElementById('log'),steps=[...document.querySelectorAll('.step')];
+function limitFor(cfg,plan,route){const pm=cfg.plans[plan],s=cfg.routes[route];return s?Math.floor(pm/s):pm}
+function addLine(html){const d=document.createElement('div');d.innerHTML=html;log.appendChild(d);while(log.children.length>9)log.firstChild.remove()}
+function tick(){
+  const plans=['free','pro','enterprise'],routes=['api','uploads','search'];
+  const p=plans[Math.random()*3|0],r=routes[Math.random()*3|0],t=new Date().toTimeString().slice(0,8);
+  addLine(esc(t)+'  '+p.padEnd(10)+' /'+r.padEnd(8)+' → <span class="v">'+limitFor(live,p,r)+'/min</span>  v'+live.v);
+}
+function served(){
+  document.getElementById('ver').textContent='rate-limits.yml v'+live.v;
+  document.getElementById('cfg').textContent='free '+live.plans.free+'/min · pro '+live.plans.pro+'/min';
+}
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+async function save(change){
+  if(busy)return;busy=true;
+  const v=document.getElementById('verdict');v.className='verdict';v.textContent='';
+  steps.forEach(s=>s.className='step');
+  for(let i=0;i<5;i++){
+    steps[i].classList.add('run');await wait(420);steps[i].classList.remove('run');
+    if(change.failAt===i){
+      steps[i].classList.add('fail');
+      v.className='verdict bad';v.textContent=change.problem+' Still serving v'+live.v+'.';
+      addLine('<span class="x">reload refused: '+esc(change.short)+'</span>');
+      busy=false;return;
+    }
+    steps[i].classList.add('pass');
+  }
+  live={v:live.v+1,plans:{...live.plans,...change.plans},routes:{...live.routes,...change.routes}};
+  served();v.className='verdict ok';v.textContent='Swapped. The next request reads v'+live.v+'; requests already running finish on v'+(live.v-1)+'.';
+  addLine('<span class="v">reload: v'+live.v+' is live</span>');busy=false;
+}
+document.getElementById('b-good').onclick=()=>save({plans:{free:live.plans.free===60?90:live.plans.free+30}});
+document.getElementById('b-typo').onclick=()=>save({failAt:1,short:'unknown name vars.plna',problem:'rate-limits.yml:25  limit!  unknown name "vars.plna"; did you mean "vars.plan"?'});
+document.getElementById('b-test').onclick=()=>save({failAt:3,short:'per_minute is not a number',problem:'rate-limits.yml  plans.free.per_minute  Limits.per_minute is u32, the file gives "sixty".'});
+document.getElementById('b-reset').onclick=()=>{if(busy)return;live={v:1,plans:{free:60,pro:600,enterprise:3000},routes:{uploads:6,search:2}};served();steps.forEach(s=>s.className='step');document.getElementById('verdict').textContent='';log.innerHTML=''};
+for(let i=0;i<6;i++)tick();
+const timer=setInterval(tick,1300);
+
+/* ---------- guarantees ---------- */
+document.getElementById('setup').innerHTML=lines(hlRust(R`// Cargo.toml: scrusted-yaml = { version = "0.1", features = ["live"] }
+use scrusted_yaml::{DiskFiles, MarkerOutput, ResolveOptions, ScrustedYaml, live::{Live, ReloadEvent}, vars};
+
+pub static SCRUSTED: LazyLock<Live> = LazyLock::new(|| {
+    ScrustedYaml::builder()
+        .files(DiskFiles::new("rules/"))
+        .marker("job", |source| Ok(MarkerOutput::Host(Arc::new(Job::named(source.to_text())))))
+        .strict(true)                                   // a warning blocks a reload too
+        .run_tests(true)                                // each file's $tests must pass
+        .shape::<Limits>("rate-limits.yml")             // the output must deserialize into Limits
+        .build()
+        .and_then(|library| library.live())             // load every file, then watch the folder
+        .expect("rules/ does not load")                 // at boot a bad file stops the app
+});
+
+// on each request: an atomic load, then a resolve in memory
+let limits: Limits = SCRUSTED.resolve_as("rate-limits.yml", &vars! { plan: plan, route: route }, &ResolveOptions::default())?;
+
+// for logs and the admin page
+SCRUSTED.on_reload(|event| match event {
+    ReloadEvent::Reloaded { generation, files } => tracing::info!(generation, ?files, "rules reloaded"),
+    ReloadEvent::Refused { files, problems } => tracing::error!(?files, ?problems, "change refused"),
+});
+SCRUSTED.status();                      // each file's live version and its last refused change
+SCRUSTED.rollback("rate-limits.yml")?;  // the previous good version, through the same gates`));
+const G=[
+['A broken file never goes live','Parse, validate (names, schema, FEEL syntax), the file\'s <code>$tests</code> if it has any, and the Rust shape check run before the swap. Any error keeps the old version and is reported with file, line and key.'],
+['Rust never reads a shape it does not expect','With <code>.shape::&lt;T&gt;()</code> the file is resolved and deserialized into the Rust struct before the swap. A renamed key or a wrong type is refused at reload, not discovered at request time.'],
+['No request sees half a file','The parsed file is swapped with one atomic pointer write (<code>arc-swap</code>). A request that started on v6 finishes on v6.'],
+['A dependency change reloads its dependents','A file names everything it uses in <code>$extends</code>, <code>$import</code> and <code>$dsl</code>. Saving <code>base.yml</code> rechecks every file that extends it, and swaps them together or not at all.'],
+['Requests stay fast','Parsing happens once per version. A request does an Arc load and a resolve in memory: no file access, no lock, no async.'],
+['Rules can live in the database','The <code>Files</code> abstraction reads text from anywhere. An admin screen saves a row; the same gates run before it goes live.'],
+['Several servers','Each server watches its own copy (deployed files or a shared volume). With rules in the database, each server polls with <code>.poll(Duration::from_secs(5))</code> and runs the same gates.']];
+document.getElementById('gt').innerHTML=G.map(([a,b])=>'<tr><td><b>'+a+'</b></td><td>'+b+'</td></tr>').join('');
+const L=[
+['A number, threshold, rate or text','Live','Values and formulas are data of the file.'],
+['A condition, a guard, who sees an item','Live','Formulas and <code>$if!</code> are resolved per call.'],
+['An item added to a list or table (a plan, a route, a menu item)','Live','As long as Rust reads it through a field it already knows.'],
+['A transition between states Rust already knows','Live','A state Rust has no enum variant for is refused by the shape check.'],
+['A new field Rust must read','Deploy','The struct changes, so the code changes.'],
+['A new marker, host function or Rust type','Deploy','The file can only call what the app registers.'],
+['A workflow run already in flight','Keeps its decision','Decisions are recorded by <code>run.step</code>; a replay reads the record.'],
+['The order of steps in a workflow','Deploy','Control flow stays in Rust, by design.']];
+document.getElementById('lt').innerHTML=L.map(([a,b,c])=>'<tr><td>'+a+'</td><td><b>'+b+'</b></td><td>'+c+'</td></tr>').join('');
+}
+</script>
+</body>
+</html>

@@ -7,6 +7,13 @@
 Rate limits, validation rules, permissions, prices, order states: keep them in
 files you can read and change, and let your Rust application run them.
 
+<p align="center">
+  <img src="docs/images/spec-and-agent.png" width="880"
+       alt="The agent builds the app around the rules; the application code runs the rules from the YAML spec; the developer edits a rule and it reloads live">
+</p>
+
+**[See the examples side by side →](https://davertmik.github.io/scrusted-yaml/)** Rust code today, the rule file, and the Rust code that reads it, with a live reload simulation.
+
 - **Live reload.** Edit a rule file on a running server. The change goes live only after it validates and its tests pass, in one atomic swap; a broken change is refused and the previous version keeps serving.
 - **Typed results.** A file resolves into your own `serde` structs. A change that no longer fits the struct is refused at reload, not discovered on a request.
 - **Fast.** Formulas are parsed once. Resolving is synchronous, `Send + Sync`, and takes microseconds, so it runs inside a request handler.
@@ -26,6 +33,11 @@ build and a deploy.
 types, the I/O and the wiring; the file keeps the numbers, the conditions and
 the texts. Someone who does not write Rust can read the file, and change it
 while the server runs.
+
+<p align="center">
+  <img src="docs/images/rules-define-code.png" width="880"
+       alt="A big box of application code (request handlers, database queries, API requests, templates) and a small circle of business rules that defines it">
+</p>
 
 ### Why YAML?
 
