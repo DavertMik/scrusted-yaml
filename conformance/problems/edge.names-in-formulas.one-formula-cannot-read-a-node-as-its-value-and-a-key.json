@@ -1,0 +1,25 @@
+{
+  "id": "edge/names-in-formulas/one-formula-cannot-read-a-node-as-its-value-and-a-key",
+  "test": "test/edge.test.ts: names in formulas > one formula cannot read a node as its $value and a key beside it",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "check:\n  $value!: 1 > 2\n  message: No.\nx!: if check then \"ok\" else check.message\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 4,
+      "key": "x!",
+      "severity": "error",
+      "message": "one formula reads \"check\" as a value and \"check.message\" inside it; read one of them through a key of its own"
+    }
+  ]
+}

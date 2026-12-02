@@ -1,0 +1,22 @@
+{
+  "id": "edge/variables/a-name-matched-by-a-pattern-is-no-typo",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/edge.test.ts: variables > a name matched by a pattern is no typo",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  '/[A-Z][A-Z0-9_]*/': { optional: true }\nci!: vars.CI = null\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "ci": true
+  }
+}

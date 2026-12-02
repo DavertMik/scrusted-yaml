@@ -1,0 +1,37 @@
+{
+  "id": "scripted-yaml/schema/a-missing-field-and-a-word-outside-its-type-are-errors-an",
+  "test": "test/scripted-yaml.test.ts: $schema > a missing field and a word outside its type are errors; an unlisted key is a warning",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$schema:\n  required: [name, stages*:Stage]\n  optional: [target:Target]\n  Stage:\n    required: [id, title]\n    optional: [run, task]\n  Target: [issue, pr]\nname: demo\ntarget: branch\ncolour: red\nstages:\n  - { id: a }\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 10,
+      "key": "target",
+      "severity": "error",
+      "message": "\"branch\" is not one of: issue, pr"
+    },
+    {
+      "file": "x.yml",
+      "line": 11,
+      "key": "colour",
+      "severity": "warning",
+      "message": "\"colour\" is not a field of the schema"
+    },
+    {
+      "file": "x.yml",
+      "line": 13,
+      "key": "stages.a",
+      "severity": "error",
+      "message": "missing required field \"title\""
+    }
+  ]
+}

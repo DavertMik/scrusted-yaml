@@ -1,0 +1,267 @@
+{
+  "id": "examples/signup/2",
+  "about": "good values",
+  "file": "examples/signup.yml",
+  "files": {
+    "examples/signup.yml": "# Form: a sign-up form of two tabs, on the bundled template. The application passes what the user entered.\n\n$extends: scripted-yaml/forms\n\n$replace:\n  title: Sign up\n  submit: Create account\n  tabs:\n    - id: account\n      label: Account\n    - id: profile\n      label: Profile\n  fields:\n    - name: email\n      type: email\n      label: Email\n      tab: account\n      required: true\n      tooltip: We never share it.\n    - name: password\n      type: password\n      label: Password\n      tab: account\n      required: true\n      min: 8\n    - name: confirm\n      type: password\n      label: Repeat the password\n      tab: account\n      required: true\n    - name: age\n      type: number\n      label: Age\n      tab: profile\n      min: 18\n      max: 120\n    - name: plan\n      type: select\n      label: Plan\n      tab: profile\n      options: [free, team]\n      required: true\n    - name: company\n      type: text\n      label: Company\n      tab: profile\n      required: true\n      $if!: value(\"plan\") = \"team\"\n  rules:\n    - field: confirm\n      tab: account\n      message: The passwords differ\n      $if!: value(\"confirm\") != null and value(\"confirm\") != value(\"password\")\n",
+    "scripted-yaml/forms": "# Forms: fields with types, labels and tooltips, tabs, and the errors for the values entered.\n#\n# Your file, after `$extends: scripted-yaml/forms`:\n#   $replace:\n#     title: Sign up\n#     tabs:                                    leave out for a form of one page\n#       - id: account\n#         label: Account\n#     fields:\n#       - name: email\n#         type: email\n#         label: Email\n#         tab: account\n#         required: true\n#         tooltip: We never share it.\n#       - name: age\n#         type: number\n#         min: 18                              min and max: the number, or the length of a text\n#       - name: plan\n#         type: select\n#         options: [free, team]\n#       - name: company\n#         type: text\n#         $if!: value(\"plan\") = \"team\"         shown to some\n#     rules:                                   checks across fields: the row is an error when `$if!` is true\n#       - field: confirm\n#         message: The passwords differ\n#         $if!: value(\"confirm\") != value(\"password\")\n# The application passes `values`, by field name. `value(\"plan\")` reads one: null while it is empty\n# or not passed, so the file resolves with no values at all, to draw the empty form.\n# A number may arrive as text (\"42\"), as a form sends it.\n\n$schema:\n  required: [fields*:Field]\n  optional: [title, submit, tabs*:Tab, rules*:Rule, errors, valid, steps]\n  Field:\n    key: name\n    required: [name, type:FieldType]\n    optional: [label, tooltip, placeholder, tab, required, min, max, pattern, options*, default]\n  Tab:\n    required: [id, label]\n  Rule:\n    key: field\n    required: [field, message]\n    optional: [tab]\n  FieldType: [text, email, number, password, textarea, select, radio, checkbox, date, file, hidden]\n\n$vars:\n  values: { default: {}, about: \"What the user entered, by field name.\" }\n\n$functions:\n  named(field)!: if get value(field, \"label\") != null then field.label else field.name\n  # What the user entered in a field; null while it is empty or not passed yet.\n  value(name)!: get value(vars.values, name)\n  # What is wrong with one value: the first check that fails, or null.\n  wrong(field, entered)!: >-\n    {\n      min: get value(field, \"min\"), max: get value(field, \"max\"),\n      pattern: get value(field, \"pattern\"), options: get value(field, \"options\"),\n      text: if entered = null then \"\" else if entered instance of string then entered else string(entered),\n      amount: if field.type != \"number\" then string length(text)\n        else if entered instance of number then entered\n        else if matches(text, \"^-?[0-9]+([.][0-9]+)?$\") then number(text)\n        else null,\n      result:\n        if entered = null or entered = \"\" or entered = false then (if get value(field, \"required\") = true then \"is required\" else null)\n        else if amount = null then \"is not a number\"\n        else if field.type = \"email\" and not(matches(text, \"^[^@\\\\s]+@[^@\\\\s]+[.][^@\\\\s]+$\")) then \"is not an email address\"\n        else if min != null and amount < min then \"must be at least \" + string(min)\n        else if max != null and amount > max then \"must be at most \" + string(max)\n        else if pattern != null and not(matches(text, pattern)) then \"has the wrong format\"\n        else if options != null and not(list contains(options, entered)) then \"is not one of the options\"\n        else null\n    }.result\n  checked()!: 'for entry in fields return { field: entry.name, tab: get value(entry, \"tab\"), problem: wrong(entry, value(entry.name)), label: named(entry) }'\n  placed(tab_id)!: fields[get value(item, \"tab\") = tab_id].name\n  failed(tab_id)!: count(errors[tab = tab_id])\n\ntitle: Form\nsubmit: Save\ntabs: []\nfields: []\nrules: []\n\nerrors!: 'concatenate(for row in checked()[problem != null] return { field: row.field, tab: row.tab, message: row.label + \" \" + row.problem }, for rule in rules return { field: rule.field, tab: get value(rule, \"tab\"), message: rule.message })'\nvalid!: count(errors) = 0\n# Per tab: its fields and how many errors it holds.\nsteps!: 'for step in tabs return { id: step.id, label: step.label, fields: placed(step.id), errors: failed(step.id) }'\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "values": {
+      "email": "ada@example.com",
+      "password": "secret123",
+      "confirm": "secret123",
+      "age": 36,
+      "plan": "team",
+      "company": "Acme"
+    }
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "title": "Sign up",
+    "submit": "Create account",
+    "tabs": [
+      {
+        "id": "account",
+        "label": "Account"
+      },
+      {
+        "id": "profile",
+        "label": "Profile"
+      }
+    ],
+    "fields": [
+      {
+        "name": "email",
+        "type": "email",
+        "label": "Email",
+        "tab": "account",
+        "required": true,
+        "tooltip": "We never share it."
+      },
+      {
+        "name": "password",
+        "type": "password",
+        "label": "Password",
+        "tab": "account",
+        "required": true,
+        "min": 8
+      },
+      {
+        "name": "confirm",
+        "type": "password",
+        "label": "Repeat the password",
+        "tab": "account",
+        "required": true
+      },
+      {
+        "name": "age",
+        "type": "number",
+        "label": "Age",
+        "tab": "profile",
+        "min": 18,
+        "max": 120
+      },
+      {
+        "name": "plan",
+        "type": "select",
+        "label": "Plan",
+        "tab": "profile",
+        "options": [
+          "free",
+          "team"
+        ],
+        "required": true
+      },
+      {
+        "name": "company",
+        "type": "text",
+        "label": "Company",
+        "tab": "profile",
+        "required": true
+      }
+    ],
+    "rules": [],
+    "errors": [],
+    "valid": true,
+    "steps": [
+      {
+        "id": "account",
+        "label": "Account",
+        "fields": [
+          "email",
+          "password",
+          "confirm"
+        ],
+        "errors": 0
+      },
+      {
+        "id": "profile",
+        "label": "Profile",
+        "fields": [
+          "age",
+          "plan",
+          "company"
+        ],
+        "errors": 0
+      }
+    ]
+  },
+  "merged": {
+    "$schema": {
+      "required": [
+        "fields*:Field"
+      ],
+      "optional": [
+        "title",
+        "submit",
+        "tabs*:Tab",
+        "rules*:Rule",
+        "errors",
+        "valid",
+        "steps"
+      ],
+      "Field": {
+        "key": "name",
+        "required": [
+          "name",
+          "type:FieldType"
+        ],
+        "optional": [
+          "label",
+          "tooltip",
+          "placeholder",
+          "tab",
+          "required",
+          "min",
+          "max",
+          "pattern",
+          "options*",
+          "default"
+        ]
+      },
+      "Tab": {
+        "required": [
+          "id",
+          "label"
+        ]
+      },
+      "Rule": {
+        "key": "field",
+        "required": [
+          "field",
+          "message"
+        ],
+        "optional": [
+          "tab"
+        ]
+      },
+      "FieldType": [
+        "text",
+        "email",
+        "number",
+        "password",
+        "textarea",
+        "select",
+        "radio",
+        "checkbox",
+        "date",
+        "file",
+        "hidden"
+      ]
+    },
+    "$vars": {
+      "values": {
+        "default": {},
+        "about": "What the user entered, by field name."
+      }
+    },
+    "$functions": {
+      "named(field)!": "if get value(field, \"label\") != null then field.label else field.name",
+      "value(name)!": "get value(vars.values, name)",
+      "wrong(field, entered)!": "{\n  min: get value(field, \"min\"), max: get value(field, \"max\"),\n  pattern: get value(field, \"pattern\"), options: get value(field, \"options\"),\n  text: if entered = null then \"\" else if entered instance of string then entered else string(entered),\n  amount: if field.type != \"number\" then string length(text)\n    else if entered instance of number then entered\n    else if matches(text, \"^-?[0-9]+([.][0-9]+)?$\") then number(text)\n    else null,\n  result:\n    if entered = null or entered = \"\" or entered = false then (if get value(field, \"required\") = true then \"is required\" else null)\n    else if amount = null then \"is not a number\"\n    else if field.type = \"email\" and not(matches(text, \"^[^@\\\\s]+@[^@\\\\s]+[.][^@\\\\s]+$\")) then \"is not an email address\"\n    else if min != null and amount < min then \"must be at least \" + string(min)\n    else if max != null and amount > max then \"must be at most \" + string(max)\n    else if pattern != null and not(matches(text, pattern)) then \"has the wrong format\"\n    else if options != null and not(list contains(options, entered)) then \"is not one of the options\"\n    else null\n}.result",
+      "checked()!": "for entry in fields return { field: entry.name, tab: get value(entry, \"tab\"), problem: wrong(entry, value(entry.name)), label: named(entry) }",
+      "placed(tab_id)!": "fields[get value(item, \"tab\") = tab_id].name",
+      "failed(tab_id)!": "count(errors[tab = tab_id])"
+    },
+    "title": "Sign up",
+    "submit": "Create account",
+    "tabs": [
+      {
+        "id": "account",
+        "label": "Account"
+      },
+      {
+        "id": "profile",
+        "label": "Profile"
+      }
+    ],
+    "fields": [
+      {
+        "name": "email",
+        "type": "email",
+        "label": "Email",
+        "tab": "account",
+        "required": true,
+        "tooltip": "We never share it."
+      },
+      {
+        "name": "password",
+        "type": "password",
+        "label": "Password",
+        "tab": "account",
+        "required": true,
+        "min": 8
+      },
+      {
+        "name": "confirm",
+        "type": "password",
+        "label": "Repeat the password",
+        "tab": "account",
+        "required": true
+      },
+      {
+        "name": "age",
+        "type": "number",
+        "label": "Age",
+        "tab": "profile",
+        "min": 18,
+        "max": 120
+      },
+      {
+        "name": "plan",
+        "type": "select",
+        "label": "Plan",
+        "tab": "profile",
+        "options": [
+          "free",
+          "team"
+        ],
+        "required": true
+      },
+      {
+        "name": "company",
+        "type": "text",
+        "label": "Company",
+        "tab": "profile",
+        "required": true,
+        "$if!": "value(\"plan\") = \"team\""
+      }
+    ],
+    "rules": [
+      {
+        "field": "confirm",
+        "tab": "account",
+        "message": "The passwords differ",
+        "$if!": "value(\"confirm\") != null and value(\"confirm\") != value(\"password\")"
+      }
+    ],
+    "errors!": "concatenate(for row in checked()[problem != null] return { field: row.field, tab: row.tab, message: row.label + \" \" + row.problem }, for rule in rules return { field: rule.field, tab: get value(rule, \"tab\"), message: rule.message })",
+    "valid!": "count(errors) = 0",
+    "steps!": "for step in tabs return { id: step.id, label: step.label, fields: placed(step.id), errors: failed(step.id) }"
+  }
+}

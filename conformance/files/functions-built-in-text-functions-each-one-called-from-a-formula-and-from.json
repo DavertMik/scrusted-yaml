@@ -1,0 +1,30 @@
+{
+  "id": "functions/built-in-text-functions/each-one-called-from-a-formula-and-from",
+  "about": "the variables of the test: each one, called from a formula and from {{ }}",
+  "test": "test/functions.test.ts: built-in text functions > each one, called from a formula and from {{ }}",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\ntitle: \"  Summer Sale: 50% off!  \"\nname: order line_items\ntrimmed!: trim(title)\nslug!: slug(title)\nsnake!: snakecase(name)\nkebab!: kebabcase(name)\ncamel!: camelcase(name)\npascal!: pascalcase(name)\ntitled!: titlecase(name)\ncapital!: capitalize(name)\nlower!: lowercase(\"Order ID\")\nupper!: uppercase(name)\npath: /pages/{{ slug(title) }}\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "title": "  Summer Sale: 50% off!  ",
+    "name": "order line_items",
+    "trimmed": "Summer Sale: 50% off!",
+    "slug": "summer-sale-50-off",
+    "snake": "order_line_items",
+    "kebab": "order-line-items",
+    "camel": "orderLineItems",
+    "pascal": "OrderLineItems",
+    "titled": "Order Line Items",
+    "capital": "Order line_items",
+    "lower": "order id",
+    "upper": "ORDER LINE_ITEMS",
+    "path": "/pages/summer-sale-50-off"
+  }
+}

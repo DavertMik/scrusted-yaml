@@ -1,0 +1,23 @@
+{
+  "id": "scripted-yaml/load-and-loadtext/a-file-with-errors-throws-validationfailed-carrying-the",
+  "test": "test/scripted-yaml.test.ts: load and loadText > a file with errors throws ValidationFailed carrying the problems",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "run!bash: x\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "run!bash",
+      "severity": "error",
+      "message": "no function is registered for the marker \"bash\""
+    }
+  ]
+}

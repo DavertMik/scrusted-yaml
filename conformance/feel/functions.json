@@ -1,0 +1,4907 @@
+{
+  "generator": "tools/conformance/generate.ts",
+  "source": "docs/functions.md, and tricky texts for the one-word text functions",
+  "context": {},
+  "cases": [
+    {
+      "id": "functions/1",
+      "about": "docs/functions.md, row 1",
+      "feel": "trim(\"  Summer Sale \")",
+      "result": "Summer Sale",
+      "warns": false,
+      "error": false,
+      "doc": "\"Summer Sale\""
+    },
+    {
+      "id": "functions/2",
+      "about": "docs/functions.md, row 2",
+      "feel": "lowercase(\"Summer Sale\")",
+      "result": "summer sale",
+      "warns": false,
+      "error": false,
+      "doc": "\"summer sale\""
+    },
+    {
+      "id": "functions/3",
+      "about": "docs/functions.md, row 3",
+      "feel": "uppercase(\"Summer Sale\")",
+      "result": "SUMMER SALE",
+      "warns": false,
+      "error": false,
+      "doc": "\"SUMMER SALE\""
+    },
+    {
+      "id": "functions/4",
+      "about": "docs/functions.md, row 4",
+      "feel": "capitalize(\"summer sale\")",
+      "result": "Summer sale",
+      "warns": false,
+      "error": false,
+      "doc": "\"Summer sale\""
+    },
+    {
+      "id": "functions/5",
+      "about": "docs/functions.md, row 5",
+      "feel": "slug(\"Summer Sale: 50% off!\")",
+      "result": "summer-sale-50-off",
+      "warns": false,
+      "error": false,
+      "doc": "\"summer-sale-50-off\""
+    },
+    {
+      "id": "functions/6",
+      "about": "docs/functions.md, row 6",
+      "feel": "snakecase(\"order lineItems\")",
+      "result": "order_line_items",
+      "warns": false,
+      "error": false,
+      "doc": "\"order_line_items\""
+    },
+    {
+      "id": "functions/7",
+      "about": "docs/functions.md, row 7",
+      "feel": "kebabcase(\"order lineItems\")",
+      "result": "order-line-items",
+      "warns": false,
+      "error": false,
+      "doc": "\"order-line-items\""
+    },
+    {
+      "id": "functions/8",
+      "about": "docs/functions.md, row 8",
+      "feel": "camelcase(\"order line_items\")",
+      "result": "orderLineItems",
+      "warns": false,
+      "error": false,
+      "doc": "\"orderLineItems\""
+    },
+    {
+      "id": "functions/9",
+      "about": "docs/functions.md, row 9",
+      "feel": "pascalcase(\"order line_items\")",
+      "result": "OrderLineItems",
+      "warns": false,
+      "error": false,
+      "doc": "\"OrderLineItems\""
+    },
+    {
+      "id": "functions/10",
+      "about": "docs/functions.md, row 10",
+      "feel": "titlecase(\"order line_items\")",
+      "result": "Order Line Items",
+      "warns": false,
+      "error": false,
+      "doc": "\"Order Line Items\""
+    },
+    {
+      "id": "functions/11",
+      "about": "docs/functions.md, row 11",
+      "feel": "string(42)",
+      "result": "42",
+      "warns": false,
+      "error": false,
+      "doc": "\"42\""
+    },
+    {
+      "id": "functions/12",
+      "about": "docs/functions.md, row 12",
+      "feel": "string length(\"checkout\")",
+      "result": 8,
+      "warns": false,
+      "error": false,
+      "doc": "8"
+    },
+    {
+      "id": "functions/13",
+      "about": "docs/functions.md, row 13",
+      "feel": "substring(\"release/2.4\", 9)",
+      "result": "2.4",
+      "warns": false,
+      "error": false,
+      "doc": "\"2.4\""
+    },
+    {
+      "id": "functions/14",
+      "about": "docs/functions.md, row 14",
+      "feel": "substring(\"release/2.4\", 1, 7)",
+      "result": "release",
+      "warns": false,
+      "error": false,
+      "doc": "\"release\""
+    },
+    {
+      "id": "functions/15",
+      "about": "docs/functions.md, row 15",
+      "feel": "substring before(\"release/2.4\", \"/\")",
+      "result": "release",
+      "warns": false,
+      "error": false,
+      "doc": "\"release\""
+    },
+    {
+      "id": "functions/16",
+      "about": "docs/functions.md, row 16",
+      "feel": "substring after(\"release/2.4\", \"/\")",
+      "result": "2.4",
+      "warns": false,
+      "error": false,
+      "doc": "\"2.4\""
+    },
+    {
+      "id": "functions/17",
+      "about": "docs/functions.md, row 17",
+      "feel": "contains(\"staging.shop.io\", \"staging\")",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "functions/18",
+      "about": "docs/functions.md, row 18",
+      "feel": "starts with(\"release/2.4\", \"release/\")",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "functions/19",
+      "about": "docs/functions.md, row 19",
+      "feel": "ends with(\"README.md\", \".md\")",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "functions/20",
+      "about": "docs/functions.md, row 20",
+      "feel": "split(\"a,b,c\", \",\")",
+      "result": [
+        "a",
+        "b",
+        "c"
+      ],
+      "warns": false,
+      "error": false,
+      "doc": "[\"a\",\"b\",\"c\"]"
+    },
+    {
+      "id": "functions/21",
+      "about": "docs/functions.md, row 21",
+      "feel": "string join([\"a\", \"b\", \"c\"], \", \")",
+      "result": "a, b, c",
+      "warns": false,
+      "error": false,
+      "doc": "\"a, b, c\""
+    },
+    {
+      "id": "functions/22",
+      "about": "docs/functions.md, row 22",
+      "feel": "replace(\"2024-01-05\", \"-\", \"/\")",
+      "result": "2024/01/05",
+      "warns": false,
+      "error": false,
+      "doc": "\"2024/01/05\""
+    },
+    {
+      "id": "functions/23",
+      "about": "docs/functions.md, row 23",
+      "feel": "matches(\"release/2.4\", \"^release/\")",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "functions/24",
+      "about": "docs/functions.md, row 24",
+      "feel": "upper case(\"checkout\")",
+      "result": "CHECKOUT",
+      "warns": false,
+      "error": false,
+      "doc": "\"CHECKOUT\""
+    },
+    {
+      "id": "functions/25",
+      "about": "docs/functions.md, row 25",
+      "feel": "lower case(\"CHECKOUT\")",
+      "result": "checkout",
+      "warns": false,
+      "error": false,
+      "doc": "\"checkout\""
+    },
+    {
+      "id": "functions/26",
+      "about": "docs/functions.md, row 26",
+      "feel": "number(\"42\") + 1",
+      "result": 43,
+      "warns": false,
+      "error": false,
+      "doc": "43"
+    },
+    {
+      "id": "functions/27",
+      "about": "docs/functions.md, row 27",
+      "feel": "decimal(3.14159, 2)",
+      "result": 3.14,
+      "warns": false,
+      "error": false,
+      "doc": "3.14"
+    },
+    {
+      "id": "functions/28",
+      "about": "docs/functions.md, row 28",
+      "feel": "floor(2.7)",
+      "result": 2,
+      "warns": false,
+      "error": false,
+      "doc": "2"
+    },
+    {
+      "id": "functions/29",
+      "about": "docs/functions.md, row 29",
+      "feel": "ceiling(2.1)",
+      "result": 3,
+      "warns": false,
+      "error": false,
+      "doc": "3"
+    },
+    {
+      "id": "functions/30",
+      "about": "docs/functions.md, row 30",
+      "feel": "abs(-5)",
+      "result": 5,
+      "warns": false,
+      "error": false,
+      "doc": "5"
+    },
+    {
+      "id": "functions/31",
+      "about": "docs/functions.md, row 31",
+      "feel": "round up(2.341, 2)",
+      "result": 2.35,
+      "warns": false,
+      "error": false,
+      "doc": "2.35"
+    },
+    {
+      "id": "functions/32",
+      "about": "docs/functions.md, row 32",
+      "feel": "round down(2.349, 2)",
+      "result": 2.34,
+      "warns": false,
+      "error": false,
+      "doc": "2.34"
+    },
+    {
+      "id": "functions/33",
+      "about": "docs/functions.md, row 33",
+      "feel": "round half up(2.345, 2)",
+      "result": 2.35,
+      "warns": false,
+      "error": false,
+      "doc": "2.35"
+    },
+    {
+      "id": "functions/34",
+      "about": "docs/functions.md, row 34",
+      "feel": "round half down(2.345, 2)",
+      "result": 2.35,
+      "warns": false,
+      "error": false,
+      "float": true,
+      "why": "feelin computes 2.345 as the double 2.34500000000000019984, which rounds down to 2.35; in decimal 2.345 is exact and rounds half down to 2.34 (SPEC 11)",
+      "doc": "2.35"
+    },
+    {
+      "id": "functions/35",
+      "about": "docs/functions.md, row 35",
+      "feel": "modulo(17, 5)",
+      "result": 2,
+      "warns": false,
+      "error": false,
+      "doc": "2"
+    },
+    {
+      "id": "functions/36",
+      "about": "docs/functions.md, row 36",
+      "feel": "sqrt(16)",
+      "result": 4,
+      "warns": false,
+      "error": false,
+      "doc": "4"
+    },
+    {
+      "id": "functions/37",
+      "about": "docs/functions.md, row 37",
+      "feel": "exp(0)",
+      "result": 1,
+      "warns": false,
+      "error": false,
+      "doc": "1"
+    },
+    {
+      "id": "functions/38",
+      "about": "docs/functions.md, row 38",
+      "feel": "log(1)",
+      "result": 0,
+      "warns": false,
+      "error": false,
+      "doc": "0"
+    },
+    {
+      "id": "functions/39",
+      "about": "docs/functions.md, row 39",
+      "feel": "odd(3)",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "functions/40",
+      "about": "docs/functions.md, row 40",
+      "feel": "even(3)",
+      "result": false,
+      "warns": false,
+      "error": false,
+      "doc": "false"
+    },
+    {
+      "id": "functions/41",
+      "about": "docs/functions.md, row 41",
+      "feel": "count([10, 20, 30])",
+      "result": 3,
+      "warns": false,
+      "error": false,
+      "doc": "3"
+    },
+    {
+      "id": "functions/42",
+      "about": "docs/functions.md, row 42",
+      "feel": "sum([10, 20, 30])",
+      "result": 60,
+      "warns": false,
+      "error": false,
+      "doc": "60"
+    },
+    {
+      "id": "functions/43",
+      "about": "docs/functions.md, row 43",
+      "feel": "min([10, 20, 30])",
+      "result": 10,
+      "warns": false,
+      "error": false,
+      "doc": "10"
+    },
+    {
+      "id": "functions/44",
+      "about": "docs/functions.md, row 44",
+      "feel": "max([10, 20, 30])",
+      "result": 30,
+      "warns": false,
+      "error": false,
+      "doc": "30"
+    },
+    {
+      "id": "functions/45",
+      "about": "docs/functions.md, row 45",
+      "feel": "mean([10, 20, 30])",
+      "result": 20,
+      "warns": false,
+      "error": false,
+      "doc": "20"
+    },
+    {
+      "id": "functions/46",
+      "about": "docs/functions.md, row 46",
+      "feel": "median([10, 20, 60])",
+      "result": 20,
+      "warns": false,
+      "error": false,
+      "doc": "20"
+    },
+    {
+      "id": "functions/47",
+      "about": "docs/functions.md, row 47",
+      "feel": "mode([1, 2, 2, 3])",
+      "result": [
+        2
+      ],
+      "warns": false,
+      "error": false,
+      "doc": "[2]"
+    },
+    {
+      "id": "functions/48",
+      "about": "docs/functions.md, row 48",
+      "feel": "stddev([2, 4, 4, 6])",
+      "result": 1.632993161855452,
+      "warns": false,
+      "error": false,
+      "float": true,
+      "why": "the answer has a long fraction computed with binary doubles (an irrational or periodic number); decimals give other last digits",
+      "doc": "1.632993161855452"
+    },
+    {
+      "id": "functions/49",
+      "about": "docs/functions.md, row 49",
+      "feel": "product([2, 3, 4])",
+      "result": 24,
+      "warns": false,
+      "error": false,
+      "doc": "24"
+    },
+    {
+      "id": "functions/50",
+      "about": "docs/functions.md, row 50",
+      "feel": "all([true, false])",
+      "result": false,
+      "warns": false,
+      "error": false,
+      "doc": "false"
+    },
+    {
+      "id": "functions/51",
+      "about": "docs/functions.md, row 51",
+      "feel": "any([true, false])",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "functions/52",
+      "about": "docs/functions.md, row 52",
+      "feel": "list contains([\"a\", \"b\"], \"b\")",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "functions/53",
+      "about": "docs/functions.md, row 53",
+      "feel": "index of([\"a\", \"b\", \"a\"], \"a\")",
+      "result": [
+        1,
+        3
+      ],
+      "warns": false,
+      "error": false,
+      "doc": "[1,3]"
+    },
+    {
+      "id": "functions/54",
+      "about": "docs/functions.md, row 54",
+      "feel": "sublist([\"a\", \"b\", \"c\", \"d\"], 2, 2)",
+      "result": [
+        "b",
+        "c"
+      ],
+      "warns": false,
+      "error": false,
+      "doc": "[\"b\",\"c\"]"
+    },
+    {
+      "id": "functions/55",
+      "about": "docs/functions.md, row 55",
+      "feel": "append([\"a\"], \"b\", \"c\")",
+      "result": [
+        "a",
+        "b",
+        "c"
+      ],
+      "warns": false,
+      "error": false,
+      "doc": "[\"a\",\"b\",\"c\"]"
+    },
+    {
+      "id": "functions/56",
+      "about": "docs/functions.md, row 56",
+      "feel": "concatenate([\"a\"], [\"b\", \"c\"])",
+      "result": [
+        "a",
+        "b",
+        "c"
+      ],
+      "warns": false,
+      "error": false,
+      "doc": "[\"a\",\"b\",\"c\"]"
+    },
+    {
+      "id": "functions/57",
+      "about": "docs/functions.md, row 57",
+      "feel": "insert before([\"a\", \"c\"], 2, \"b\")",
+      "result": [
+        "a",
+        "b",
+        "c"
+      ],
+      "warns": false,
+      "error": false,
+      "doc": "[\"a\",\"b\",\"c\"]"
+    },
+    {
+      "id": "functions/58",
+      "about": "docs/functions.md, row 58",
+      "feel": "remove([\"a\", \"b\", \"c\"], 2)",
+      "result": [
+        "a",
+        "c"
+      ],
+      "warns": false,
+      "error": false,
+      "doc": "[\"a\",\"c\"]"
+    },
+    {
+      "id": "functions/59",
+      "about": "docs/functions.md, row 59",
+      "feel": "list replace([\"a\", \"b\", \"c\"], 2, \"x\")",
+      "result": [
+        "a",
+        "x",
+        "c"
+      ],
+      "warns": false,
+      "error": false,
+      "doc": "[\"a\",\"x\",\"c\"]"
+    },
+    {
+      "id": "functions/60",
+      "about": "docs/functions.md, row 60",
+      "feel": "reverse([\"a\", \"b\", \"c\"])",
+      "result": [
+        "c",
+        "b",
+        "a"
+      ],
+      "warns": false,
+      "error": false,
+      "doc": "[\"c\",\"b\",\"a\"]"
+    },
+    {
+      "id": "functions/61",
+      "about": "docs/functions.md, row 61",
+      "feel": "union([\"a\", \"b\"], [\"b\", \"c\"])",
+      "result": [
+        "a",
+        "b",
+        "c"
+      ],
+      "warns": false,
+      "error": false,
+      "doc": "[\"a\",\"b\",\"c\"]"
+    },
+    {
+      "id": "functions/62",
+      "about": "docs/functions.md, row 62",
+      "feel": "distinct values([\"a\", \"b\", \"a\"])",
+      "result": [
+        "a",
+        "b"
+      ],
+      "warns": false,
+      "error": false,
+      "doc": "[\"a\",\"b\"]"
+    },
+    {
+      "id": "functions/63",
+      "about": "docs/functions.md, row 63",
+      "feel": "flatten([[\"a\"], [\"b\", [\"c\"]]])",
+      "result": [
+        "a",
+        "b",
+        "c"
+      ],
+      "warns": false,
+      "error": false,
+      "doc": "[\"a\",\"b\",\"c\"]"
+    },
+    {
+      "id": "functions/64",
+      "about": "docs/functions.md, row 64",
+      "feel": "sort([3, 1, 2], function(a, b) a < b)",
+      "result": [
+        1,
+        2,
+        3
+      ],
+      "warns": false,
+      "error": false,
+      "doc": "[1,2,3]"
+    },
+    {
+      "id": "functions/65",
+      "about": "docs/functions.md, row 65",
+      "feel": "get value({ free: 0, team: 12 }, \"team\")",
+      "result": 12,
+      "warns": false,
+      "error": false,
+      "doc": "12"
+    },
+    {
+      "id": "functions/66",
+      "about": "docs/functions.md, row 66",
+      "feel": "get entries({ free: 0, team: 12 })",
+      "result": [
+        {
+          "key": "free",
+          "value": 0
+        },
+        {
+          "key": "team",
+          "value": 12
+        }
+      ],
+      "warns": false,
+      "error": false,
+      "doc": "[{\"key\":\"free\",\"value\":0},{\"key\":\"team\",\"value\":12}]"
+    },
+    {
+      "id": "functions/67",
+      "about": "docs/functions.md, row 67",
+      "feel": "context([{ key: \"a\", value: 1 }, { key: \"b\", value: 2 }])",
+      "result": {
+        "a": 1,
+        "b": 2
+      },
+      "warns": false,
+      "error": false,
+      "doc": "{\"a\":1,\"b\":2}"
+    },
+    {
+      "id": "functions/68",
+      "about": "docs/functions.md, row 68",
+      "feel": "context put({ a: 1 }, \"b\", 2)",
+      "result": {
+        "a": 1,
+        "b": 2
+      },
+      "warns": false,
+      "error": false,
+      "doc": "{\"a\":1,\"b\":2}"
+    },
+    {
+      "id": "functions/69",
+      "about": "docs/functions.md, row 69",
+      "feel": "context merge([{ a: 1 }, { b: 2 }])",
+      "result": {
+        "a": 1,
+        "b": 2
+      },
+      "warns": false,
+      "error": false,
+      "doc": "{\"a\":1,\"b\":2}"
+    },
+    {
+      "id": "functions/70",
+      "about": "docs/functions.md, row 70",
+      "feel": "not(true)",
+      "result": false,
+      "warns": false,
+      "error": false,
+      "doc": "false"
+    },
+    {
+      "id": "functions/71",
+      "about": "docs/functions.md, row 71",
+      "feel": "is(1, 1)",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "functions/72",
+      "about": "docs/functions.md, row 72",
+      "feel": "string(date(\"2026-11-25\"))",
+      "result": "2026-11-25",
+      "warns": false,
+      "error": false,
+      "doc": "\"2026-11-25\""
+    },
+    {
+      "id": "functions/73",
+      "about": "docs/functions.md, row 73",
+      "feel": "string(date(2026, 11, 25))",
+      "result": "2026-11-25",
+      "warns": false,
+      "error": false,
+      "doc": "\"2026-11-25\""
+    },
+    {
+      "id": "functions/74",
+      "about": "docs/functions.md, row 74",
+      "feel": "string(time(\"14:30:00\"))",
+      "result": "14:30:00",
+      "warns": false,
+      "error": false,
+      "doc": "\"14:30:00\""
+    },
+    {
+      "id": "functions/75",
+      "about": "docs/functions.md, row 75",
+      "feel": "string(date and time(\"2026-11-25T14:30:00\"))",
+      "result": "2026-11-25T14:30:00",
+      "warns": false,
+      "error": false,
+      "doc": "\"2026-11-25T14:30:00\""
+    },
+    {
+      "id": "functions/76",
+      "about": "docs/functions.md, row 76",
+      "feel": "string(date(\"2026-11-25\") + duration(\"P5D\"))",
+      "result": "2026-11-30",
+      "warns": false,
+      "error": false,
+      "doc": "\"2026-11-30\""
+    },
+    {
+      "id": "functions/77",
+      "about": "docs/functions.md, row 77",
+      "feel": "string(duration(\"P1DT12H\"))",
+      "result": "P1DT12H",
+      "warns": false,
+      "error": false,
+      "doc": "\"P1DT12H\""
+    },
+    {
+      "id": "functions/78",
+      "about": "docs/functions.md, row 78",
+      "feel": "string(years and months duration(date(\"2025-01-01\"), date(\"2026-03-01\")))",
+      "result": "P1Y2M",
+      "warns": false,
+      "error": false,
+      "doc": "\"P1Y2M\""
+    },
+    {
+      "id": "functions/79",
+      "about": "docs/functions.md, row 79",
+      "feel": "string(@\"2026-11-25\")",
+      "result": "2026-11-25",
+      "warns": false,
+      "error": false,
+      "doc": "\"2026-11-25\""
+    },
+    {
+      "id": "functions/80",
+      "about": "docs/functions.md, row 80",
+      "feel": "date(\"2026-11-25\").year",
+      "result": 2026,
+      "warns": false,
+      "error": false,
+      "doc": "2026"
+    },
+    {
+      "id": "functions/81",
+      "about": "docs/functions.md, row 81",
+      "feel": "day of week(date(\"2026-11-25\"))",
+      "result": "Wednesday",
+      "warns": false,
+      "error": false,
+      "doc": "\"Wednesday\""
+    },
+    {
+      "id": "functions/82",
+      "about": "docs/functions.md, row 82",
+      "feel": "day of year(date(\"2026-11-25\"))",
+      "result": 329,
+      "warns": false,
+      "error": false,
+      "doc": "329"
+    },
+    {
+      "id": "functions/83",
+      "about": "docs/functions.md, row 83",
+      "feel": "month of year(date(\"2026-11-25\"))",
+      "result": "November",
+      "warns": false,
+      "error": false,
+      "doc": "\"November\""
+    },
+    {
+      "id": "functions/84",
+      "about": "docs/functions.md, row 84",
+      "feel": "week of year(date(\"2026-11-25\"))",
+      "result": 48,
+      "warns": false,
+      "error": false,
+      "doc": "48"
+    },
+    {
+      "id": "functions/85",
+      "about": "docs/functions.md, row 85",
+      "feel": "today() >= date(\"2026-01-01\")",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "functions/86",
+      "about": "docs/functions.md, row 86",
+      "feel": "now() != null",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "functions/87",
+      "about": "docs/functions.md, row 87",
+      "feel": "before(1, [2..5])",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "functions/88",
+      "about": "docs/functions.md, row 88",
+      "feel": "after(9, [2..5])",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "functions/89",
+      "about": "docs/functions.md, row 89",
+      "feel": "meets([1..3], [3..5])",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "functions/90",
+      "about": "docs/functions.md, row 90",
+      "feel": "met by([3..5], [1..3])",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "functions/91",
+      "about": "docs/functions.md, row 91",
+      "feel": "overlaps([1..4], [3..6])",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "functions/92",
+      "about": "docs/functions.md, row 92",
+      "feel": "includes([1..5], 3)",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "doc": "true"
+    },
+    {
+      "id": "text/trim/1",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/2",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\" \")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/3",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"  Summer Sale \")",
+      "result": "Summer Sale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/4",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"summer sale\")",
+      "result": "summer sale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/5",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"Summer Sale: 50% off!\")",
+      "result": "Summer Sale: 50% off!",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/6",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"order lineItems\")",
+      "result": "order lineItems",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/7",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"order line_items\")",
+      "result": "order line_items",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/8",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"XMLHttpRequest\")",
+      "result": "XMLHttpRequest",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/9",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"getHTTPResponseCode\")",
+      "result": "getHTTPResponseCode",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/10",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"HTML5 parser\")",
+      "result": "HTML5 parser",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/11",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"iOS app\")",
+      "result": "iOS app",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/12",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"version2Update\")",
+      "result": "version2Update",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/13",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"v2.4.1-beta\")",
+      "result": "v2.4.1-beta",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/14",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"123 numbers 456\")",
+      "result": "123 numbers 456",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/15",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"a1b2c3\")",
+      "result": "a1b2c3",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/16",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"ABC123def\")",
+      "result": "ABC123def",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/17",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"already_snake_case\")",
+      "result": "already_snake_case",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/18",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"kebab-case-text\")",
+      "result": "kebab-case-text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/19",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"camelCaseText\")",
+      "result": "camelCaseText",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/20",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"PascalCaseText\")",
+      "result": "PascalCaseText",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/21",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"Title Case Text\")",
+      "result": "Title Case Text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/22",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"CONSTANT_CASE\")",
+      "result": "CONSTANT_CASE",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/23",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"mixed_Case-separators here\")",
+      "result": "mixed_Case-separators here",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/24",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"  multiple   spaces  \")",
+      "result": "multiple   spaces",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/25",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"tab\\tand\\nnewline\")",
+      "result": "tab\tand\nnewline",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/26",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"dots.and.dots\")",
+      "result": "dots.and.dots",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/27",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"foo--bar__baz\")",
+      "result": "foo--bar__baz",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/28",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"I'm here, aren't I?\")",
+      "result": "I'm here, aren't I?",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/29",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"Rock & Roll\")",
+      "result": "Rock & Roll",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/30",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"50% off @ the shop #1\")",
+      "result": "50% off @ the shop #1",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/31",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"ÄÖÜ äöü ß\")",
+      "result": "ÄÖÜ äöü ß",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/32",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"Straße\")",
+      "result": "Straße",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/33",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"Crème Brûlée\")",
+      "result": "Crème Brûlée",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/34",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"café-au-lait\")",
+      "result": "café-au-lait",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/35",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"naïve résumé\")",
+      "result": "naïve résumé",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/36",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"ÉCOLE\")",
+      "result": "ÉCOLE",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/37",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"İstanbul\")",
+      "result": "İstanbul",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/38",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"Ølberg Æble\")",
+      "result": "Ølberg Æble",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/39",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"Łódź\")",
+      "result": "Łódź",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/40",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"Привет мир\")",
+      "result": "Привет мир",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/41",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"Ελληνικά\")",
+      "result": "Ελληνικά",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/42",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"日本語 テキスト\")",
+      "result": "日本語 テキスト",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/43",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"emoji 🎉 party\")",
+      "result": "emoji 🎉 party",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/44",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"😀\")",
+      "result": "😀",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/45",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"x\")",
+      "result": "x",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/46",
+      "about": "trim of a tricky text (SPEC 3.6)",
+      "feel": "trim(\"X\")",
+      "result": "X",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/not-text-1",
+      "about": "trim of a value that is not text is null",
+      "feel": "trim(null)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/not-text-2",
+      "about": "trim of a value that is not text is null",
+      "feel": "trim(42)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/not-text-3",
+      "about": "trim of a value that is not text is null",
+      "feel": "trim(true)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/trim/not-text-4",
+      "about": "trim of a value that is not text is null",
+      "feel": "trim([\"a\"])",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/1",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/2",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\" \")",
+      "result": " ",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/3",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"  Summer Sale \")",
+      "result": "  summer sale ",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/4",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"summer sale\")",
+      "result": "summer sale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/5",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"Summer Sale: 50% off!\")",
+      "result": "summer sale: 50% off!",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/6",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"order lineItems\")",
+      "result": "order lineitems",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/7",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"order line_items\")",
+      "result": "order line_items",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/8",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"XMLHttpRequest\")",
+      "result": "xmlhttprequest",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/9",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"getHTTPResponseCode\")",
+      "result": "gethttpresponsecode",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/10",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"HTML5 parser\")",
+      "result": "html5 parser",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/11",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"iOS app\")",
+      "result": "ios app",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/12",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"version2Update\")",
+      "result": "version2update",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/13",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"v2.4.1-beta\")",
+      "result": "v2.4.1-beta",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/14",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"123 numbers 456\")",
+      "result": "123 numbers 456",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/15",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"a1b2c3\")",
+      "result": "a1b2c3",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/16",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"ABC123def\")",
+      "result": "abc123def",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/17",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"already_snake_case\")",
+      "result": "already_snake_case",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/18",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"kebab-case-text\")",
+      "result": "kebab-case-text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/19",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"camelCaseText\")",
+      "result": "camelcasetext",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/20",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"PascalCaseText\")",
+      "result": "pascalcasetext",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/21",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"Title Case Text\")",
+      "result": "title case text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/22",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"CONSTANT_CASE\")",
+      "result": "constant_case",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/23",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"mixed_Case-separators here\")",
+      "result": "mixed_case-separators here",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/24",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"  multiple   spaces  \")",
+      "result": "  multiple   spaces  ",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/25",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"tab\\tand\\nnewline\")",
+      "result": "tab\tand\nnewline",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/26",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"dots.and.dots\")",
+      "result": "dots.and.dots",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/27",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"foo--bar__baz\")",
+      "result": "foo--bar__baz",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/28",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"I'm here, aren't I?\")",
+      "result": "i'm here, aren't i?",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/29",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"Rock & Roll\")",
+      "result": "rock & roll",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/30",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"50% off @ the shop #1\")",
+      "result": "50% off @ the shop #1",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/31",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"ÄÖÜ äöü ß\")",
+      "result": "äöü äöü ß",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/32",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"Straße\")",
+      "result": "straße",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/33",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"Crème Brûlée\")",
+      "result": "crème brûlée",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/34",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"café-au-lait\")",
+      "result": "café-au-lait",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/35",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"naïve résumé\")",
+      "result": "naïve résumé",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/36",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"ÉCOLE\")",
+      "result": "école",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/37",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"İstanbul\")",
+      "result": "i̇stanbul",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/38",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"Ølberg Æble\")",
+      "result": "ølberg æble",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/39",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"Łódź\")",
+      "result": "łódź",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/40",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"Привет мир\")",
+      "result": "привет мир",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/41",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"Ελληνικά\")",
+      "result": "ελληνικά",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/42",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"日本語 テキスト\")",
+      "result": "日本語 テキスト",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/43",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"emoji 🎉 party\")",
+      "result": "emoji 🎉 party",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/44",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"😀\")",
+      "result": "😀",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/45",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"x\")",
+      "result": "x",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/46",
+      "about": "lowercase of a tricky text (SPEC 3.6)",
+      "feel": "lowercase(\"X\")",
+      "result": "x",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/not-text-1",
+      "about": "lowercase of a value that is not text is null",
+      "feel": "lowercase(null)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/not-text-2",
+      "about": "lowercase of a value that is not text is null",
+      "feel": "lowercase(42)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/not-text-3",
+      "about": "lowercase of a value that is not text is null",
+      "feel": "lowercase(true)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/lowercase/not-text-4",
+      "about": "lowercase of a value that is not text is null",
+      "feel": "lowercase([\"a\"])",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/1",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/2",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\" \")",
+      "result": " ",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/3",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"  Summer Sale \")",
+      "result": "  SUMMER SALE ",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/4",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"summer sale\")",
+      "result": "SUMMER SALE",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/5",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"Summer Sale: 50% off!\")",
+      "result": "SUMMER SALE: 50% OFF!",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/6",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"order lineItems\")",
+      "result": "ORDER LINEITEMS",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/7",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"order line_items\")",
+      "result": "ORDER LINE_ITEMS",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/8",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"XMLHttpRequest\")",
+      "result": "XMLHTTPREQUEST",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/9",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"getHTTPResponseCode\")",
+      "result": "GETHTTPRESPONSECODE",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/10",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"HTML5 parser\")",
+      "result": "HTML5 PARSER",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/11",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"iOS app\")",
+      "result": "IOS APP",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/12",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"version2Update\")",
+      "result": "VERSION2UPDATE",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/13",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"v2.4.1-beta\")",
+      "result": "V2.4.1-BETA",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/14",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"123 numbers 456\")",
+      "result": "123 NUMBERS 456",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/15",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"a1b2c3\")",
+      "result": "A1B2C3",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/16",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"ABC123def\")",
+      "result": "ABC123DEF",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/17",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"already_snake_case\")",
+      "result": "ALREADY_SNAKE_CASE",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/18",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"kebab-case-text\")",
+      "result": "KEBAB-CASE-TEXT",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/19",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"camelCaseText\")",
+      "result": "CAMELCASETEXT",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/20",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"PascalCaseText\")",
+      "result": "PASCALCASETEXT",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/21",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"Title Case Text\")",
+      "result": "TITLE CASE TEXT",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/22",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"CONSTANT_CASE\")",
+      "result": "CONSTANT_CASE",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/23",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"mixed_Case-separators here\")",
+      "result": "MIXED_CASE-SEPARATORS HERE",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/24",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"  multiple   spaces  \")",
+      "result": "  MULTIPLE   SPACES  ",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/25",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"tab\\tand\\nnewline\")",
+      "result": "TAB\tAND\nNEWLINE",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/26",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"dots.and.dots\")",
+      "result": "DOTS.AND.DOTS",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/27",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"foo--bar__baz\")",
+      "result": "FOO--BAR__BAZ",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/28",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"I'm here, aren't I?\")",
+      "result": "I'M HERE, AREN'T I?",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/29",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"Rock & Roll\")",
+      "result": "ROCK & ROLL",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/30",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"50% off @ the shop #1\")",
+      "result": "50% OFF @ THE SHOP #1",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/31",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"ÄÖÜ äöü ß\")",
+      "result": "ÄÖÜ ÄÖÜ SS",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/32",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"Straße\")",
+      "result": "STRASSE",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/33",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"Crème Brûlée\")",
+      "result": "CRÈME BRÛLÉE",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/34",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"café-au-lait\")",
+      "result": "CAFÉ-AU-LAIT",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/35",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"naïve résumé\")",
+      "result": "NAÏVE RÉSUMÉ",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/36",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"ÉCOLE\")",
+      "result": "ÉCOLE",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/37",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"İstanbul\")",
+      "result": "İSTANBUL",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/38",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"Ølberg Æble\")",
+      "result": "ØLBERG ÆBLE",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/39",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"Łódź\")",
+      "result": "ŁÓDŹ",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/40",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"Привет мир\")",
+      "result": "ПРИВЕТ МИР",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/41",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"Ελληνικά\")",
+      "result": "ΕΛΛΗΝΙΚΆ",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/42",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"日本語 テキスト\")",
+      "result": "日本語 テキスト",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/43",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"emoji 🎉 party\")",
+      "result": "EMOJI 🎉 PARTY",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/44",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"😀\")",
+      "result": "😀",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/45",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"x\")",
+      "result": "X",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/46",
+      "about": "uppercase of a tricky text (SPEC 3.6)",
+      "feel": "uppercase(\"X\")",
+      "result": "X",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/not-text-1",
+      "about": "uppercase of a value that is not text is null",
+      "feel": "uppercase(null)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/not-text-2",
+      "about": "uppercase of a value that is not text is null",
+      "feel": "uppercase(42)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/not-text-3",
+      "about": "uppercase of a value that is not text is null",
+      "feel": "uppercase(true)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/uppercase/not-text-4",
+      "about": "uppercase of a value that is not text is null",
+      "feel": "uppercase([\"a\"])",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/1",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/2",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\" \")",
+      "result": " ",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/3",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"  Summer Sale \")",
+      "result": "  Summer Sale ",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/4",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"summer sale\")",
+      "result": "Summer sale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/5",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"Summer Sale: 50% off!\")",
+      "result": "Summer Sale: 50% off!",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/6",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"order lineItems\")",
+      "result": "Order lineItems",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/7",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"order line_items\")",
+      "result": "Order line_items",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/8",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"XMLHttpRequest\")",
+      "result": "XMLHttpRequest",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/9",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"getHTTPResponseCode\")",
+      "result": "GetHTTPResponseCode",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/10",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"HTML5 parser\")",
+      "result": "HTML5 parser",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/11",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"iOS app\")",
+      "result": "IOS app",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/12",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"version2Update\")",
+      "result": "Version2Update",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/13",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"v2.4.1-beta\")",
+      "result": "V2.4.1-beta",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/14",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"123 numbers 456\")",
+      "result": "123 numbers 456",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/15",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"a1b2c3\")",
+      "result": "A1b2c3",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/16",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"ABC123def\")",
+      "result": "ABC123def",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/17",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"already_snake_case\")",
+      "result": "Already_snake_case",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/18",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"kebab-case-text\")",
+      "result": "Kebab-case-text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/19",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"camelCaseText\")",
+      "result": "CamelCaseText",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/20",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"PascalCaseText\")",
+      "result": "PascalCaseText",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/21",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"Title Case Text\")",
+      "result": "Title Case Text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/22",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"CONSTANT_CASE\")",
+      "result": "CONSTANT_CASE",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/23",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"mixed_Case-separators here\")",
+      "result": "Mixed_Case-separators here",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/24",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"  multiple   spaces  \")",
+      "result": "  multiple   spaces  ",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/25",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"tab\\tand\\nnewline\")",
+      "result": "Tab\tand\nnewline",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/26",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"dots.and.dots\")",
+      "result": "Dots.and.dots",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/27",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"foo--bar__baz\")",
+      "result": "Foo--bar__baz",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/28",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"I'm here, aren't I?\")",
+      "result": "I'm here, aren't I?",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/29",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"Rock & Roll\")",
+      "result": "Rock & Roll",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/30",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"50% off @ the shop #1\")",
+      "result": "50% off @ the shop #1",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/31",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"ÄÖÜ äöü ß\")",
+      "result": "ÄÖÜ äöü ß",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/32",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"Straße\")",
+      "result": "Straße",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/33",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"Crème Brûlée\")",
+      "result": "Crème Brûlée",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/34",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"café-au-lait\")",
+      "result": "Café-au-lait",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/35",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"naïve résumé\")",
+      "result": "Naïve résumé",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/36",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"ÉCOLE\")",
+      "result": "ÉCOLE",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/37",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"İstanbul\")",
+      "result": "İstanbul",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/38",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"Ølberg Æble\")",
+      "result": "Ølberg Æble",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/39",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"Łódź\")",
+      "result": "Łódź",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/40",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"Привет мир\")",
+      "result": "Привет мир",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/41",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"Ελληνικά\")",
+      "result": "Ελληνικά",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/42",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"日本語 テキスト\")",
+      "result": "日本語 テキスト",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/43",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"emoji 🎉 party\")",
+      "result": "Emoji 🎉 party",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/44",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"😀\")",
+      "result": "😀",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/45",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"x\")",
+      "result": "X",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/46",
+      "about": "capitalize of a tricky text (SPEC 3.6)",
+      "feel": "capitalize(\"X\")",
+      "result": "X",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/not-text-1",
+      "about": "capitalize of a value that is not text is null",
+      "feel": "capitalize(null)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/not-text-2",
+      "about": "capitalize of a value that is not text is null",
+      "feel": "capitalize(42)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/not-text-3",
+      "about": "capitalize of a value that is not text is null",
+      "feel": "capitalize(true)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/capitalize/not-text-4",
+      "about": "capitalize of a value that is not text is null",
+      "feel": "capitalize([\"a\"])",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/1",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/2",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\" \")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/3",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"  Summer Sale \")",
+      "result": "summer-sale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/4",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"summer sale\")",
+      "result": "summer-sale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/5",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"Summer Sale: 50% off!\")",
+      "result": "summer-sale-50-off",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/6",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"order lineItems\")",
+      "result": "order-lineitems",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/7",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"order line_items\")",
+      "result": "order-line-items",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/8",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"XMLHttpRequest\")",
+      "result": "xmlhttprequest",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/9",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"getHTTPResponseCode\")",
+      "result": "gethttpresponsecode",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/10",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"HTML5 parser\")",
+      "result": "html5-parser",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/11",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"iOS app\")",
+      "result": "ios-app",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/12",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"version2Update\")",
+      "result": "version2update",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/13",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"v2.4.1-beta\")",
+      "result": "v2-4-1-beta",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/14",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"123 numbers 456\")",
+      "result": "123-numbers-456",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/15",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"a1b2c3\")",
+      "result": "a1b2c3",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/16",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"ABC123def\")",
+      "result": "abc123def",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/17",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"already_snake_case\")",
+      "result": "already-snake-case",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/18",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"kebab-case-text\")",
+      "result": "kebab-case-text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/19",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"camelCaseText\")",
+      "result": "camelcasetext",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/20",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"PascalCaseText\")",
+      "result": "pascalcasetext",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/21",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"Title Case Text\")",
+      "result": "title-case-text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/22",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"CONSTANT_CASE\")",
+      "result": "constant-case",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/23",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"mixed_Case-separators here\")",
+      "result": "mixed-case-separators-here",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/24",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"  multiple   spaces  \")",
+      "result": "multiple-spaces",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/25",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"tab\\tand\\nnewline\")",
+      "result": "tab-and-newline",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/26",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"dots.and.dots\")",
+      "result": "dots-and-dots",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/27",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"foo--bar__baz\")",
+      "result": "foo-bar-baz",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/28",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"I'm here, aren't I?\")",
+      "result": "i-m-here-arent-i",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/29",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"Rock & Roll\")",
+      "result": "rock-and-roll",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/30",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"50% off @ the shop #1\")",
+      "result": "50-off-the-shop-1",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/31",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"ÄÖÜ äöü ß\")",
+      "result": "aeoeue-aeoeue-ss",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/32",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"Straße\")",
+      "result": "strasse",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/33",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"Crème Brûlée\")",
+      "result": "creme-brulee",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/34",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"café-au-lait\")",
+      "result": "cafe-au-lait",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/35",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"naïve résumé\")",
+      "result": "naive-resume",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/36",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"ÉCOLE\")",
+      "result": "ecole",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/37",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"İstanbul\")",
+      "result": "istanbul",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/38",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"Ølberg Æble\")",
+      "result": "olberg-aeble",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/39",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"Łódź\")",
+      "result": "lodz",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/40",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"Привет мир\")",
+      "result": "privet-mir",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/41",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"Ελληνικά\")",
+      "result": "ellinika",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/42",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"日本語 テキスト\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/43",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"emoji 🎉 party\")",
+      "result": "emoji-party",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/44",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"😀\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/45",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"x\")",
+      "result": "x",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/46",
+      "about": "slug of a tricky text (SPEC 3.6)",
+      "feel": "slug(\"X\")",
+      "result": "x",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/not-text-1",
+      "about": "slug of a value that is not text is null",
+      "feel": "slug(null)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/not-text-2",
+      "about": "slug of a value that is not text is null",
+      "feel": "slug(42)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/not-text-3",
+      "about": "slug of a value that is not text is null",
+      "feel": "slug(true)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/slug/not-text-4",
+      "about": "slug of a value that is not text is null",
+      "feel": "slug([\"a\"])",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/1",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/2",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\" \")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/3",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"  Summer Sale \")",
+      "result": "summer_sale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/4",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"summer sale\")",
+      "result": "summer_sale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/5",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"Summer Sale: 50% off!\")",
+      "result": "summer_sale_50_off",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/6",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"order lineItems\")",
+      "result": "order_line_items",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/7",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"order line_items\")",
+      "result": "order_line_items",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/8",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"XMLHttpRequest\")",
+      "result": "xml_http_request",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/9",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"getHTTPResponseCode\")",
+      "result": "get_http_response_code",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/10",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"HTML5 parser\")",
+      "result": "html5_parser",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/11",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"iOS app\")",
+      "result": "i_os_app",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/12",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"version2Update\")",
+      "result": "version2_update",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/13",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"v2.4.1-beta\")",
+      "result": "v2_4_1_beta",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/14",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"123 numbers 456\")",
+      "result": "123_numbers_456",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/15",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"a1b2c3\")",
+      "result": "a1b2c3",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/16",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"ABC123def\")",
+      "result": "abc123def",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/17",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"already_snake_case\")",
+      "result": "already_snake_case",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/18",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"kebab-case-text\")",
+      "result": "kebab_case_text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/19",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"camelCaseText\")",
+      "result": "camel_case_text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/20",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"PascalCaseText\")",
+      "result": "pascal_case_text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/21",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"Title Case Text\")",
+      "result": "title_case_text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/22",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"CONSTANT_CASE\")",
+      "result": "constant_case",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/23",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"mixed_Case-separators here\")",
+      "result": "mixed_case_separators_here",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/24",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"  multiple   spaces  \")",
+      "result": "multiple_spaces",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/25",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"tab\\tand\\nnewline\")",
+      "result": "tab_and_newline",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/26",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"dots.and.dots\")",
+      "result": "dots_and_dots",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/27",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"foo--bar__baz\")",
+      "result": "foo_bar_baz",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/28",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"I'm here, aren't I?\")",
+      "result": "i_m_here_aren_t_i",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/29",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"Rock & Roll\")",
+      "result": "rock_roll",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/30",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"50% off @ the shop #1\")",
+      "result": "50_off_the_shop_1",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/31",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"ÄÖÜ äöü ß\")",
+      "result": "äöü_äöü_ß",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/32",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"Straße\")",
+      "result": "straße",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/33",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"Crème Brûlée\")",
+      "result": "crème_brûlée",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/34",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"café-au-lait\")",
+      "result": "café_au_lait",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/35",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"naïve résumé\")",
+      "result": "naïve_résumé",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/36",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"ÉCOLE\")",
+      "result": "école",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/37",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"İstanbul\")",
+      "result": "i̇stanbul",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/38",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"Ølberg Æble\")",
+      "result": "ølberg_æble",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/39",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"Łódź\")",
+      "result": "łódź",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/40",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"Привет мир\")",
+      "result": "привет_мир",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/41",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"Ελληνικά\")",
+      "result": "ελληνικά",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/42",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"日本語 テキスト\")",
+      "result": "日本語_テキスト",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/43",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"emoji 🎉 party\")",
+      "result": "emoji_party",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/44",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"😀\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/45",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"x\")",
+      "result": "x",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/46",
+      "about": "snakecase of a tricky text (SPEC 3.6)",
+      "feel": "snakecase(\"X\")",
+      "result": "x",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/not-text-1",
+      "about": "snakecase of a value that is not text is null",
+      "feel": "snakecase(null)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/not-text-2",
+      "about": "snakecase of a value that is not text is null",
+      "feel": "snakecase(42)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/not-text-3",
+      "about": "snakecase of a value that is not text is null",
+      "feel": "snakecase(true)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/snakecase/not-text-4",
+      "about": "snakecase of a value that is not text is null",
+      "feel": "snakecase([\"a\"])",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/1",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/2",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\" \")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/3",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"  Summer Sale \")",
+      "result": "summer-sale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/4",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"summer sale\")",
+      "result": "summer-sale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/5",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"Summer Sale: 50% off!\")",
+      "result": "summer-sale-50-off",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/6",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"order lineItems\")",
+      "result": "order-line-items",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/7",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"order line_items\")",
+      "result": "order-line-items",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/8",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"XMLHttpRequest\")",
+      "result": "xml-http-request",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/9",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"getHTTPResponseCode\")",
+      "result": "get-http-response-code",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/10",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"HTML5 parser\")",
+      "result": "html5-parser",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/11",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"iOS app\")",
+      "result": "i-os-app",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/12",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"version2Update\")",
+      "result": "version2-update",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/13",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"v2.4.1-beta\")",
+      "result": "v2-4-1-beta",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/14",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"123 numbers 456\")",
+      "result": "123-numbers-456",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/15",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"a1b2c3\")",
+      "result": "a1b2c3",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/16",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"ABC123def\")",
+      "result": "abc123def",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/17",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"already_snake_case\")",
+      "result": "already-snake-case",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/18",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"kebab-case-text\")",
+      "result": "kebab-case-text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/19",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"camelCaseText\")",
+      "result": "camel-case-text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/20",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"PascalCaseText\")",
+      "result": "pascal-case-text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/21",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"Title Case Text\")",
+      "result": "title-case-text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/22",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"CONSTANT_CASE\")",
+      "result": "constant-case",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/23",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"mixed_Case-separators here\")",
+      "result": "mixed-case-separators-here",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/24",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"  multiple   spaces  \")",
+      "result": "multiple-spaces",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/25",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"tab\\tand\\nnewline\")",
+      "result": "tab-and-newline",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/26",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"dots.and.dots\")",
+      "result": "dots-and-dots",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/27",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"foo--bar__baz\")",
+      "result": "foo-bar-baz",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/28",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"I'm here, aren't I?\")",
+      "result": "i-m-here-aren-t-i",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/29",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"Rock & Roll\")",
+      "result": "rock-roll",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/30",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"50% off @ the shop #1\")",
+      "result": "50-off-the-shop-1",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/31",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"ÄÖÜ äöü ß\")",
+      "result": "äöü-äöü-ß",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/32",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"Straße\")",
+      "result": "straße",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/33",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"Crème Brûlée\")",
+      "result": "crème-brûlée",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/34",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"café-au-lait\")",
+      "result": "café-au-lait",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/35",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"naïve résumé\")",
+      "result": "naïve-résumé",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/36",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"ÉCOLE\")",
+      "result": "école",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/37",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"İstanbul\")",
+      "result": "i̇stanbul",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/38",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"Ølberg Æble\")",
+      "result": "ølberg-æble",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/39",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"Łódź\")",
+      "result": "łódź",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/40",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"Привет мир\")",
+      "result": "привет-мир",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/41",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"Ελληνικά\")",
+      "result": "ελληνικά",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/42",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"日本語 テキスト\")",
+      "result": "日本語-テキスト",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/43",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"emoji 🎉 party\")",
+      "result": "emoji-party",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/44",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"😀\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/45",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"x\")",
+      "result": "x",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/46",
+      "about": "kebabcase of a tricky text (SPEC 3.6)",
+      "feel": "kebabcase(\"X\")",
+      "result": "x",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/not-text-1",
+      "about": "kebabcase of a value that is not text is null",
+      "feel": "kebabcase(null)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/not-text-2",
+      "about": "kebabcase of a value that is not text is null",
+      "feel": "kebabcase(42)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/not-text-3",
+      "about": "kebabcase of a value that is not text is null",
+      "feel": "kebabcase(true)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/kebabcase/not-text-4",
+      "about": "kebabcase of a value that is not text is null",
+      "feel": "kebabcase([\"a\"])",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/1",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/2",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\" \")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/3",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"  Summer Sale \")",
+      "result": "summerSale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/4",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"summer sale\")",
+      "result": "summerSale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/5",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"Summer Sale: 50% off!\")",
+      "result": "summerSale_50Off",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/6",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"order lineItems\")",
+      "result": "orderLineItems",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/7",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"order line_items\")",
+      "result": "orderLineItems",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/8",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"XMLHttpRequest\")",
+      "result": "xmlHttpRequest",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/9",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"getHTTPResponseCode\")",
+      "result": "getHttpResponseCode",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/10",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"HTML5 parser\")",
+      "result": "html5Parser",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/11",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"iOS app\")",
+      "result": "iOsApp",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/12",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"version2Update\")",
+      "result": "version2Update",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/13",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"v2.4.1-beta\")",
+      "result": "v2_4_1Beta",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/14",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"123 numbers 456\")",
+      "result": "123Numbers_456",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/15",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"a1b2c3\")",
+      "result": "a1b2c3",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/16",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"ABC123def\")",
+      "result": "abc123def",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/17",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"already_snake_case\")",
+      "result": "alreadySnakeCase",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/18",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"kebab-case-text\")",
+      "result": "kebabCaseText",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/19",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"camelCaseText\")",
+      "result": "camelCaseText",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/20",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"PascalCaseText\")",
+      "result": "pascalCaseText",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/21",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"Title Case Text\")",
+      "result": "titleCaseText",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/22",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"CONSTANT_CASE\")",
+      "result": "constantCase",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/23",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"mixed_Case-separators here\")",
+      "result": "mixedCaseSeparatorsHere",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/24",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"  multiple   spaces  \")",
+      "result": "multipleSpaces",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/25",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"tab\\tand\\nnewline\")",
+      "result": "tabAndNewline",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/26",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"dots.and.dots\")",
+      "result": "dotsAndDots",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/27",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"foo--bar__baz\")",
+      "result": "fooBarBaz",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/28",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"I'm here, aren't I?\")",
+      "result": "iMHereArenTI",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/29",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"Rock & Roll\")",
+      "result": "rockRoll",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/30",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"50% off @ the shop #1\")",
+      "result": "50OffTheShop_1",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/31",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"ÄÖÜ äöü ß\")",
+      "result": "äöüÄöüSS",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/32",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"Straße\")",
+      "result": "straße",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/33",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"Crème Brûlée\")",
+      "result": "crèmeBrûlée",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/34",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"café-au-lait\")",
+      "result": "caféAuLait",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/35",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"naïve résumé\")",
+      "result": "naïveRésumé",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/36",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"ÉCOLE\")",
+      "result": "école",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/37",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"İstanbul\")",
+      "result": "i̇stanbul",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/38",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"Ølberg Æble\")",
+      "result": "ølbergÆble",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/39",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"Łódź\")",
+      "result": "łódź",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/40",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"Привет мир\")",
+      "result": "приветМир",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/41",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"Ελληνικά\")",
+      "result": "ελληνικά",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/42",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"日本語 テキスト\")",
+      "result": "日本語テキスト",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/43",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"emoji 🎉 party\")",
+      "result": "emojiParty",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/44",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"😀\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/45",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"x\")",
+      "result": "x",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/46",
+      "about": "camelcase of a tricky text (SPEC 3.6)",
+      "feel": "camelcase(\"X\")",
+      "result": "x",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/not-text-1",
+      "about": "camelcase of a value that is not text is null",
+      "feel": "camelcase(null)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/not-text-2",
+      "about": "camelcase of a value that is not text is null",
+      "feel": "camelcase(42)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/not-text-3",
+      "about": "camelcase of a value that is not text is null",
+      "feel": "camelcase(true)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/camelcase/not-text-4",
+      "about": "camelcase of a value that is not text is null",
+      "feel": "camelcase([\"a\"])",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/1",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/2",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\" \")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/3",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"  Summer Sale \")",
+      "result": "SummerSale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/4",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"summer sale\")",
+      "result": "SummerSale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/5",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"Summer Sale: 50% off!\")",
+      "result": "SummerSale_50Off",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/6",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"order lineItems\")",
+      "result": "OrderLineItems",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/7",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"order line_items\")",
+      "result": "OrderLineItems",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/8",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"XMLHttpRequest\")",
+      "result": "XmlHttpRequest",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/9",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"getHTTPResponseCode\")",
+      "result": "GetHttpResponseCode",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/10",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"HTML5 parser\")",
+      "result": "Html5Parser",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/11",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"iOS app\")",
+      "result": "IOsApp",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/12",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"version2Update\")",
+      "result": "Version2Update",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/13",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"v2.4.1-beta\")",
+      "result": "V2_4_1Beta",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/14",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"123 numbers 456\")",
+      "result": "123Numbers_456",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/15",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"a1b2c3\")",
+      "result": "A1b2c3",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/16",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"ABC123def\")",
+      "result": "Abc123def",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/17",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"already_snake_case\")",
+      "result": "AlreadySnakeCase",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/18",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"kebab-case-text\")",
+      "result": "KebabCaseText",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/19",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"camelCaseText\")",
+      "result": "CamelCaseText",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/20",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"PascalCaseText\")",
+      "result": "PascalCaseText",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/21",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"Title Case Text\")",
+      "result": "TitleCaseText",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/22",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"CONSTANT_CASE\")",
+      "result": "ConstantCase",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/23",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"mixed_Case-separators here\")",
+      "result": "MixedCaseSeparatorsHere",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/24",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"  multiple   spaces  \")",
+      "result": "MultipleSpaces",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/25",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"tab\\tand\\nnewline\")",
+      "result": "TabAndNewline",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/26",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"dots.and.dots\")",
+      "result": "DotsAndDots",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/27",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"foo--bar__baz\")",
+      "result": "FooBarBaz",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/28",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"I'm here, aren't I?\")",
+      "result": "IMHereArenTI",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/29",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"Rock & Roll\")",
+      "result": "RockRoll",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/30",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"50% off @ the shop #1\")",
+      "result": "50OffTheShop_1",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/31",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"ÄÖÜ äöü ß\")",
+      "result": "ÄöüÄöüSS",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/32",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"Straße\")",
+      "result": "Straße",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/33",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"Crème Brûlée\")",
+      "result": "CrèmeBrûlée",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/34",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"café-au-lait\")",
+      "result": "CaféAuLait",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/35",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"naïve résumé\")",
+      "result": "NaïveRésumé",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/36",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"ÉCOLE\")",
+      "result": "École",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/37",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"İstanbul\")",
+      "result": "İstanbul",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/38",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"Ølberg Æble\")",
+      "result": "ØlbergÆble",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/39",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"Łódź\")",
+      "result": "Łódź",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/40",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"Привет мир\")",
+      "result": "ПриветМир",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/41",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"Ελληνικά\")",
+      "result": "Ελληνικά",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/42",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"日本語 テキスト\")",
+      "result": "日本語テキスト",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/43",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"emoji 🎉 party\")",
+      "result": "EmojiParty",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/44",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"😀\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/45",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"x\")",
+      "result": "X",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/46",
+      "about": "pascalcase of a tricky text (SPEC 3.6)",
+      "feel": "pascalcase(\"X\")",
+      "result": "X",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/not-text-1",
+      "about": "pascalcase of a value that is not text is null",
+      "feel": "pascalcase(null)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/not-text-2",
+      "about": "pascalcase of a value that is not text is null",
+      "feel": "pascalcase(42)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/not-text-3",
+      "about": "pascalcase of a value that is not text is null",
+      "feel": "pascalcase(true)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/pascalcase/not-text-4",
+      "about": "pascalcase of a value that is not text is null",
+      "feel": "pascalcase([\"a\"])",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/1",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/2",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\" \")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/3",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"  Summer Sale \")",
+      "result": "Summer Sale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/4",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"summer sale\")",
+      "result": "Summer Sale",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/5",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"Summer Sale: 50% off!\")",
+      "result": "Summer Sale 50 Off",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/6",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"order lineItems\")",
+      "result": "Order Line Items",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/7",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"order line_items\")",
+      "result": "Order Line Items",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/8",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"XMLHttpRequest\")",
+      "result": "Xml Http Request",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/9",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"getHTTPResponseCode\")",
+      "result": "Get Http Response Code",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/10",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"HTML5 parser\")",
+      "result": "Html5 Parser",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/11",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"iOS app\")",
+      "result": "I Os App",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/12",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"version2Update\")",
+      "result": "Version2 Update",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/13",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"v2.4.1-beta\")",
+      "result": "V2 4 1 Beta",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/14",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"123 numbers 456\")",
+      "result": "123 Numbers 456",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/15",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"a1b2c3\")",
+      "result": "A1b2c3",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/16",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"ABC123def\")",
+      "result": "Abc123def",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/17",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"already_snake_case\")",
+      "result": "Already Snake Case",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/18",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"kebab-case-text\")",
+      "result": "Kebab Case Text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/19",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"camelCaseText\")",
+      "result": "Camel Case Text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/20",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"PascalCaseText\")",
+      "result": "Pascal Case Text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/21",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"Title Case Text\")",
+      "result": "Title Case Text",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/22",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"CONSTANT_CASE\")",
+      "result": "Constant Case",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/23",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"mixed_Case-separators here\")",
+      "result": "Mixed Case Separators Here",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/24",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"  multiple   spaces  \")",
+      "result": "Multiple Spaces",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/25",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"tab\\tand\\nnewline\")",
+      "result": "Tab And Newline",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/26",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"dots.and.dots\")",
+      "result": "Dots And Dots",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/27",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"foo--bar__baz\")",
+      "result": "Foo Bar Baz",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/28",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"I'm here, aren't I?\")",
+      "result": "I M Here Aren T I",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/29",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"Rock & Roll\")",
+      "result": "Rock Roll",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/30",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"50% off @ the shop #1\")",
+      "result": "50 Off The Shop 1",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/31",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"ÄÖÜ äöü ß\")",
+      "result": "Äöü Äöü SS",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/32",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"Straße\")",
+      "result": "Straße",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/33",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"Crème Brûlée\")",
+      "result": "Crème Brûlée",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/34",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"café-au-lait\")",
+      "result": "Café Au Lait",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/35",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"naïve résumé\")",
+      "result": "Naïve Résumé",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/36",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"ÉCOLE\")",
+      "result": "École",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/37",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"İstanbul\")",
+      "result": "İstanbul",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/38",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"Ølberg Æble\")",
+      "result": "Ølberg Æble",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/39",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"Łódź\")",
+      "result": "Łódź",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/40",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"Привет мир\")",
+      "result": "Привет Мир",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/41",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"Ελληνικά\")",
+      "result": "Ελληνικά",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/42",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"日本語 テキスト\")",
+      "result": "日本語 テキスト",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/43",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"emoji 🎉 party\")",
+      "result": "Emoji Party",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/44",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"😀\")",
+      "result": "",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/45",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"x\")",
+      "result": "X",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/46",
+      "about": "titlecase of a tricky text (SPEC 3.6)",
+      "feel": "titlecase(\"X\")",
+      "result": "X",
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/not-text-1",
+      "about": "titlecase of a value that is not text is null",
+      "feel": "titlecase(null)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/not-text-2",
+      "about": "titlecase of a value that is not text is null",
+      "feel": "titlecase(42)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/not-text-3",
+      "about": "titlecase of a value that is not text is null",
+      "feel": "titlecase(true)",
+      "result": null,
+      "warns": false,
+      "error": false
+    },
+    {
+      "id": "text/titlecase/not-text-4",
+      "about": "titlecase of a value that is not text is null",
+      "feel": "titlecase([\"a\"])",
+      "result": null,
+      "warns": false,
+      "error": false
+    }
+  ]
+}

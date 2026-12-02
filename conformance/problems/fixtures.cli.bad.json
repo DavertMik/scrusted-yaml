@@ -1,0 +1,36 @@
+{
+  "id": "fixtures/cli/bad",
+  "file": "test/fixtures/cli/bad.yml",
+  "files": {
+    "test/fixtures/cli/bad.yml": "total: 5\nok!sh: ls\nrun!bash: npm test\nbig!: totl > 3\nci!: vars.CI = null\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "test/fixtures/cli/bad.yml",
+      "line": 3,
+      "key": "run!bash",
+      "severity": "error",
+      "message": "no function is registered for the marker \"bash\""
+    },
+    {
+      "file": "test/fixtures/cli/bad.yml",
+      "line": 4,
+      "key": "big!",
+      "severity": "error",
+      "message": "unknown name \"totl\"; did you mean \"total\"?"
+    },
+    {
+      "file": "test/fixtures/cli/bad.yml",
+      "line": 5,
+      "key": "ci!",
+      "severity": "warning",
+      "message": "the variable \"CI\" is not declared in $vars; it is null unless the application passes it"
+    }
+  ]
+}

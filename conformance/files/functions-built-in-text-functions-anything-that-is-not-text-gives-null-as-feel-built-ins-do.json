@@ -1,0 +1,20 @@
+{
+  "id": "functions/built-in-text-functions/anything-that-is-not-text-gives-null-as-feel-built-ins-do",
+  "about": "the variables of the test: anything that is not text gives null, as FEEL built-ins do",
+  "test": "test/functions.test.ts: built-in text functions > anything that is not text gives null, as FEEL built-ins do",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a!: slug(null)\nb!: snakecase(5)\nc!: trim(null) = null\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "a": null,
+    "b": null,
+    "c": true
+  }
+}

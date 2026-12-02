@@ -1,0 +1,22 @@
+{
+  "id": "edge/text/name-is-not-template-syntax",
+  "about": "the variables of the test: ${NAME} is not template syntax",
+  "test": "test/edge.test.ts: text > ${NAME} is not template syntax",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "t: echo ${HOME}\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "t": "echo ${HOME}"
+  }
+}

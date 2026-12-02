@@ -1,0 +1,37 @@
+{
+  "id": "core/a-patch-and-its-merged-form/the-merged-form-needs-no-base-and-resolves-as-the-patch/2",
+  "about": "the variables of the test: the merged form needs no base and resolves as the patch does: text, a map, a marked value, a formula",
+  "test": "test/core.test.ts: a patch and its merged form > the merged form needs no base and resolves as the patch does: text, a map, a marked value, a formula",
+  "file": "merged.yml",
+  "files": {
+    "merged.yml": "$vars:\n  RELEASE:\n    optional: true\ntitle: \"{{ base }} for release\"\nchecks:\n  ready:\n    $value!: base and vars.RELEASE = \"yes\"\n    $base:\n      $value!sh: test -f ready\nstages:\n  - id: build\n    when!: base and checks.ready\n    notes:\n      text!: base.text + \" twice\"\n      size!: base.size + 1\n    $base:\n      when!: vars.RELEASE != null\n      notes:\n        text: built\n        size!: 1\n$base:\n  title: Pipeline\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "RELEASE": "yes"
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "title": "Pipeline for release",
+    "checks": {
+      "ready": {
+        "$value": null
+      }
+    },
+    "stages": [
+      {
+        "id": "build",
+        "when": null,
+        "notes": {
+          "text": "built twice",
+          "size": 2
+        }
+      }
+    ]
+  }
+}

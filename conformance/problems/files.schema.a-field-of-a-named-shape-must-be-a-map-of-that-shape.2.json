@@ -1,0 +1,30 @@
+{
+  "id": "files/schema/a-field-of-a-named-shape-must-be-a-map-of-that-shape/2",
+  "test": "test/files.test.ts: $schema > a field of a named shape must be a map of that shape",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$schema:\n  required: [name, agents*:Agent]\n  optional: [tags*, launch:Look]\n  Agent:\n    key: name\n    required: [name, role:Role]\n    optional: [about]\n  Look:\n    required: [icon]\n  Role: [reviewer, tester]\nname: x\nagents: []\nlaunch: { colour: red }\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 14,
+      "key": "launch",
+      "severity": "error",
+      "message": "missing required field \"icon\""
+    },
+    {
+      "file": "x.yml",
+      "line": 14,
+      "key": "launch.colour",
+      "severity": "warning",
+      "message": "\"colour\" is not a field of the schema"
+    }
+  ]
+}

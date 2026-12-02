@@ -1,0 +1,15 @@
+{
+  "id": "numbers/0.1+0.2-sum",
+  "why": "SPEC 2.3 row \"Numbers\"",
+  "feel": "0.1 + 0.2",
+  "scriptedYaml": {
+    "result": 0.30000000000000004,
+    "warns": false,
+    "error": false,
+    "warnings": [],
+    "reported": false
+  },
+  "scrusted": {
+    "result": 0.3
+  }
+}

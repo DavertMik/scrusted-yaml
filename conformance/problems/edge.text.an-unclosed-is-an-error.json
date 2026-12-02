@@ -1,0 +1,25 @@
+{
+  "id": "edge/text/an-unclosed-is-an-error",
+  "test": "test/edge.test.ts: text > an unclosed {{ is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "t: half {{ open\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "t",
+      "severity": "error",
+      "message": "\"{{\" is not closed with \"}}\""
+    }
+  ]
+}

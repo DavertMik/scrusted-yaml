@@ -1,0 +1,23 @@
+{
+  "id": "scripted-yaml/validate/runs-nothing-no-marker-function-is-called",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/scripted-yaml.test.ts: validate > runs nothing: no marker function is called",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "run!sh: rm -rf /\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "run": {
+      "marker": "sh",
+      "source": "rm -rf /"
+    }
+  }
+}

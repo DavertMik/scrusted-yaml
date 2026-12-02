@@ -1,0 +1,29 @@
+{
+  "id": "edge/variables/a-declared-type-is-checked-not-converted",
+  "test": "test/edge.test.ts: variables > a declared type is checked, not converted",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  amount: { type: number }\nmore!: vars.amount + 1\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "resolve",
+  "vars": {
+    "amount": "5"
+  },
+  "functions": [],
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "$vars",
+      "severity": "error",
+      "message": "variable \"amount\" must be a number; variables are not converted"
+    }
+  ]
+}

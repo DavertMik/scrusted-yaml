@@ -1,0 +1,23 @@
+{
+  "id": "scripted-yaml/validate/markers-may-be-given-by-name-only",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/scripted-yaml.test.ts: validate > markers may be given by name only",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "run!sh: npm test\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "run": {
+      "marker": "sh",
+      "source": "npm test"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "core/marked-values/a-formula-reads-the-value-the-application-set-on-a-computed",
+  "about": "the variables of the test: a formula reads the value the application set on a computed marker; the result keeps the computed one",
+  "test": "test/core.test.ts: marked values > a formula reads the value the application set on a computed marker; the result keeps the computed one",
+  "file": "(text)",
+  "files": {
+    "(text)": "$vars:\n  X: {}\nready:\n  $value!decide: Is {{ vars.X }} green?\ngo!: ready\n"
+  },
+  "markers": [
+    "decide"
+  ],
+  "computed": [
+    "decide"
+  ],
+  "strict": false,
+  "vars": {
+    "X": "it"
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "ready": {
+      "$value": {
+        "marker": "decide",
+        "source": "Is it green?"
+      }
+    },
+    "go": "Is it green?"
+  }
+}

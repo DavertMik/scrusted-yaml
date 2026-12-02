@@ -1,0 +1,26 @@
+{
+  "id": "edge/import/an-import-cycle-is-a-problem-on-the-line-of-the-import",
+  "test": "test/edge.test.ts: $import > an import cycle is a problem on the line of the import",
+  "file": "test/fixtures/cycle-a.yml",
+  "files": {
+    "test/fixtures/cycle-a.yml": "$import:\n  ./cycle-b.yml: b\nx!: b.y\n",
+    "test/fixtures/cycle-b.yml": "$import:\n  ./cycle-a.yml: a\ny: 1\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "load",
+  "problems": [
+    {
+      "file": "test/fixtures/cycle-a.yml",
+      "line": 2,
+      "key": "$import../cycle-b.yml",
+      "severity": "error",
+      "message": "cannot import \"./cycle-b.yml\": test/fixtures/cycle-b.yml:2  $import../cycle-a.yml  the import comes back to this file: an import cycle"
+    }
+  ]
+}

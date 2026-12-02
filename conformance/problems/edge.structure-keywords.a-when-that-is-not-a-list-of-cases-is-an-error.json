@@ -1,0 +1,25 @@
+{
+  "id": "edge/structure-keywords/a-when-that-is-not-a-list-of-cases-is-an-error",
+  "test": "test/edge.test.ts: structure keywords > a $when that is not a list of cases is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "box:\n  $when:\n    - size: big\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "box.$when",
+      "severity": "error",
+      "message": "$when is a list of cases; each case has $if!, $unless! or $else"
+    }
+  ]
+}

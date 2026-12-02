@@ -1,0 +1,25 @@
+{
+  "id": "edge/variables/a-broken-pattern-is-an-error",
+  "test": "test/edge.test.ts: variables > a broken pattern is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  '/[A-Z/': {}\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "$vars./[A-Z/",
+      "severity": "error",
+      "message": "not a regular expression: Invalid regular expression: missing terminating ] for character class"
+    }
+  ]
+}

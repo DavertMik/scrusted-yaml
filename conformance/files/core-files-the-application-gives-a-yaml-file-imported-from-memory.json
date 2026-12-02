@@ -1,0 +1,19 @@
+{
+  "id": "core/files-the-application-gives/a-yaml-file-imported-from-memory",
+  "about": "the variables of the test: a YAML file imported from memory",
+  "test": "test/core.test.ts: files the application gives > a YAML file imported from memory",
+  "file": "shop.yml",
+  "files": {
+    "shop.yml": "$import:\n  rates.yml: rates\ncut!: rates.vip * 100\n",
+    "rates.yml": "vip: 0.2\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "cut": 20
+  }
+}

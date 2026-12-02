@@ -1,0 +1,25 @@
+{
+  "id": "core/marked-values/a-formula-reads-a-marked-map-or-list-as-data-and-a-field-of",
+  "test": "test/core.test.ts: marked values > a formula reads a marked map or list as data, and a field of it",
+  "file": "(text)",
+  "files": {
+    "(text)": "git:\n  $value!extract: { sha: the commit }\nsha!: git.sha\nfound!: git != null\n"
+  },
+  "markers": [
+    "extract"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "resolve",
+  "vars": {},
+  "functions": [],
+  "problems": [
+    {
+      "file": "(text)",
+      "line": 3,
+      "key": "sha!",
+      "severity": "error",
+      "message": "Property 'sha' not found in '\"{\"sha\":\"the commit\"}\"'"
+    }
+  ]
+}

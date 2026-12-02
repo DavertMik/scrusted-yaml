@@ -1,0 +1,21 @@
+{
+  "id": "functions/built-in-text-functions/functions-and-import-may-not-take-the-name-of-one/2",
+  "test": "test/functions.test.ts: built-in text functions > $functions and $import may not take the name of one",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$functions:\n  snakecase(text):\nx!: snakecase(\"A\")\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "$functions.snakecase(text)",
+      "severity": "error",
+      "message": "the function \"snakecase\" has the name of a built-in function; remove it and call snakecase(text), which is built in, or give it another name"
+    }
+  ]
+}

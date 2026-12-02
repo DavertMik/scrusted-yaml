@@ -1,0 +1,22 @@
+{
+  "id": "examples/5-traps/19",
+  "why": "SPEC 3.8 row \"list[0] with a literal 0\"",
+  "about": "WRONG: counting from 0. Position 0 does not exist.",
+  "feel": "cart.items[0].name",
+  "context": "the context of feel/examples.json (docs/examples/data.yml and the host functions)",
+  "scriptedYaml": {
+    "result": null,
+    "warns": true,
+    "error": false,
+    "warnings": [
+      {
+        "type": "NO_PROPERTY_FOUND",
+        "message": "Property 'name' not found in 'null'"
+      }
+    ],
+    "reported": false
+  },
+  "scrusted": {
+    "refused": "positions start at 1"
+  }
+}

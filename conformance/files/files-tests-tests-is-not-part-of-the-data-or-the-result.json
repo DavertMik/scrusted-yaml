@@ -1,0 +1,49 @@
+{
+  "id": "files/tests/tests-is-not-part-of-the-data-or-the-result",
+  "about": "the variables of the test: $tests is not part of the data or the result",
+  "test": "test/files.test.ts: $tests > $tests is not part of the data or the result",
+  "file": "shop.yml",
+  "files": {
+    "shop.yml": "\n$vars:\n  cart: {}\nsettings: { free_from: 50 }\nfree_shipping!: vars.cart.total >= settings.free_from\nshipping:\n  - name: Standard\n    price!: if free_shipping then 0 else 4.9\ndiscount:\n  $value!: if vars.cart.total > 100 then 10 else 0\n  note: Over 100 only.\n$tests:\n  - about: A small order pays for shipping\n    vars: { cart: { total: 20 } }\n    expect:\n      free_shipping: false\n      shipping[1].price: 4.9\n      discount: 0\n  - about: A big order ships free\n    vars: { cart: { total: 120 } }\n    expect:\n      shipping[1].price: 0\n      discount: 10\n      discount.note: Over 100 only.\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "cart": {
+      "total": 1
+    }
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "settings": {
+      "free_from": 50
+    },
+    "free_shipping": false,
+    "shipping": [
+      {
+        "name": "Standard",
+        "price": 4.9
+      }
+    ],
+    "discount": {
+      "$value": 0,
+      "note": "Over 100 only."
+    }
+  },
+  "tests": [
+    {
+      "about": "A small order pays for shipping",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "about": "A big order ships free",
+      "passed": true,
+      "failures": []
+    }
+  ]
+}

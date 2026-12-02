@@ -1,0 +1,26 @@
+{
+  "id": "edge/text/text-in-a-list-is-filled-too",
+  "about": "the variables of the test: text in a list is filled too",
+  "test": "test/edge.test.ts: text > text in a list is filled too",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "name: Ann\nlines:\n  - Hello {{ name }}\n  - plain\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "Ann",
+    "lines": [
+      "Hello Ann",
+      "plain"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "core/the-schema-of-a-marker/a-marked-value-is-checked-against-the-type-its-marker-has/3",
+  "test": "test/core.test.ts: the schema of a marker > a marked value is checked against the type its marker has, wherever it is",
+  "file": "(text)",
+  "files": {
+    "(text)": "$schema:\n  optional: [stages*:Stage]\n  markers: { decide: Decide }\n  Stage:\n    required: [id, run]\n  Decide:\n    required: [question]\n    optional: [context:Context, threshold]\n  Context:\n    optional: [stages+, files+]\nstages:\n  - id: a\n    run!decide: Green?\n"
+  },
+  "markers": [
+    "decide",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "(text)",
+      "line": 13,
+      "key": "stages.a.run!decide",
+      "severity": "error",
+      "message": "\"run!decide\" must be a map with the fields of Decide"
+    }
+  ]
+}

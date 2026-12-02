@@ -1,0 +1,23 @@
+{
+  "id": "edge/markers/markers-given-by-name-only-cannot-load-a-file",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/edge.test.ts: markers > markers given by name only cannot load a file",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "run!sh: ls\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "run": {
+      "marker": "sh",
+      "source": "ls"
+    }
+  }
+}

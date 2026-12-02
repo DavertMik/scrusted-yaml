@@ -1,0 +1,15 @@
+{
+  "id": "numbers/round-half-down",
+  "why": "SPEC 11: feelin computes 2.345 as the double 2.34500000000000019984, which rounds down to 2.35; in decimal 2.345 is exact and rounds half down to 2.34 (SPEC 11)",
+  "feel": "round half down(2.345, 2)",
+  "scriptedYaml": {
+    "result": 2.35,
+    "warns": false,
+    "error": false,
+    "warnings": [],
+    "reported": false
+  },
+  "scrusted": {
+    "result": 2.34
+  }
+}

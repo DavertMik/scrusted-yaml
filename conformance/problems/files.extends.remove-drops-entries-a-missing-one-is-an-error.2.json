@@ -1,0 +1,24 @@
+{
+  "id": "files/extends/remove-drops-entries-a-missing-one-is-an-error/2",
+  "test": "test/files.test.ts: $extends > $remove drops entries; a missing one is an error",
+  "file": "test/fixtures/patch.yml",
+  "files": {
+    "test/fixtures/patch.yml": "$extends: ./base.yml\nstages:\n  $remove: [deploy]\n",
+    "test/fixtures/base.yml": "name: base\n$vars:\n  LEVEL: { default: 1 }\nchecks:\n  lint: { title: Lint }\nstages:\n  - id: build\n    title: Build\n    when!: vars.LEVEL > 0\n    task: Build it.\n    tags: [a]\n  - id: test\n    title: Test\n    run!sh: npm test\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "test/fixtures/patch.yml",
+      "line": 3,
+      "key": "stages.$remove",
+      "severity": "error",
+      "message": "\"deploy\" does not exist in the base, so it cannot be removed"
+    }
+  ]
+}

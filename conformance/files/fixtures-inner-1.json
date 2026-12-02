@@ -1,0 +1,19 @@
+{
+  "id": "fixtures/inner/1",
+  "about": "no variables",
+  "file": "test/fixtures/inner.yml",
+  "files": {
+    "test/fixtures/inner.yml": "$import:\n  ./settings.yml: settings\nlimit!: settings.vip_after_orders + 1\nlabel: inner\n",
+    "test/fixtures/settings.yml": "currency: EUR\nvip_after_orders: 10\nhome_countries: [NL, BE, DE]\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "limit": 11,
+    "label": "inner"
+  }
+}

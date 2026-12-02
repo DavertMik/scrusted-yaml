@@ -1,0 +1,23 @@
+{
+  "id": "scripted-yaml/load-and-loadtext/a-path-that-does-not-exist-is-a-problem-on-the-line-that",
+  "test": "test/scripted-yaml.test.ts: load and loadText > a path that does not exist is a problem on the line that names it",
+  "file": "test/fixtures/x.yml",
+  "files": {
+    "test/fixtures/x.yml": "name: x\n$dsl: ./nope.dsl.yml\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "test/fixtures/x.yml",
+      "line": 2,
+      "key": "$dsl",
+      "severity": "error",
+      "message": "cannot read \"./nope.dsl.yml\": the file does not exist"
+    }
+  ]
+}

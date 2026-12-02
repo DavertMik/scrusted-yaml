@@ -1,0 +1,39 @@
+{
+  "id": "examples/discounts/3",
+  "about": "a new customer with a big order: the volume discount wins",
+  "file": "examples/discounts.yml",
+  "files": {
+    "examples/discounts.yml": "# Shop: who gets a discount, what is left to pay, which shipping options are offered.\n\n$vars:\n  cart:     { about: The order. Its subtotal is used here. }\n  customer: { about: The buyer. Past orders and tags. }\n\nis_vip!: count(vars.customer.orders) >= 10 or \"vip\" in vars.customer.tags\n\ndiscount:\n  loyalty!: if is_vip then vars.cart.subtotal * 0.05 else 0\n  volume!: if vars.cart.subtotal >= 200 then 15 else 0\n  $value!: max(loyalty, volume)\n  note: The bigger of the two discounts applies.\n\nto_pay!: vars.cart.subtotal - discount\n\nshipping:\n  - name: Standard\n    price!: if to_pay >= 50 then 0 else 4.90\n  - name: Express\n    price: 12.90\n    $if!: is_vip\n\nmessage: You pay {{ to_pay }} and save {{ discount }}.\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "customer": {
+      "orders": [],
+      "tags": []
+    },
+    "cart": {
+      "subtotal": 250
+    }
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "is_vip": false,
+    "discount": {
+      "loyalty": 0,
+      "volume": 15,
+      "$value": 15,
+      "note": "The bigger of the two discounts applies."
+    },
+    "to_pay": 235,
+    "shipping": [
+      {
+        "name": "Standard",
+        "price": 0
+      }
+    ],
+    "message": "You pay 235 and save 15."
+  }
+}

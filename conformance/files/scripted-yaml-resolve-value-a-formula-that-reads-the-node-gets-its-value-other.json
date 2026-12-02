@@ -1,0 +1,26 @@
+{
+  "id": "scripted-yaml/resolve/value-a-formula-that-reads-the-node-gets-its-value-other",
+  "about": "the variables of the test: $value: a formula that reads the node gets its value; other keys stay beside it",
+  "test": "test/scripted-yaml.test.ts: resolve > $value: a formula that reads the node gets its value; other keys stay beside it",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$vars:\n  REMOTE: { optional: true }\nprerequisites:\n  local:\n    $value!: vars.REMOTE = null\n    message: Tests run remotely.\nwhen!: prerequisites.local\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "prerequisites": {
+      "local": {
+        "$value": true,
+        "message": "Tests run remotely."
+      }
+    },
+    "when": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "edge/the-feel-traps/sum-of-nothing-is-null-feel-not-an-error",
+  "about": "the variables of the test: sum of nothing is null: FEEL, not an error",
+  "test": "test/edge.test.ts: the FEEL traps > sum of nothing is null: FEEL, not an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "items: []\ntotal!: sum(items)\nsafe!: sum(append(items, 0))\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "items": [],
+    "total": null,
+    "safe": 0
+  }
+}

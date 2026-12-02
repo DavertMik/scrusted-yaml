@@ -1,0 +1,30 @@
+{
+  "id": "edge/names-in-formulas/a-path-through-a-list-without-an-id-reads-the-field-of",
+  "about": "the variables of the test: a path through a list without an id reads the field of every item",
+  "test": "test/edge.test.ts: names in formulas > a path through a list without an id reads the field of every item",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "items:\n  - { price: 2 }\n  - { price: 3 }\ntotal!: sum(items.price)\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "items": [
+      {
+        "price": 2
+      },
+      {
+        "price": 3
+      }
+    ],
+    "total": 5
+  }
+}

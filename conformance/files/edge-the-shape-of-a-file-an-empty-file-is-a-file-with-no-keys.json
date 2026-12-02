@@ -1,0 +1,20 @@
+{
+  "id": "edge/the-shape-of-a-file/an-empty-file-is-a-file-with-no-keys",
+  "about": "the variables of the test: an empty file is a file with no keys",
+  "test": "test/edge.test.ts: the shape of a file > an empty file is a file with no keys",
+  "file": "x.yml",
+  "files": {
+    "x.yml": ""
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {}
+}

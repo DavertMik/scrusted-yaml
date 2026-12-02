@@ -1,0 +1,30 @@
+{
+  "id": "edge/structure-keywords/when-every-matching-case-applies-in-order/2",
+  "about": "the variables of the test: $when: every matching case applies in order",
+  "test": "test/edge.test.ts: structure keywords > $when: every matching case applies in order",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$vars:\n  total: {}\ncheckout:\n  payment_methods: [card, paypal]\n  note: ''\n  $when:\n    - $if!: vars.total > 100\n      note: Big order.\n    - $if!: vars.total > 1000\n      payment_methods: [card, bank_transfer]\n      note: Orders over 1000 need a card or a bank transfer.\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "total": 500
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "checkout": {
+      "payment_methods": [
+        "card",
+        "paypal"
+      ],
+      "note": "Big order."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "files/dsl/a-rule-that-reads-a-name-that-is-not-a-field-is-a-problem",
+  "test": "test/files.test.ts: $dsl > a rule that reads a name that is not a field is a problem of the DSL",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$schema:\n  required: [items*:Item]\n  Item:\n    required: [id]\n    rules:\n      - valid!: id != nme\n        message: no\nitems: []\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "$schema",
+      "severity": "error",
+      "message": "a rule of Item reads \"nme\", which is not one of its fields"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "edge/names-in-formulas/the-variables-of-for-some-and-every-are-not-unknown-names",
+  "about": "the variables of the test: the variables of for, some and every are not unknown names",
+  "test": "test/edge.test.ts: names in formulas > the variables of for, some and every are not unknown names",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\nitems: [1, 2, 3]\ndoubled!: for n in items return n * 2\nany_big!: some n in items satisfies n > 2\nall_big!: every n in items satisfies n > 2\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "items": [
+      1,
+      2,
+      3
+    ],
+    "doubled": [
+      2,
+      4,
+      6
+    ],
+    "any_big": true,
+    "all_big": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "scripted-yaml/resolve/all-variables-in-all-values-out-as-plain-data/2",
+  "about": "the variables of the test: all variables in, all values out, as plain data",
+  "test": "test/scripted-yaml.test.ts: resolve > all variables in, all values out, as plain data",
+  "file": "demo.yml",
+  "files": {
+    "demo.yml": "\n$vars:\n  URL: { optional: true }\n  BRANCH: { default: origin/main }\nready!: vars.URL != null\ntask: Open {{ vars.URL }} on {{ vars.BRANCH }}\nlimit!: if ready then 30 else 10\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "ready": false,
+    "task": "Open  on origin/main",
+    "limit": 10
+  }
+}

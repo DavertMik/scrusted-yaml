@@ -1,0 +1,27 @@
+{
+  "id": "edge/the-feel-traps/joining-text-and-a-number-is-an-error-string-fixes-it",
+  "test": "test/edge.test.ts: the FEEL traps > joining text and a number is an error; string() fixes it",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "n: 103\nt!: '\"Total: \" + n'\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "resolve",
+  "vars": {},
+  "functions": [],
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "t!",
+      "severity": "error",
+      "message": "Can't add '103' to '\"Total: \"'"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "core/the-synchronous-api/validate-load-resolve-and-test-need-no-promise",
+  "about": "the variables of the test: validate, load, resolve and test need no promise",
+  "test": "test/core.test.ts: the synchronous API > validate, load, resolve and test need no promise",
+  "file": "(text)",
+  "files": {
+    "(text)": "$vars:\n  N: { default: 2 }\ntwice!: vars.N * 2\n$tests:\n  - vars: { N: 3 }\n    expect: { twice: 6 }\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "twice": 4
+  },
+  "tests": [
+    {
+      "about": "test 1",
+      "passed": true,
+      "failures": []
+    }
+  ]
+}

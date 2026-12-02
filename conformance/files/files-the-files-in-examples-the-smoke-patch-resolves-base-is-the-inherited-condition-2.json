@@ -1,0 +1,207 @@
+{
+  "id": "files/the-files-in-examples/the-smoke-patch-resolves-base-is-the-inherited-condition/2",
+  "about": "the variables of the test: the smoke patch resolves: base is the inherited condition",
+  "test": "test/files.test.ts: the files in examples/ > the smoke patch resolves: base is the inherited condition",
+  "file": "examples/pipelines/web-testing-smoke.yml",
+  "files": {
+    "examples/pipelines/web-testing-smoke.yml": "# A patch: the bundled web-testing pipeline, changed for a quick smoke check on release branches.\n\n$extends: ./web-testing.yml\n\nprerequisites:\n  $add:\n    release:\n      $value!: vars.GIT_BRANCH != null and starts with(vars.GIT_BRANCH, \"release/\")\n      message: Not a release branch.\n\nstages:\n  $before:\n    lint:\n      title: Lint\n      run!sh: npm run lint\n      timeout: 5m\n\n  review:\n    task:\n      $after: Keep the list to the five most important scenarios.\n\n  explore:\n    $replace:\n      timeout: 10m\n      when!: base and prerequisites.release\n\n  $remove: [results]\n\n  $after:\n    notify:\n      title: Notify\n      when!: vars.SLACK_HOOK != null\n      run!sh: curl -fsS \"$SLACK_HOOK\" -d \"smoke check finished for $GIT_BRANCH\"\n",
+    "examples/pipelines/pipeline.dsl.yml": "# For checking pipeline files only: their shape and the variables they may read.\n# A pipeline loads and computes the same without this file.\n# Formulas are FEEL. A variable that is unset or empty is null, so \"is set\" is: vars.NAME != null\n\n# Markers (!sh) are registered by the application. Functions (fileExists, glob) are imported\n# by each pipeline that calls them, from ./pipeline-host.ts.\n\n$vars:\n  '/[A-Z][A-Z0-9_]*/': { optional: true, about: Any environment variable. }\n  STAGE_DIR: { host: true, about: The folder of the stage that is running. }\n  ITEM:      { host: true, optional: true, about: The current line or file of a loop. }\n\n$schema:\n  required: [name, description, stages*:Stage]\n  optional: [target, summary, env, packages, when, prerequisites*:Prerequisite]\n  Prerequisite:\n    required: [$value, message]\n    optional: [secret]\n  Stage:\n    key: id\n    required: [id, title]\n    optional: [emoji, task, run, session, when, inputs*, outputs*, continueOn:Continue, optional, timeout, each_line, each_file]\n    rules:\n      - valid!: (task != null) != (run != null)\n        message: a stage has either task or run\n      - valid!: not(each_line != null and each_file != null)\n        message: a stage loops over each_line or each_file, not both\n  Continue: [fail, gate]\n",
+    "examples/pipelines/web-testing.yml": "$dsl: ./pipeline.dsl.yml\nname: web-testing\ndescription: Review a pull request, test the change in a browser with Explorbot, explain what broke.\ntarget: pr\n\n$vars:\n  EXPLORBOT_VERSION: { default: latest }\n\nprerequisites:\n  staging:\n    $value!: vars.EXPLORBOT_URL != null\n    message: No staging URL. Set EXPLORBOT_URL to test in a browser.\n  browser:\n    $value!sh: ls \"${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}\" | grep -q chromium\n    message: No browser. Run npx playwright install --with-deps chromium.\n  explorbot_ai:\n    $value!: vars.EXPLORBOT_AI_PROVIDER != null\n    message: Explorbot has no AI provider. Set EXPLORBOT_AI_PROVIDER and its key.\n  can_explore:\n    $value!: prerequisites.staging and prerequisites.browser and prerequisites.explorbot_ai\n    message: Browser testing needs a staging URL, a browser and an AI provider.\n\nenv:\n  EXPLORBOT_NO_BANNER: \"1\"\n\npackages:\n  explorbot!: vars.EXPLORBOT_VERSION\n\nstages:\n  - id: review\n    title: Review\n    emoji: 🔍\n    session: qa\n    task: Review this pull request as a QA engineer. List the scenarios worth checking in a browser. /qa-review-pr\n\n  - id: write-plan\n    title: Test plan\n    emoji: 🗺️\n    session: qa\n    when!: prerequisites.staging\n    task: Turn the browser scenarios in review.md into an Explorbot test plan for {{ vars.EXPLORBOT_URL }} in plan.md. /explorbot-plan\n    inputs: [review.md]\n    outputs: [plan.md]\n\n  - id: explore\n    title: Browser testing\n    emoji: 🌐\n    when!: prerequisites.can_explore\n    run!sh: EXPLORBOT_OUTPUT=\"$STAGE_DIR/explorbot\" npx explorbot test \"$STAGE_DIR/plan.md\" '*'\n    inputs: [plan.md]\n    outputs: [explorbot/]\n    # Failed scenarios go to the results stage, which says which are real.\n    continueOn: fail\n    timeout: 30m\n\n  - id: results\n    title: Results\n    emoji: 📊\n    session: qa\n    when!: prerequisites.can_explore\n    task: |\n      Read the Explorbot report in explorbot/ and say which failed scenarios are real defects and which are noise. /explorbot-fundamentals\n      Fail the run if any is a real defect.\n    inputs: [plan.md, explorbot/]\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "EXPLORBOT_URL": "https://s.example.com",
+    "EXPLORBOT_AI_PROVIDER": "x",
+    "GIT_BRANCH": "main"
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "web-testing",
+    "description": "Review a pull request, test the change in a browser with Explorbot, explain what broke.",
+    "target": "pr",
+    "prerequisites": {
+      "staging": {
+        "$value": true,
+        "message": "No staging URL. Set EXPLORBOT_URL to test in a browser."
+      },
+      "browser": {
+        "$value": "ls \"${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}\" | grep -q chromium",
+        "message": "No browser. Run npx playwright install --with-deps chromium."
+      },
+      "explorbot_ai": {
+        "$value": true,
+        "message": "Explorbot has no AI provider. Set EXPLORBOT_AI_PROVIDER and its key."
+      },
+      "can_explore": {
+        "$value": null,
+        "message": "Browser testing needs a staging URL, a browser and an AI provider."
+      },
+      "release": {
+        "$value": false,
+        "message": "Not a release branch."
+      }
+    },
+    "env": {
+      "EXPLORBOT_NO_BANNER": "1"
+    },
+    "packages": {
+      "explorbot": "latest"
+    },
+    "stages": [
+      {
+        "id": "lint",
+        "title": "Lint",
+        "run": {
+          "marker": "sh",
+          "source": "npm run lint"
+        },
+        "timeout": "5m"
+      },
+      {
+        "id": "review",
+        "title": "Review",
+        "emoji": "🔍",
+        "session": "qa",
+        "task": "Review this pull request as a QA engineer. List the scenarios worth checking in a browser. /qa-review-pr\nKeep the list to the five most important scenarios."
+      },
+      {
+        "id": "write-plan",
+        "title": "Test plan",
+        "emoji": "🗺️",
+        "session": "qa",
+        "when": true,
+        "task": "Turn the browser scenarios in review.md into an Explorbot test plan for https://s.example.com in plan.md. /explorbot-plan",
+        "inputs": [
+          "review.md"
+        ],
+        "outputs": [
+          "plan.md"
+        ]
+      },
+      {
+        "id": "explore",
+        "title": "Browser testing",
+        "emoji": "🌐",
+        "when": false,
+        "run": {
+          "marker": "sh",
+          "source": "EXPLORBOT_OUTPUT=\"$STAGE_DIR/explorbot\" npx explorbot test \"$STAGE_DIR/plan.md\" '*'"
+        },
+        "inputs": [
+          "plan.md"
+        ],
+        "outputs": [
+          "explorbot/"
+        ],
+        "continueOn": "fail",
+        "timeout": "10m"
+      },
+      {
+        "id": "notify",
+        "title": "Notify",
+        "when": false,
+        "run": {
+          "marker": "sh",
+          "source": "curl -fsS \"$SLACK_HOOK\" -d \"smoke check finished for $GIT_BRANCH\""
+        }
+      }
+    ]
+  },
+  "merged": {
+    "$dsl": "./pipeline.dsl.yml",
+    "name": "web-testing",
+    "description": "Review a pull request, test the change in a browser with Explorbot, explain what broke.",
+    "target": "pr",
+    "$vars": {
+      "EXPLORBOT_VERSION": {
+        "default": "latest"
+      }
+    },
+    "prerequisites": {
+      "staging": {
+        "$value!": "vars.EXPLORBOT_URL != null",
+        "message": "No staging URL. Set EXPLORBOT_URL to test in a browser."
+      },
+      "browser": {
+        "$value!sh": "ls \"${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}\" | grep -q chromium",
+        "message": "No browser. Run npx playwright install --with-deps chromium."
+      },
+      "explorbot_ai": {
+        "$value!": "vars.EXPLORBOT_AI_PROVIDER != null",
+        "message": "Explorbot has no AI provider. Set EXPLORBOT_AI_PROVIDER and its key."
+      },
+      "can_explore": {
+        "$value!": "prerequisites.staging and prerequisites.browser and prerequisites.explorbot_ai",
+        "message": "Browser testing needs a staging URL, a browser and an AI provider."
+      },
+      "release": {
+        "$value!": "vars.GIT_BRANCH != null and starts with(vars.GIT_BRANCH, \"release/\")",
+        "message": "Not a release branch."
+      }
+    },
+    "env": {
+      "EXPLORBOT_NO_BANNER": "1"
+    },
+    "packages": {
+      "explorbot!": "vars.EXPLORBOT_VERSION"
+    },
+    "stages": [
+      {
+        "id": "lint",
+        "title": "Lint",
+        "run!sh": "npm run lint",
+        "timeout": "5m"
+      },
+      {
+        "id": "review",
+        "title": "Review",
+        "emoji": "🔍",
+        "session": "qa",
+        "task": "Review this pull request as a QA engineer. List the scenarios worth checking in a browser. /qa-review-pr\nKeep the list to the five most important scenarios."
+      },
+      {
+        "id": "write-plan",
+        "title": "Test plan",
+        "emoji": "🗺️",
+        "session": "qa",
+        "when!": "prerequisites.staging",
+        "task": "Turn the browser scenarios in review.md into an Explorbot test plan for {{ vars.EXPLORBOT_URL }} in plan.md. /explorbot-plan",
+        "inputs": [
+          "review.md"
+        ],
+        "outputs": [
+          "plan.md"
+        ]
+      },
+      {
+        "id": "explore",
+        "title": "Browser testing",
+        "emoji": "🌐",
+        "when!": "base and prerequisites.release",
+        "run!sh": "EXPLORBOT_OUTPUT=\"$STAGE_DIR/explorbot\" npx explorbot test \"$STAGE_DIR/plan.md\" '*'",
+        "inputs": [
+          "plan.md"
+        ],
+        "outputs": [
+          "explorbot/"
+        ],
+        "continueOn": "fail",
+        "timeout": "10m",
+        "$base": {
+          "when!": "prerequisites.can_explore"
+        }
+      },
+      {
+        "id": "notify",
+        "title": "Notify",
+        "when!": "vars.SLACK_HOOK != null",
+        "run!sh": "curl -fsS \"$SLACK_HOOK\" -d \"smoke check finished for $GIT_BRANCH\""
+      }
+    ]
+  }
+}

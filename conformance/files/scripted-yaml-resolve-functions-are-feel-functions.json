@@ -1,0 +1,32 @@
+{
+  "id": "scripted-yaml/resolve/functions-are-feel-functions",
+  "about": "the variables of the test: $functions are FEEL functions",
+  "test": "test/scripted-yaml.test.ts: resolve > $functions are FEEL functions",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$functions:\n  inCart!: function(wanted) items[category = wanted]\nitems:\n  - { name: Dune, category: books }\n  - { name: Lamp, category: home }\nbooks!: inCart(\"books\").name\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "items": [
+      {
+        "name": "Dune",
+        "category": "books"
+      },
+      {
+        "name": "Lamp",
+        "category": "home"
+      }
+    ],
+    "books": [
+      "Dune"
+    ]
+  }
+}

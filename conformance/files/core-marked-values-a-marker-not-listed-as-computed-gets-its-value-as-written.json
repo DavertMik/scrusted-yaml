@@ -1,0 +1,23 @@
+{
+  "id": "core/marked-values/a-marker-not-listed-as-computed-gets-its-value-as-written",
+  "about": "the variables of the test: a marker not listed as computed gets its value as written",
+  "test": "test/core.test.ts: marked values > a marker not listed as computed gets its value as written",
+  "file": "(text)",
+  "files": {
+    "(text)": "run!sh: echo \"${{ github.sha }}\"\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "run": {
+      "marker": "sh",
+      "source": "echo \"${{ github.sha }}\""
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "functions/functions-the-application-passes/a-declared-function-is-text-not-a-formula-its-value-is-a",
+  "test": "test/functions.test.ts: $functions the application passes > a declared function is text, not a formula: its value is a map or nothing",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$functions:\n  f(x): floor(x)\ny!: f(1)\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "$functions.f(x)",
+      "severity": "error",
+      "message": "\"f(x)\" declares a function the application passes, with a map: { about: … }; for a formula, write \"f(x)!\""
+    },
+    {
+      "file": "x.yml",
+      "line": 3,
+      "key": "y!",
+      "severity": "error",
+      "message": "unknown function \"f\"; did you mean \"y\"?"
+    }
+  ]
+}

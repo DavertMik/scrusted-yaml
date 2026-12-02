@@ -1,0 +1,45 @@
+{
+  "id": "edge/the-shape-of-a-file/a-value-yaml-drops-as-a-tag-is-reported",
+  "why": "SPEC 2.3 row \"A value that starts with !x (a YAML tag)\"; SPEC 4.12",
+  "test": "test/edge.test.ts: the shape of a file > a value YAML drops as a tag is reported",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "ok!: !negated\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "scriptedYaml": {
+    "problems": [
+      {
+        "file": "x.yml",
+        "line": 1,
+        "key": "",
+        "severity": "warning",
+        "message": "Unresolved tag: !negated"
+      },
+      {
+        "file": "x.yml",
+        "line": 1,
+        "key": "ok!",
+        "severity": "error",
+        "message": "the formula is empty"
+      }
+    ]
+  },
+  "scrusted": {
+    "problems": [
+      {
+        "file": "x.yml",
+        "line": 1,
+        "key": "",
+        "severity": "error",
+        "message": "a YAML tag (`!x`) is not allowed: put the value in quotes"
+      }
+    ]
+  }
+}

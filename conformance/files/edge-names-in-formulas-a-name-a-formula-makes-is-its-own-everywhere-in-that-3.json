@@ -1,0 +1,26 @@
+{
+  "id": "edge/names-in-formulas/a-name-a-formula-makes-is-its-own-everywhere-in-that/3",
+  "about": "the variables of the test: a name a formula makes is its own everywhere in that formula: a key of that name is not read",
+  "test": "test/edge.test.ts: names in formulas > a name a formula makes is its own everywhere in that formula: a key of that name is not read",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "check:\n  $value!: 1 > 2\n  message: No.\nx!: \"count(for check in [{ message: 1 }] return check.message)\"\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "check": {
+      "$value": false,
+      "message": "No."
+    },
+    "x": 1
+  }
+}

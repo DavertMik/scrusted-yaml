@@ -1,0 +1,23 @@
+{
+  "id": "edge/the-shape-of-a-file/a-formula-over-several-lines-with-comments",
+  "about": "the variables of the test: a formula over several lines, with comments",
+  "test": "test/edge.test.ts: the shape of a file > a formula over several lines, with comments",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\nsubtotal: 250\ndiscount!: |\n  // the bigger the order, the bigger the discount\n  if subtotal > 1000 then 15\n  else if subtotal > 100 then 10   // most orders\n  else 0\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "subtotal": 250,
+    "discount": 10
+  }
+}

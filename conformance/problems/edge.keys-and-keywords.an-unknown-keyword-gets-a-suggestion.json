@@ -1,0 +1,25 @@
+{
+  "id": "edge/keys-and-keywords/an-unknown-keyword-gets-a-suggestion",
+  "test": "test/edge.test.ts: keys and keywords > an unknown keyword gets a suggestion",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a:\n  $valeu!: 1\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "a.$valeu!",
+      "severity": "error",
+      "message": "unknown keyword \"$valeu\"; did you mean \"$value\"?"
+    }
+  ]
+}

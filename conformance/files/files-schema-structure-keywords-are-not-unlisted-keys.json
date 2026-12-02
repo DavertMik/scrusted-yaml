@@ -1,0 +1,26 @@
+{
+  "id": "files/schema/structure-keywords-are-not-unlisted-keys",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/files.test.ts: $schema > structure keywords are not unlisted keys",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$schema:\n  required: [name, agents*:Agent]\n  optional: [tags*, launch:Look]\n  Agent:\n    key: name\n    required: [name, role:Role]\n    optional: [about]\n  Look:\n    required: [icon]\n  Role: [reviewer, tester]\nname: x\nagents:\n  - name: ann\n    role: tester\n    $if!: 1 > 0\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "x",
+    "agents": [
+      {
+        "name": "ann",
+        "role": "tester"
+      }
+    ]
+  }
+}

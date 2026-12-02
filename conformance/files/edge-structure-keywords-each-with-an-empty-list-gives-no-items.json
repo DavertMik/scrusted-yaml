@@ -1,0 +1,27 @@
+{
+  "id": "edge/structure-keywords/each-with-an-empty-list-gives-no-items",
+  "about": "the variables of the test: $each with an empty list gives no items",
+  "test": "test/edge.test.ts: structure keywords > $each with an empty list gives no items",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "cities: []\nshipping:\n  - name: Standard\n  - $each!: cities\n    $as: city\n    name: Pickup in {{ city }}\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "cities": [],
+    "shipping": [
+      {
+        "name": "Standard"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "fixtures/cli/good/3",
+  "about": "no variables",
+  "file": "test/fixtures/cli/good.yml",
+  "files": {
+    "test/fixtures/cli/good.yml": "name: demo\n$vars:\n  URL: { optional: true }\n  BRANCH: { default: main }\nready!: vars.URL != null\ntask: Open {{ vars.URL }} on {{ vars.BRANCH }}\nrun!sh: npm test\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "demo",
+    "ready": false,
+    "task": "Open  on main",
+    "run": {
+      "marker": "sh",
+      "source": "npm test"
+    }
+  }
+}

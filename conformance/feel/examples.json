@@ -1,0 +1,1544 @@
+{
+  "generator": "tools/conformance/generate.ts",
+  "source": "docs/examples/[1-6]*.yml",
+  "context": {
+    "vars": {
+      "method": "GET",
+      "service": "checkout",
+      "project": "shop",
+      "CI": true,
+      "REMOTE": null,
+      "TESTOMATIO": null,
+      "TEST_COMMAND": "npx playwright test",
+      "EXPLORBOT_URL": "https://staging.example.com",
+      "GIT_BRANCH": "release/2.4",
+      "user": {
+        "name": "Ada",
+        "role": "editor",
+        "projects": [
+          "shop",
+          "blog"
+        ]
+      }
+    },
+    "prerequisites": {
+      "coverage": true,
+      "testomatio": false,
+      "local": true
+    },
+    "title": "A very long product title that certainly goes past forty characters",
+    "cart": {
+      "subtotal": 103,
+      "weight": 4,
+      "items": [
+        {
+          "name": "Dune",
+          "category": "books",
+          "price": 12,
+          "qty": 2,
+          "on_sale": false
+        },
+        {
+          "name": "Lamp",
+          "category": "home",
+          "price": 40,
+          "qty": 1,
+          "on_sale": false
+        },
+        {
+          "name": "Emma",
+          "category": "books",
+          "price": 8,
+          "qty": 3,
+          "on_sale": true
+        },
+        {
+          "name": "Socks",
+          "category": "socks",
+          "price": 5,
+          "qty": 3,
+          "on_sale": false
+        }
+      ]
+    },
+    "customer": {
+      "orders": [
+        1001,
+        1002
+      ],
+      "tags": [
+        "vip",
+        "newsletter"
+      ]
+    },
+    "destination": {
+      "country": "NL",
+      "city": "Utrecht"
+    },
+    "today": {
+      "year": 2026,
+      "month": 11,
+      "day": 25
+    },
+    "settings": {
+      "free_shipping_from": 50,
+      "vip_after_orders": 10,
+      "home_countries": [
+        "NL",
+        "BE",
+        "DE"
+      ]
+    },
+    "diff": {
+      "files": [
+        "src/cart.ts",
+        "src/cart.test.ts",
+        "README.md"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "1-basics/1",
+      "about": "Equals is ONE equals sign.",
+      "feel": "vars.method = \"GET\"",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/2",
+      "about": "Not equal.",
+      "feel": "vars.user.role != \"viewer\"",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/3",
+      "about": "Numbers compare as usual.",
+      "feel": "cart.subtotal >= 100",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/4",
+      "about": "Between two numbers, both ends included.",
+      "feel": "today.day between 24 and 27",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/5",
+      "about": "The same with a range.",
+      "feel": "today.day in [24..27]",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/6",
+      "about": "A round bracket leaves that end out, so 27 is not in (24..27).",
+      "feel": "27 in (24..27)",
+      "result": false,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/7",
+      "about": "The value is one of a list.",
+      "feel": "vars.user.role in [\"admin\", \"owner\", \"editor\"]",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/8",
+      "about": "The value is in a list that comes from data.",
+      "feel": "destination.country in settings.home_countries",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/9",
+      "about": "A text is among the tags.",
+      "feel": "\"vip\" in customer.tags",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/10",
+      "about": "Both must be true.",
+      "feel": "prerequisites.coverage and prerequisites.local",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/11",
+      "about": "Either is enough.",
+      "feel": "prerequisites.testomatio or prerequisites.local",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/12",
+      "about": "Not is written as a function, with brackets.",
+      "feel": "not(prerequisites.testomatio)",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/13",
+      "about": "\"and\" binds tighter than \"or\"; brackets make the grouping plain.",
+      "feel": "prerequisites.coverage and (prerequisites.testomatio or prerequisites.local)",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/14",
+      "about": "A variable that is unset or empty is null. \"Is set\" is a comparison with null.",
+      "feel": "vars.TEST_COMMAND != null",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/15",
+      "about": "Not set.",
+      "feel": "vars.REMOTE = null",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/16",
+      "about": "Two variables are both set.",
+      "feel": "vars.EXPLORBOT_URL != null and vars.TEST_COMMAND != null",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/17",
+      "about": "A yes/no variable can be used directly.",
+      "feel": "vars.CI and prerequisites.coverage",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/18",
+      "about": "If, then, else. The else part is required.",
+      "feel": "if vars.method = \"GET\" then \"read\" else \"write\"",
+      "result": "read",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/19",
+      "about": "A chain of conditions.",
+      "feel": "if cart.subtotal > 1000 then 15 else if cart.subtotal > 100 then 10 else 0",
+      "result": 10,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/20",
+      "about": "A default for a value that may be unset.",
+      "feel": "if vars.REMOTE != null then vars.REMOTE else \"local\"",
+      "result": "local",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/21",
+      "about": "Reading a field of something that may be missing, safely.",
+      "feel": "if vars.user != null then vars.user.role else \"guest\"",
+      "result": "editor",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/22",
+      "about": "Arithmetic.",
+      "feel": "30 + 1.5 * cart.weight",
+      "result": 36,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/23",
+      "about": "Round down.",
+      "feel": "floor(7 / 3)",
+      "result": 2,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/24",
+      "about": "Round up.",
+      "feel": "ceiling(7 / 3)",
+      "result": 3,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/25",
+      "about": "Round to two decimals.",
+      "feel": "decimal(cart.subtotal / 3, 2)",
+      "result": 34.33,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/26",
+      "about": "The larger of two. max and min take the values, or one list.",
+      "feel": "max(cart.weight, 10)",
+      "result": 10,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/27",
+      "about": "Remainder.",
+      "feel": "modulo(today.day, 7)",
+      "result": 4,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "1-basics/28",
+      "about": "Power.",
+      "feel": "2 ** 3",
+      "result": 8,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/1",
+      "about": "Joining text. Starts with a quote, so the whole formula is in single quotes.",
+      "feel": "\"Test \" + vars.service",
+      "result": "Test checkout",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/2",
+      "about": "A host function in the middle. ownerOf is plugged in by the application.",
+      "feel": "\"Owner: \" + ownerOf(vars.service)",
+      "result": "Owner: payments",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/3",
+      "about": "A number must be turned into text before joining.",
+      "feel": "\"Total: \" + string(cart.subtotal)",
+      "result": "Total: 103",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/4",
+      "about": "Text to number.",
+      "feel": "number(\"42\") + 1",
+      "result": 43,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/5",
+      "about": "Starts with.",
+      "feel": "starts with(vars.GIT_BRANCH, \"release/\")",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/6",
+      "about": "Ends with.",
+      "feel": "ends with(\"README.md\", \".md\")",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/7",
+      "about": "Contains.",
+      "feel": "contains(vars.EXPLORBOT_URL, \"staging\")",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/8",
+      "about": "Length.",
+      "feel": "string length(vars.service)",
+      "result": 8,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/9",
+      "about": "Upper and lower case. Function names may contain spaces.",
+      "feel": "upper case(vars.service)",
+      "result": "CHECKOUT",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/10",
+      "about": "A piece of text. Positions start at 1. Here from position 9 to the end.",
+      "feel": "substring(vars.GIT_BRANCH, 9)",
+      "result": "2.4",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/11",
+      "about": "The part before and after a marker.",
+      "feel": "substring after(vars.GIT_BRANCH, \"/\")",
+      "result": "2.4",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/12",
+      "about": "Replace.",
+      "feel": "replace(vars.GIT_BRANCH, \"/\", \"-\")",
+      "result": "release-2.4",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/13",
+      "about": "Split into a list.",
+      "feel": "split(vars.GIT_BRANCH, \"/\")",
+      "result": [
+        "release",
+        "2.4"
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/14",
+      "about": "Join a list into text.",
+      "feel": "string join(settings.home_countries, \", \")",
+      "result": "NL, BE, DE",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/15",
+      "about": "A pattern (regular expression).",
+      "feel": "matches(vars.GIT_BRANCH, \"^release/\\d+\\.\\d+$\")",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/16",
+      "about": "Cutting text with a host function.",
+      "feel": "truncate(title, 40)",
+      "result": "A very long product title that certainly…",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "2-text/17",
+      "about": "Is set and starts with. Check for null first when the variable may be unset.",
+      "feel": "vars.GIT_BRANCH != null and starts with(vars.GIT_BRANCH, \"release/\")",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/1",
+      "about": "The items in one category. Inside the brackets, a bare name is a field of the item.",
+      "feel": "cart.items[category = \"books\"].name",
+      "result": [
+        "Dune",
+        "Emma"
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/2",
+      "about": "The same, saying \"item\" out loud.",
+      "feel": "cart.items[item.price > 10].name",
+      "result": [
+        "Dune",
+        "Lamp"
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/3",
+      "about": "Two conditions.",
+      "feel": "cart.items[category = \"books\" and on_sale = false].name",
+      "result": [
+        "Dune"
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/4",
+      "about": "One field of every item.",
+      "feel": "cart.items.price",
+      "result": [
+        12,
+        40,
+        8,
+        5
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/5",
+      "about": "The first item. Lists count from 1.",
+      "feel": "cart.items[1].name",
+      "result": "Dune",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/6",
+      "about": "The last item.",
+      "feel": "cart.items[-1].name",
+      "result": "Socks",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/7",
+      "about": "How many.",
+      "feel": "count(cart.items[category = \"books\"])",
+      "result": 2,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/8",
+      "about": "Is there any.",
+      "feel": "count(cart.items[category = \"socks\"]) > 0",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/9",
+      "about": "Sum of a field.",
+      "feel": "sum(cart.items[category = \"books\"].price)",
+      "result": 20,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/10",
+      "about": "Cheapest and dearest price.",
+      "feel": "min(cart.items.price)",
+      "result": 5,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/11",
+      "about": "The name of the cheapest item.",
+      "feel": "cart.items[price = min(cart.items.price)][1].name",
+      "result": "Socks",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/12",
+      "about": "Average.",
+      "feel": "mean(cart.items.price)",
+      "result": 16.25,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/13",
+      "about": "A value for each item.",
+      "feel": "for item in cart.items return item.price * item.qty",
+      "result": [
+        24,
+        40,
+        24,
+        15
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/14",
+      "about": "Add up a value computed per item.",
+      "feel": "sum(for item in cart.items return item.price * item.qty)",
+      "result": 103,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/15",
+      "about": "A loop over picked items.",
+      "feel": "for item in cart.items[on_sale = false] return upper case(item.name)",
+      "result": [
+        "DUNE",
+        "LAMP",
+        "SOCKS"
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/16",
+      "about": "A loop over a range of numbers.",
+      "feel": "for week in 1..3 return week * 7",
+      "result": [
+        7,
+        14,
+        21
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/17",
+      "about": "Two lists at once, every pair.",
+      "feel": "for country in [\"NL\", \"BE\"], speed in [\"std\", \"exp\"] return country + \"-\" + speed",
+      "result": [
+        "NL-std",
+        "NL-exp",
+        "BE-std",
+        "BE-exp"
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/18",
+      "about": "At least one item matches.",
+      "feel": "some item in cart.items satisfies item.price > 30",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/19",
+      "about": "Every item matches.",
+      "feel": "every item in cart.items satisfies item.qty >= 1",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/20",
+      "about": "A changed file is under src/ and is not a test. glob is a host function.",
+      "feel": "some file in diff.files satisfies glob(file, \"src/**\") and not(glob(file, \"**/*.test.ts\"))",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/21",
+      "about": "Sort by a field, cheapest first, then take the names.",
+      "feel": "sort(cart.items, function(a, b) a.price < b.price).name",
+      "result": [
+        "Socks",
+        "Emma",
+        "Dune",
+        "Lamp"
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/22",
+      "about": "The two cheapest.",
+      "feel": "sublist(sort(cart.items, function(a, b) a.price < b.price), 1, 2).name",
+      "result": [
+        "Socks",
+        "Emma"
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/23",
+      "about": "Without repeats.",
+      "feel": "distinct values(cart.items.category)",
+      "result": [
+        "books",
+        "home",
+        "socks"
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/24",
+      "about": "Join names into text.",
+      "feel": "string join(cart.items[price > 10].name, \", \")",
+      "result": "Dune, Lamp",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/25",
+      "about": "Two lists into one.",
+      "feel": "concatenate(customer.tags, [\"returning\"])",
+      "result": [
+        "vip",
+        "newsletter",
+        "returning"
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "3-lists/26",
+      "about": "Is a value in the list, as a function.",
+      "feel": "list contains(customer.tags, \"vip\")",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "4-steps/1",
+      "about": "Several lines. Line breaks are spaces.",
+      "feel": "if cart.subtotal > 1000 then 15\nelse if cart.subtotal > 100 then 10\nelse 0\n",
+      "result": 10,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "4-steps/2",
+      "about": "A condition per line, with a comment. An \"in\" test followed by more gets brackets (see traps).",
+      "feel": "// editors and admins of this project only\nvars.user != null\nand (vars.user.role in [\"admin\", \"editor\"])\nand (vars.project in vars.user.projects)\n",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "4-steps/3",
+      "about": "A loop with a condition inside.",
+      "feel": "sum(\n  for item in cart.items\n  return if item.category = \"books\" then item.price * item.qty else 0\n)\n",
+      "result": 48,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "4-steps/4",
+      "about": "Named steps. Each name can use the names above it. The last line picks the answer.",
+      "feel": "{\n  books: cart.items[category = \"books\"],\n  subtotal: sum(for book in books return book.price * book.qty),\n  discount: if subtotal > 40 then 10 else 0,\n  result: subtotal - subtotal * discount / 100\n}.result\n",
+      "result": 43.2,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "4-steps/5",
+      "about": "A helper defined and used inside one formula.",
+      "feel": "{\n  line: function(item) item.price * item.qty,\n  result: max(for item in cart.items return line(item))\n}.result\n",
+      "result": 40,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "4-steps/6",
+      "about": "A loop that uses its own earlier results. \"partial\" is the list built so far.",
+      "feel": "for n in 1..5 return if n = 1 then 1 else partial[-1] * n",
+      "result": [
+        1,
+        2,
+        6,
+        24,
+        120
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/2",
+      "about": "RIGHT.",
+      "feel": "vars.method = \"GET\"",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/3",
+      "about": "WRONG: single quotes.",
+      "feel": "vars.method = 'GET'",
+      "result": null,
+      "warns": false,
+      "error": true,
+      "message": "Unrecognized token in <Comparison>"
+    },
+    {
+      "id": "5-traps/4",
+      "about": "RIGHT.",
+      "feel": "vars.method = \"GET\"",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/6",
+      "about": "RIGHT.",
+      "feel": "not(prerequisites.testomatio)",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/7",
+      "about": "WRONG: JavaScript operators.",
+      "feel": "prerequisites.coverage && !prerequisites.testomatio",
+      "result": null,
+      "warns": false,
+      "error": true,
+      "message": "Unrecognized token in <PathName>"
+    },
+    {
+      "id": "5-traps/10",
+      "about": "RIGHT: brackets around the \"in\" test.",
+      "feel": "(vars.user.role in [\"admin\", \"editor\"]) and prerequisites.coverage",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/11",
+      "about": "ALSO RIGHT: put the \"in\" test last.",
+      "feel": "prerequisites.coverage and vars.user.role in [\"admin\", \"editor\"]",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/12",
+      "about": "WRONG: text used as yes/no. The answer is null, silently.",
+      "feel": "vars.TEST_COMMAND and prerequisites.coverage",
+      "result": null,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/13",
+      "about": "RIGHT.",
+      "feel": "vars.TEST_COMMAND != null and prerequisites.coverage",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/14",
+      "about": "WRONG: not() of text is null, not false.",
+      "feel": "not(vars.TEST_COMMAND)",
+      "result": null,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/15",
+      "about": "RIGHT.",
+      "feel": "vars.TEST_COMMAND = null",
+      "result": false,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/16",
+      "about": "WRONG: if without else.",
+      "feel": "if vars.CI then \"ci\"",
+      "result": null,
+      "warns": false,
+      "error": true,
+      "message": "Incomplete <IfExpression>"
+    },
+    {
+      "id": "5-traps/17",
+      "about": "WRONG: the ternary.",
+      "feel": "vars.CI ? \"ci\" : \"local\"",
+      "result": null,
+      "warns": false,
+      "error": true,
+      "message": "Unrecognized token in <PathName>"
+    },
+    {
+      "id": "5-traps/18",
+      "about": "RIGHT.",
+      "feel": "if vars.CI then \"ci\" else \"local\"",
+      "result": "ci",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/20",
+      "about": "RIGHT.",
+      "feel": "cart.items[1].name",
+      "result": "Dune",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/21",
+      "about": "WRONG: methods and .length do not exist.",
+      "feel": "cart.items.length",
+      "result": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "warns": true,
+      "error": false,
+      "warnings": [
+        {
+          "type": "NO_CONTEXT_ENTRY_FOUND",
+          "message": "Key 'length' not found in '{...}'"
+        },
+        {
+          "type": "NO_CONTEXT_ENTRY_FOUND",
+          "message": "Key 'length' not found in '{...}'"
+        },
+        {
+          "type": "NO_CONTEXT_ENTRY_FOUND",
+          "message": "Key 'length' not found in '{...}'"
+        },
+        {
+          "type": "NO_CONTEXT_ENTRY_FOUND",
+          "message": "Key 'length' not found in '{...}'"
+        }
+      ],
+      "reported": true
+    },
+    {
+      "id": "5-traps/22",
+      "about": "RIGHT.",
+      "feel": "count(cart.items)",
+      "result": 4,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/24",
+      "about": "RIGHT: make the filter a comparison.",
+      "feel": "cart.items[on_sale = false].name",
+      "result": [
+        "Dune",
+        "Lamp",
+        "Socks"
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/26",
+      "about": "RIGHT: compare its answer with true.",
+      "feel": "diff.files[glob(item, \"src/**\") = true]",
+      "result": [
+        "src/cart.ts",
+        "src/cart.test.ts"
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/27",
+      "about": "WRONG: sum of nothing is null, not 0. Silent.",
+      "feel": "sum(cart.items[category = \"toys\"].price)",
+      "result": null,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/28",
+      "about": "RIGHT: count of nothing is 0; for a sum, add a zero to the list.",
+      "feel": "sum(append(cart.items[category = \"toys\"].price, 0))",
+      "result": 0,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/29",
+      "about": "WRONG: a function parameter named like a field of the item. Inside the brackets \"category\" is the item's own field, so every item matches. Silent.",
+      "feel": "(function(category) cart.items[item.category = category])(\"books\").name",
+      "result": [
+        "Dune",
+        "Lamp",
+        "Emma",
+        "Socks"
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/30",
+      "about": "RIGHT: give the parameter another name.",
+      "feel": "(function(wanted) cart.items[category = wanted])(\"books\").name",
+      "result": [
+        "Dune",
+        "Emma"
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/31",
+      "about": "WRONG: joining text and a number gives null.",
+      "feel": "\"Total: \" + cart.subtotal",
+      "result": null,
+      "warns": true,
+      "error": false,
+      "warnings": [
+        {
+          "type": "INVALID_TYPE",
+          "message": "Can't add '103' to '\"Total: \"'"
+        }
+      ],
+      "reported": true
+    },
+    {
+      "id": "5-traps/32",
+      "about": "RIGHT.",
+      "feel": "\"Total: \" + string(cart.subtotal)",
+      "result": "Total: 103",
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/33",
+      "about": "WRONG: comparing a number with text is null, not false. Silent.",
+      "feel": "cart.weight = \"4\"",
+      "result": null,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "5-traps/34",
+      "about": "WRONG: a misspelt field. Null with a warning.",
+      "feel": "cart.subtotl > 100",
+      "result": null,
+      "warns": true,
+      "error": false,
+      "warnings": [
+        {
+          "type": "NO_CONTEXT_ENTRY_FOUND",
+          "message": "Key 'subtotl' not found in '{...}'"
+        }
+      ],
+      "reported": true
+    },
+    {
+      "id": "5-traps/35",
+      "about": "WRONG: a misspelt name. Null with a warning.",
+      "feel": "crt.subtotal > 100",
+      "result": null,
+      "warns": true,
+      "error": false,
+      "warnings": [
+        {
+          "type": "NO_VARIABLE_FOUND",
+          "message": "Variable 'crt' not found"
+        },
+        {
+          "type": "NO_PROPERTY_FOUND",
+          "message": "Property 'subtotal' not found in 'null'"
+        }
+      ],
+      "reported": true
+    },
+    {
+      "id": "5-traps/36",
+      "about": "WRONG: a name with a dollar sign is not a FEEL name.",
+      "feel": "$vars.method = \"GET\"",
+      "result": null,
+      "warns": false,
+      "error": true,
+      "message": "Unrecognized token in <Expression>"
+    },
+    {
+      "id": "5-traps/37",
+      "about": "CAREFUL: a field of something that is null warns, even behind a null check, because \"and\" looks at both sides. The answer is still right.",
+      "feel": "vars.missing_user != null and vars.missing_user.role = \"admin\"",
+      "result": false,
+      "warns": true,
+      "error": false,
+      "warnings": [
+        {
+          "type": "NO_CONTEXT_ENTRY_FOUND",
+          "message": "Key 'missing_user' not found in '{...}'"
+        },
+        {
+          "type": "NO_CONTEXT_ENTRY_FOUND",
+          "message": "Key 'missing_user' not found in '{...}'"
+        },
+        {
+          "type": "NO_PROPERTY_FOUND",
+          "message": "Property 'role' not found in 'null'"
+        }
+      ],
+      "reported": true
+    },
+    {
+      "id": "5-traps/38",
+      "about": "SAFE: \"if\" looks at one side only.",
+      "feel": "if vars.REMOTE != null then starts with(vars.REMOTE, \"ci\") else false",
+      "result": false,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/1",
+      "about": "A file must exist. fileExists is a host function.",
+      "feel": "fileExists(\"coverage.tests.yml\")",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/2",
+      "about": "A variable must be set.",
+      "feel": "vars.TESTOMATIO != null",
+      "result": false,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/3",
+      "about": "Tests run locally when REMOTE is not set.",
+      "feel": "vars.REMOTE = null",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/4",
+      "about": "Two variables must both be set.",
+      "feel": "vars.EXPLORBOT_URL != null and vars.TEST_COMMAND != null",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/5",
+      "about": "A stage runs when two prerequisites hold.",
+      "feel": "prerequisites.local and prerequisites.coverage",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/6",
+      "about": "Only on release branches.",
+      "feel": "vars.GIT_BRANCH != null and starts with(vars.GIT_BRANCH, \"release/\")",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/7",
+      "about": "A frontend file changed, and it is not only docs.",
+      "feel": "some file in diff.files satisfies glob(file, \"src/**\") and not(glob(file, \"**/*.md\"))",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/8",
+      "about": "At least two source files changed.",
+      "feel": "count(diff.files[glob(item, \"src/**\") = true]) >= 2",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/9",
+      "about": "A schema rule: a stage has either a task or a run, not both, not neither.",
+      "feel": "(task != null) != (run != null)",
+      "data": {
+        "task": "Review this",
+        "run": null
+      },
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/10",
+      "about": "A regular customer.",
+      "feel": "count(customer.orders) >= settings.vip_after_orders or \"vip\" in customer.tags",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/11",
+      "about": "First order only.",
+      "feel": "count(customer.orders) = 0",
+      "result": false,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/12",
+      "about": "Over 100, in summer.",
+      "feel": "cart.subtotal >= 100 and today.month in [6, 7, 8]",
+      "result": false,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/13",
+      "about": "Black Friday week.",
+      "feel": "today.month = 11 and today.day between 24 and 27",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/14",
+      "about": "Shipping price with a free-shipping threshold.",
+      "feel": "if cart.subtotal >= settings.free_shipping_from then 0 else 4.90",
+      "result": 0,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/15",
+      "about": "Freight by weight.",
+      "feel": "30 + 1.5 * cart.weight",
+      "result": 36,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/16",
+      "about": "Everything that is not on sale.",
+      "feel": "cart.items[on_sale = false].name",
+      "result": [
+        "Dune",
+        "Lamp",
+        "Socks"
+      ],
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/17",
+      "about": "Bundle: every third pair of socks is free. How many free pairs.",
+      "feel": "floor(sum(cart.items[category = \"socks\"].qty) / 3)",
+      "result": 1,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/18",
+      "about": "Bundle: the cheapest book at half price.",
+      "feel": "min(cart.items[category = \"books\"].price) / 2",
+      "result": 4,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/19",
+      "about": "Bundle: camera and lens together.",
+      "feel": "count(cart.items[category = \"camera\"]) > 0 and count(cart.items[category = \"lens\"]) > 0",
+      "result": false,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/20",
+      "about": "Signed in.",
+      "feel": "vars.user != null",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/21",
+      "about": "Admin.",
+      "feel": "vars.user != null and vars.user.role = \"admin\"",
+      "result": false,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/22",
+      "about": "A member of the project in the path.",
+      "feel": "vars.project in vars.user.projects",
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    },
+    {
+      "id": "6-domains/23",
+      "about": "Reading needs membership; writing needs a role above viewer.",
+      "feel": "if vars.method = \"GET\" then in_project else writer",
+      "data": {
+        "in_project": true,
+        "writer": false
+      },
+      "result": true,
+      "warns": false,
+      "error": false,
+      "warnings": [],
+      "reported": false
+    }
+  ]
+}

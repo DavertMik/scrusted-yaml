@@ -1,0 +1,25 @@
+{
+  "id": "edge/cycles/a-cycle-through-value",
+  "test": "test/edge.test.ts: cycles > a cycle through $value",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "first:\n  $value!: second\nsecond:\n  $value!: first\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "first.$value!",
+      "severity": "error",
+      "message": "reads itself, directly or through other keys"
+    }
+  ]
+}

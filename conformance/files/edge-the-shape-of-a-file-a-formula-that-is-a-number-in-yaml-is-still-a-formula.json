@@ -1,0 +1,22 @@
+{
+  "id": "edge/the-shape-of-a-file/a-formula-that-is-a-number-in-yaml-is-still-a-formula",
+  "about": "the variables of the test: a formula that is a number in YAML is still a formula",
+  "test": "test/edge.test.ts: the shape of a file > a formula that is a number in YAML is still a formula",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "two!: 2\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "two": 2
+  }
+}

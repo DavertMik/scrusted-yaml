@@ -1,0 +1,74 @@
+{
+  "id": "core/a-patch-and-its-merged-form/the-merged-form-needs-no-base-and-resolves-as-the-patch",
+  "about": "the variables of the test: the merged form needs no base and resolves as the patch does: text, a map, a marked value, a formula",
+  "test": "test/core.test.ts: a patch and its merged form > the merged form needs no base and resolves as the patch does: text, a map, a marked value, a formula",
+  "file": "patch.yml",
+  "files": {
+    "patch.yml": "$extends: base.yml\n$replace:\n  title: \"{{ base }} for release\"\nchecks:\n  ready:\n    $replace:\n      $value!: base and vars.RELEASE = \"yes\"\nstages:\n  build:\n    $replace:\n      when!: base and checks.ready\n      notes:\n        text!: base.text + \" twice\"\n        size!: base.size + 1\n",
+    "base.yml": "$vars:\n  RELEASE: { optional: true }\ntitle: Pipeline\nchecks:\n  ready:\n    $value!sh: test -f ready\nstages:\n  - id: build\n    when!: vars.RELEASE != null\n    notes:\n      text: built\n      size!: 1\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "RELEASE": "yes"
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "title": "Pipeline for release",
+    "checks": {
+      "ready": {
+        "$value": null
+      }
+    },
+    "stages": [
+      {
+        "id": "build",
+        "when": null,
+        "notes": {
+          "text": "built twice",
+          "size": 2
+        }
+      }
+    ]
+  },
+  "merged": {
+    "$vars": {
+      "RELEASE": {
+        "optional": true
+      }
+    },
+    "title": "{{ base }} for release",
+    "checks": {
+      "ready": {
+        "$value!": "base and vars.RELEASE = \"yes\"",
+        "$base": {
+          "$value!sh": "test -f ready"
+        }
+      }
+    },
+    "stages": [
+      {
+        "id": "build",
+        "when!": "base and checks.ready",
+        "notes": {
+          "text!": "base.text + \" twice\"",
+          "size!": "base.size + 1"
+        },
+        "$base": {
+          "when!": "vars.RELEASE != null",
+          "notes": {
+            "text": "built",
+            "size!": 1
+          }
+        }
+      }
+    ],
+    "$base": {
+      "title": "Pipeline"
+    }
+  }
+}

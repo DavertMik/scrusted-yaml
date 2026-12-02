@@ -1,0 +1,27 @@
+{
+  "id": "fixtures/cli/typed/1",
+  "about": "as `parse typed.yml --vars vars.json --var label=cli`",
+  "file": "test/fixtures/cli/typed.yml",
+  "files": {
+    "test/fixtures/cli/typed.yml": "$vars:\n  amount: { type: number }\n  items: {}\n  label: { default: none }\ntotal!: vars.amount * count(vars.items)\nlabel!: vars.label\nfirst!: vars.items[1]\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "amount": 4,
+    "items": [
+      "a",
+      "b",
+      "c"
+    ],
+    "label": "cli"
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "total": 12,
+    "label": "cli",
+    "first": "a"
+  }
+}

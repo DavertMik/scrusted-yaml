@@ -1,0 +1,23 @@
+{
+  "id": "core/what-validation-settles/an-alias-to-an-anchor-that-does-not-exist-is-an-error-on",
+  "test": "test/core.test.ts: what validation settles > an alias to an anchor that does not exist is an error on its line",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a: 1\nrun!sh: *nope\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "",
+      "severity": "error",
+      "message": "the alias *nope names no anchor &nope"
+    }
+  ]
+}

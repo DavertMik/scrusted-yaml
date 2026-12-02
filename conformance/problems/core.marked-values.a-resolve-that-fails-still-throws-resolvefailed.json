@@ -1,0 +1,23 @@
+{
+  "id": "core/marked-values/a-resolve-that-fails-still-throws-resolvefailed",
+  "test": "test/core.test.ts: marked values > a resolve that fails still throws ResolveFailed",
+  "file": "(text)",
+  "files": {
+    "(text)": "$vars:\n  N: {}\nx!: vars.N\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "resolve",
+  "vars": {},
+  "functions": [],
+  "problems": [
+    {
+      "file": "(text)",
+      "line": 1,
+      "key": "$vars",
+      "severity": "error",
+      "message": "missing required variable: N"
+    }
+  ]
+}

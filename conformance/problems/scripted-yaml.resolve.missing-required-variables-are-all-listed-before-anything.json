@@ -1,0 +1,25 @@
+{
+  "id": "scripted-yaml/resolve/missing-required-variables-are-all-listed-before-anything",
+  "test": "test/scripted-yaml.test.ts: resolve > missing required variables are all listed, before anything is computed",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  FIRST_NEEDED: {}\n  SECOND_NEEDED: {}\n  NOT_NEEDED: { optional: true }\nsum!: vars.FIRST_NEEDED + vars.SECOND_NEEDED\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "resolve",
+  "vars": {},
+  "functions": [],
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "$vars",
+      "severity": "error",
+      "message": "missing required variables: FIRST_NEEDED, SECOND_NEEDED"
+    }
+  ]
+}

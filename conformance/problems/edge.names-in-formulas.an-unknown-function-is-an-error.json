@@ -1,0 +1,25 @@
+{
+  "id": "edge/names-in-formulas/an-unknown-function-is-an-error",
+  "test": "test/edge.test.ts: names in formulas > an unknown function is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "x!: fileExist(\"a\")\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "x!",
+      "severity": "error",
+      "message": "unknown function \"fileExist\""
+    }
+  ]
+}

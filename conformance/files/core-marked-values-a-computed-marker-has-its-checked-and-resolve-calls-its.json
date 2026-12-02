@@ -1,0 +1,29 @@
+{
+  "id": "core/marked-values/a-computed-marker-has-its-checked-and-resolve-calls-its",
+  "about": "the variables of the test: a computed marker has its {{ }} checked, and resolve calls its function with the text filled in",
+  "test": "test/core.test.ts: marked values > a computed marker has its {{ }} checked, and resolve calls its function with the text filled in",
+  "file": "(text)",
+  "files": {
+    "(text)": "$vars:\n  URL: {}\nplan:\n  run!task: Test {{ vars.URL }}\n"
+  },
+  "markers": [
+    "task"
+  ],
+  "computed": [
+    "task"
+  ],
+  "strict": false,
+  "vars": {
+    "URL": "https://x"
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "plan": {
+      "run": {
+        "marker": "task",
+        "source": "Test https://x"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "core/what-validation-settles/strict-every-warning-is-an-error-and-the-file-does-not-load",
+  "test": "test/core.test.ts: what validation settles > strict: every warning is an error, and the file does not load",
+  "file": "(text)",
+  "files": {
+    "(text)": "$schema:\n  optional: [title]\ntitle: x\nmodel: y\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "(text)",
+      "line": 4,
+      "key": "model",
+      "severity": "warning",
+      "message": "\"model\" is not a field of the schema"
+    }
+  ]
+}

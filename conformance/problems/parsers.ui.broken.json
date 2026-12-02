@@ -1,0 +1,27 @@
+{
+  "id": "parsers/ui/broken",
+  "file": "test/parsers/ui/fixtures/broken.yml",
+  "files": {
+    "test/parsers/ui/fixtures/broken.yml": "$schema:\n  required: [title, components*:Component]\n  Component:\n    required: [type:Kind]\n    optional: [text]\n  Kind: [heading, button]\n\ntitle: Broken\ncomponents:\n  - type: slider\n    colour: red\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "test/parsers/ui/fixtures/broken.yml",
+      "line": 10,
+      "key": "components[1].type",
+      "severity": "error",
+      "message": "\"slider\" is not one of: heading, button"
+    },
+    {
+      "file": "test/parsers/ui/fixtures/broken.yml",
+      "line": 11,
+      "key": "components[1].colour",
+      "severity": "warning",
+      "message": "\"colour\" is not a field of the schema"
+    }
+  ]
+}

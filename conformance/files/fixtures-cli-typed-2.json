@@ -1,0 +1,23 @@
+{
+  "id": "fixtures/cli/typed/2",
+  "about": "as `parse typed.yml`: required variables missing",
+  "file": "test/fixtures/cli/typed.yml",
+  "files": {
+    "test/fixtures/cli/typed.yml": "$vars:\n  amount: { type: number }\n  items: {}\n  label: { default: none }\ntotal!: vars.amount * count(vars.items)\nlabel!: vars.label\nfirst!: vars.items[1]\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "resolveError": [
+    {
+      "file": "test/fixtures/cli/typed.yml",
+      "line": 1,
+      "key": "$vars",
+      "severity": "error",
+      "message": "missing required variables: amount, items"
+    }
+  ]
+}

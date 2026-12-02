@@ -1,0 +1,21 @@
+{
+  "id": "cli/a-marker-is-known-only-when-it-is-named",
+  "test": "test/cli.test.ts: a marker is known only when it is named",
+  "file": "test/fixtures/cli/good.yml",
+  "files": {
+    "test/fixtures/cli/good.yml": "name: demo\n$vars:\n  URL: { optional: true }\n  BRANCH: { default: main }\nready!: vars.URL != null\ntask: Open {{ vars.URL }} on {{ vars.BRANCH }}\nrun!sh: npm test\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "test/fixtures/cli/good.yml",
+      "line": 7,
+      "key": "run!sh",
+      "severity": "error",
+      "message": "no function is registered for the marker \"sh\""
+    }
+  ]
+}

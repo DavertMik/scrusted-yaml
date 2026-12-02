@@ -1,0 +1,23 @@
+{
+  "id": "edge/markers/tostring-that-throws-is-a-resolve-error-that-names-the-key",
+  "about": "the variables of the test: toString() that throws is a resolve error that names the key",
+  "test": "test/edge.test.ts: markers > toString() that throws is a resolve error that names the key",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "check!sh: explode\nok!: check\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "check": "explode",
+    "ok": "explode"
+  }
+}

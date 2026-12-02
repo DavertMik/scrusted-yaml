@@ -1,0 +1,16 @@
+{
+  "id": "examples/5-traps/25",
+  "why": "SPEC 3.8 row \"a filter that is only a call\"; feelin crashes in the host function at evaluation, Scrusted-yaml refuses at validation",
+  "about": "WRONG: a host function alone as the filter. It is handed null instead of the item, and here it crashes.",
+  "feel": "diff.files[glob(item, \"src/**\")]",
+  "context": "the context of feel/examples.json (docs/examples/data.yml and the host functions)",
+  "scriptedYaml": {
+    "result": null,
+    "warns": false,
+    "error": true,
+    "message": "str must be a string"
+  },
+  "scrusted": {
+    "refused": "compare it: `[not(x) = true]`"
+  }
+}

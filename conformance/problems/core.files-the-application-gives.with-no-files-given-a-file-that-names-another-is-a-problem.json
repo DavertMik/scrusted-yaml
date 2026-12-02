@@ -1,0 +1,21 @@
+{
+  "id": "core/files-the-application-gives/with-no-files-given-a-file-that-names-another-is-a-problem",
+  "test": "test/core.test.ts: files the application gives > with no files given, a file that names another is a problem, not a crash",
+  "file": "(text)",
+  "files": {
+    "(text)": "$extends: base\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "(text)",
+      "line": 1,
+      "key": "$extends",
+      "severity": "error",
+      "message": "cannot read \"base\": the file does not exist"
+    }
+  ]
+}

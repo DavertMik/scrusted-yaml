@@ -1,0 +1,23 @@
+{
+  "id": "scripted-yaml/resolve/keys-are-definitions-order-in-the-file-means-nothing",
+  "about": "the variables of the test: keys are definitions: order in the file means nothing",
+  "test": "test/scripted-yaml.test.ts: resolve > keys are definitions: order in the file means nothing",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "total!: price * qty\nprice: 4\nqty!: start + 1\nstart: 2\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "total": 12,
+    "price": 4,
+    "qty": 3,
+    "start": 2
+  }
+}

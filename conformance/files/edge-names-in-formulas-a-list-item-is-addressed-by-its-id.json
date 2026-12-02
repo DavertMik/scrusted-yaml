@@ -1,0 +1,32 @@
+{
+  "id": "edge/names-in-formulas/a-list-item-is-addressed-by-its-id",
+  "about": "the variables of the test: a list item is addressed by its id",
+  "test": "test/edge.test.ts: names in formulas > a list item is addressed by its id",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\nstages:\n  - id: explore\n    when!: 2 > 1\n    title: Browser\n  - id: results\n    when!: stages.explore.when and stages.explore.title = \"Browser\"\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "stages": [
+      {
+        "id": "explore",
+        "when": true,
+        "title": "Browser"
+      },
+      {
+        "id": "results",
+        "when": true
+      }
+    ]
+  }
+}

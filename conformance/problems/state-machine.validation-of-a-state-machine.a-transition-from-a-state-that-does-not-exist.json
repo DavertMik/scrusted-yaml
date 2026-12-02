@@ -1,0 +1,24 @@
+{
+  "id": "state-machine/validation-of-a-state-machine/a-transition-from-a-state-that-does-not-exist",
+  "test": "test/state-machine.test.ts: validation of a state machine > a transition from a state that does not exist",
+  "file": "order-states.yml",
+  "files": {
+    "order-states.yml": "# State machine: the life of an order, on the bundled template. The application keeps the state and runs the effects.\n\n$extends: scripted-yaml/state-machine\n\n$schema:\n  State: [draft, paid, shipped, delivered, cancelled, refunded]\n\n$vars:\n  state: { default: draft }\n  order: { about: \"total, in_stock\" }\n\n$replace:\n  # One row per rule. `$if!` is the guard: a row whose guard fails is not there.\n  transitions:\n    - from: draft\n      on: pay\n      to: paid\n      $if!: vars.order.total > 0\n    - from: draft\n      on: cancel\n      to: cancelled\n    - from: paid\n      on: ship\n      to: shipped\n      $if!: vars.order.in_stock\n    - from: paid\n      on: cancel\n      to: refunded\n    - from: shipped\n      on: deliver\n      to: delivered\n    - from: lost\n      on: return\n      to: refunded\n\n  # What the application does on a transition.\n  effects:\n    - name: receipt\n      run!js: sendReceipt(order)\n      $if!: changed and next = \"paid\"\n    - name: refund\n      run!js: refundPayment(order)\n      $if!: changed and next = \"refunded\"\n    - name: audit\n      run!js: audit(order, event)\n      $if!: changed\n\n$tests:\n  - { about: Paying a draft order, vars: { state: draft, event: pay, order: { total: 50, in_stock: true } }, expect: { next: paid, error: null, effects.name: [receipt, audit] } }\n  - { about: An empty order cannot be paid, vars: { state: draft, event: pay, order: { total: 0, in_stock: true } }, expect: { allowed: [cancel], next: draft, error: Cannot pay from draft, effects.name: [] } }\n  - { about: A delivered order is final, vars: { state: shipped, event: deliver, order: { total: 50, in_stock: true } }, expect: { next: delivered, final: true } }\n",
+    "scripted-yaml/state-machine": "# A state machine: states, guarded transitions, effects. The application keeps the state and runs the effects.\n#\n# Your file, after `$extends: scripted-yaml/state-machine`:\n#   $schema: { State: [draft, paid] }          the states; a transition to any other is an error\n#   $vars:   { state: { default: draft } }     the first state, and whatever your guards read\n#   $replace:\n#     transitions:                             one row per rule; `$if!` is its guard\n#       - from: draft\n#         on: pay\n#         to: paid\n#         $if!: vars.order.total > 0\n#     effects:                                 what to do on a transition, kept or dropped by `$if!`\n#       - name: receipt\n#         run!js: sendReceipt()\n#         $if!: changed and next = \"paid\"\n\n$schema:\n  required: [transitions*:Transition]\n  optional: [effects*:Effect, allowed, match, changed, next, final, error]\n  Transition:\n    required: [from:State, on, to:State]\n  Effect:\n    key: name\n    required: [name]\n    optional: [run]\n  State: []\n\n$vars:\n  state: { about: The state now. }\n  event: { optional: true, about: What happened. Without it the file only tells what may happen. }\n\ntransitions: []\neffects: []\n\n# The events the state takes now.\nallowed!: transitions[from = vars.state].on\nmatch!: transitions[from = vars.state and on = vars.event]\n# Whether the event moves the machine, and where to.\nchanged!: count(match) > 0\nnext!: if changed then match[1].to else vars.state\n# No transition leaves the next state.\nfinal!: count(transitions[from = next]) = 0\nerror!: if vars.event != null and not(changed) then \"Cannot \" + vars.event + \" from \" + vars.state else null\n"
+  },
+  "markers": [
+    "js"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "order-states.yml",
+      "line": 32,
+      "key": "transitions[6].from",
+      "severity": "error",
+      "message": "\"lost\" is not one of: draft, paid, shipped, delivered, cancelled, refunded"
+    }
+  ]
+}

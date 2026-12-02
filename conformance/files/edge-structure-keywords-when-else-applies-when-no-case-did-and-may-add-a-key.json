@@ -1,0 +1,26 @@
+{
+  "id": "edge/structure-keywords/when-else-applies-when-no-case-did-and-may-add-a-key",
+  "about": "the variables of the test: $when: $else applies when no case did, and may add a key",
+  "test": "test/edge.test.ts: structure keywords > $when: $else applies when no case did, and may add a key",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "n: 1\nbox:\n  $when:\n    - $if!: n > 5\n      size: big\n    - $else:\n      size: small\nlabel!: box.size\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "n": 1,
+    "box": {
+      "size": "small"
+    },
+    "label": "small"
+  }
+}

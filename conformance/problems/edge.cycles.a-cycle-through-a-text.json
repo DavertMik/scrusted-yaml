@@ -1,0 +1,25 @@
+{
+  "id": "edge/cycles/a-cycle-through-a-text",
+  "test": "test/edge.test.ts: cycles > a cycle through a text",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a: \"x {{ b }}\"\nb!: a + \"y\"\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "a",
+      "severity": "error",
+      "message": "reads itself, directly or through other keys"
+    }
+  ]
+}

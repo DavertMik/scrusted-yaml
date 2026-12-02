@@ -1,0 +1,80 @@
+{
+  "id": "files/extends/before-and-after-in-a-text-field-and-in-a-list-field",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/files.test.ts: $extends > $before and $after in a text field and in a list field",
+  "file": "test/fixtures/patch.yml",
+  "files": {
+    "test/fixtures/patch.yml": "$extends: ./base.yml\nstages:\n  build:\n    task:\n      $before: First read the README.\n      $after: Then report.\n    tags:\n      $after: [b, c]\n      $before: z\n",
+    "test/fixtures/base.yml": "name: base\n$vars:\n  LEVEL: { default: 1 }\nchecks:\n  lint: { title: Lint }\nstages:\n  - id: build\n    title: Build\n    when!: vars.LEVEL > 0\n    task: Build it.\n    tags: [a]\n  - id: test\n    title: Test\n    run!sh: npm test\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "base",
+    "checks": {
+      "lint": {
+        "title": "Lint"
+      }
+    },
+    "stages": [
+      {
+        "id": "build",
+        "title": "Build",
+        "when": true,
+        "task": "First read the README.\nBuild it.\nThen report.",
+        "tags": [
+          "z",
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      {
+        "id": "test",
+        "title": "Test",
+        "run": {
+          "marker": "sh",
+          "source": "npm test"
+        }
+      }
+    ]
+  },
+  "merged": {
+    "name": "base",
+    "$vars": {
+      "LEVEL": {
+        "default": 1
+      }
+    },
+    "checks": {
+      "lint": {
+        "title": "Lint"
+      }
+    },
+    "stages": [
+      {
+        "id": "build",
+        "title": "Build",
+        "when!": "vars.LEVEL > 0",
+        "task": "First read the README.\nBuild it.\nThen report.",
+        "tags": [
+          "z",
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      {
+        "id": "test",
+        "title": "Test",
+        "run!sh": "npm test"
+      }
+    ]
+  }
+}

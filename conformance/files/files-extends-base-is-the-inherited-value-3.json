@@ -1,0 +1,82 @@
+{
+  "id": "files/extends/base-is-the-inherited-value/3",
+  "about": "the variables of the test: base is the inherited value",
+  "test": "test/files.test.ts: $extends > base is the inherited value",
+  "file": "test/fixtures/patch.yml",
+  "files": {
+    "test/fixtures/patch.yml": "$extends: ./base.yml\n$vars:\n  FAST: { optional: true }\nstages:\n  build:\n    $replace:\n      when!: base and vars.FAST = null\n",
+    "test/fixtures/base.yml": "name: base\n$vars:\n  LEVEL: { default: 1 }\nchecks:\n  lint: { title: Lint }\nstages:\n  - id: build\n    title: Build\n    when!: vars.LEVEL > 0\n    task: Build it.\n    tags: [a]\n  - id: test\n    title: Test\n    run!sh: npm test\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "LEVEL": 0
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "base",
+    "checks": {
+      "lint": {
+        "title": "Lint"
+      }
+    },
+    "stages": [
+      {
+        "id": "build",
+        "title": "Build",
+        "when": false,
+        "task": "Build it.",
+        "tags": [
+          "a"
+        ]
+      },
+      {
+        "id": "test",
+        "title": "Test",
+        "run": {
+          "marker": "sh",
+          "source": "npm test"
+        }
+      }
+    ]
+  },
+  "merged": {
+    "name": "base",
+    "$vars": {
+      "LEVEL": {
+        "default": 1
+      },
+      "FAST": {
+        "optional": true
+      }
+    },
+    "checks": {
+      "lint": {
+        "title": "Lint"
+      }
+    },
+    "stages": [
+      {
+        "id": "build",
+        "title": "Build",
+        "when!": "base and vars.FAST = null",
+        "task": "Build it.",
+        "tags": [
+          "a"
+        ],
+        "$base": {
+          "when!": "vars.LEVEL > 0"
+        }
+      },
+      {
+        "id": "test",
+        "title": "Test",
+        "run!sh": "npm test"
+      }
+    ]
+  }
+}

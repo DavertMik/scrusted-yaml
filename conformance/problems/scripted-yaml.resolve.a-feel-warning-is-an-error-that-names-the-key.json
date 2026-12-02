@@ -1,0 +1,29 @@
+{
+  "id": "scripted-yaml/resolve/a-feel-warning-is-an-error-that-names-the-key",
+  "test": "test/scripted-yaml.test.ts: resolve > a FEEL warning is an error that names the key",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  cart: {}\nbig!: vars.cart.subtotl > 100\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "resolve",
+  "vars": {
+    "cart": {
+      "subtotal": 120
+    }
+  },
+  "functions": [],
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 3,
+      "key": "big!",
+      "severity": "error",
+      "message": "Key 'subtotl' not found in '{...}'"
+    }
+  ]
+}

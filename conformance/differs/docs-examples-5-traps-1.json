@@ -1,0 +1,17 @@
+{
+  "id": "examples/5-traps/1",
+  "why": "SPEC 2.3 row \"a == b\"; SPEC 3.8 row \"a == b\"",
+  "about": "WRONG: two equals signs. No error, no warning, the answer is null.",
+  "feel": "vars.method == \"GET\"",
+  "context": "the context of feel/examples.json (docs/examples/data.yml and the host functions)",
+  "scriptedYaml": {
+    "result": null,
+    "warns": false,
+    "error": false,
+    "warnings": [],
+    "reported": false
+  },
+  "scrusted": {
+    "refused": "equals is one `=`"
+  }
+}

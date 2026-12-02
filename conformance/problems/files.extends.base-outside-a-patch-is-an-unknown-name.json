@@ -1,0 +1,23 @@
+{
+  "id": "files/extends/base-outside-a-patch-is-an-unknown-name",
+  "test": "test/files.test.ts: $extends > base outside a patch is an unknown name",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "x!: base\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "x!",
+      "severity": "error",
+      "message": "unknown name \"base\"; for text, remove the \"!\""
+    }
+  ]
+}

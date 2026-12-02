@@ -1,0 +1,35 @@
+{
+  "id": "files/dsl/without-the-dsl-line-the-file-computes-the-same-values/2",
+  "about": "the variables of the test: without the $dsl line the file computes the same values",
+  "test": "test/files.test.ts: $dsl > without the $dsl line the file computes the same values",
+  "file": "test/fixtures/steps.yml",
+  "files": {
+    "test/fixtures/steps.yml": "steps:\n  - name: a\n    task: Run on {{ vars.CI_HOST }}\n    $if!: vars.CI_HOST != null\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "CI_HOST": "ci-1"
+  },
+  "functions": [],
+  "problems": [
+    {
+      "file": "test/fixtures/steps.yml",
+      "line": 3,
+      "key": "steps[1].task",
+      "severity": "warning",
+      "message": "the variable \"CI_HOST\" is not declared in $vars; it is null unless the application passes it"
+    }
+  ],
+  "result": {
+    "steps": [
+      {
+        "name": "a",
+        "task": "Run on ci-1"
+      }
+    ]
+  }
+}

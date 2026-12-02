@@ -1,0 +1,22 @@
+{
+  "id": "edge/text/a-formula-with-inside",
+  "about": "the variables of the test: a formula with } inside",
+  "test": "test/edge.test.ts: text > a formula with } inside",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "t: 'A {{ \"}\" + \"x\" }} b'\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "t": "A }x b"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "edge/keys-and-keywords/a-formula-key-whose-value-is-a-map-is-an-error",
+  "test": "test/edge.test.ts: keys and keywords > a formula key whose value is a map is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a!: { b: 1 }\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "a!",
+      "severity": "error",
+      "message": "\"a!\" is a formula, so its value is text; for data, remove the \"!\""
+    }
+  ]
+}

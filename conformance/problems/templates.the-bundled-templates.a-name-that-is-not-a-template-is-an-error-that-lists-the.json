@@ -1,0 +1,23 @@
+{
+  "id": "templates/the-bundled-templates/a-name-that-is-not-a-template-is-an-error-that-lists-the",
+  "test": "test/templates.test.ts: the bundled templates > a name that is not a template is an error that lists the templates",
+  "file": "mine.yml",
+  "files": {
+    "mine.yml": "$extends: scripted-yaml/wizard\n"
+  },
+  "markers": [
+    "js"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "mine.yml",
+      "line": 1,
+      "key": "$extends",
+      "severity": "error",
+      "message": "cannot read \"scripted-yaml/wizard\": there is no such template (only scripted-yaml/forms, scripted-yaml/navigation-ui, scripted-yaml/state-machine)"
+    }
+  ]
+}

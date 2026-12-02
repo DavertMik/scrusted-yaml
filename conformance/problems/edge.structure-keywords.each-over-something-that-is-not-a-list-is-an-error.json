@@ -1,0 +1,27 @@
+{
+  "id": "edge/structure-keywords/each-over-something-that-is-not-a-list-is-an-error",
+  "test": "test/edge.test.ts: structure keywords > $each over something that is not a list is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  cities: { optional: true }\nlist:\n  - $each!: vars.cities\n    name: x\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "resolve",
+  "vars": {},
+  "functions": [],
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 4,
+      "key": "list[1].$each!",
+      "severity": "error",
+      "message": "$each needs a list; it is null"
+    }
+  ]
+}

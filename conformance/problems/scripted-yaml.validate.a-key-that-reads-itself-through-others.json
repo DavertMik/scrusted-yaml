@@ -1,0 +1,23 @@
+{
+  "id": "scripted-yaml/validate/a-key-that-reads-itself-through-others",
+  "test": "test/scripted-yaml.test.ts: validate > a key that reads itself through others",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a!: b + 1\nb!: a + 1\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "a!",
+      "severity": "error",
+      "message": "reads itself, directly or through other keys"
+    }
+  ]
+}

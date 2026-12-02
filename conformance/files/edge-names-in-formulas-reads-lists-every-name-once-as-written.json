@@ -1,0 +1,25 @@
+{
+  "id": "edge/names-in-formulas/reads-lists-every-name-once-as-written",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/edge.test.ts: names in formulas > reads lists every name, once, as written",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  A: { optional: true }\nb: { c: 1 }\nx!: if vars.A != null and b.c > 0 then b.c else count([vars.A])\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "b": {
+      "c": 1
+    },
+    "x": 1
+  }
+}

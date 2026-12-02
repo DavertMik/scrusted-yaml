@@ -1,0 +1,32 @@
+{
+  "id": "files/schema/any-field-may-be-written-as-a-formula-or-with-a-marker",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/files.test.ts: $schema > any field may be written as a formula or with a marker",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$schema:\n  required: [name, agents*:Agent]\n  optional: [tags*, launch:Look]\n  Agent:\n    key: name\n    required: [name, role:Role]\n    optional: [about]\n  Look:\n    required: [icon]\n  Role: [reviewer, tester]\nname!: '\"x\"'\nagents:\n  - { name: ann, role!: 'if 1 > 0 then \"tester\" else \"reviewer\"' }\nlaunch:\n  icon!sh: pick-icon\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "x",
+    "agents": [
+      {
+        "name": "ann",
+        "role": "tester"
+      }
+    ],
+    "launch": {
+      "icon": {
+        "marker": "sh",
+        "source": "pick-icon"
+      }
+    }
+  }
+}

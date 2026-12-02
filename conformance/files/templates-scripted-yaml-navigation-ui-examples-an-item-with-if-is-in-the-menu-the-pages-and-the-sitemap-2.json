@@ -1,0 +1,166 @@
+{
+  "id": "templates/scripted-yaml-navigation-ui-examples/an-item-with-if-is-in-the-menu-the-pages-and-the-sitemap/2",
+  "about": "the variables of the test: an item with `$if!` is in the menu, the pages and the sitemap only for those who see it",
+  "test": "test/templates.test.ts: scripted-yaml/navigation-ui: examples/menu.yml > an item with `$if!` is in the menu, the pages and the sitemap only for those who see it",
+  "file": "examples/menu.yml",
+  "files": {
+    "examples/menu.yml": "# Navigation: a menu with a dropdown, on the bundled template. The application passes the page the user is on.\n\n$extends: scripted-yaml/navigation-ui\n\n$vars:\n  user: { optional: true }\n\n$replace:\n  menu:\n    - label: Home\n      path: /\n      icon: home\n    - label: Products\n      items:\n        - label: Phones\n          path: /products/phones\n        - label: Laptops\n          path: /products/laptops\n          items:\n            - label: Gaming\n              path: /products/laptops/gaming\n    - label: Admin\n      path: /admin\n      $if!: vars.user != null and vars.user.role = \"admin\"\n    - label: Docs\n      url: \"https://docs.example.com\"\n",
+    "scripted-yaml/navigation-ui": "# Navigation: a menu with dropdowns, and from it the current page, the breadcrumbs and the sitemap.\n#\n# Your file, after `$extends: scripted-yaml/navigation-ui`:\n#   $replace:\n#     menu:\n#       - label: Home\n#         path: /\n#       - label: Products                      an item with `items` is a dropdown, up to three levels\n#         items:\n#           - label: Phones\n#             path: /products/phones\n#       - label: Admin\n#         path: /admin\n#         $if!: vars.user.role = \"admin\"       shown to some\n#       - label: Docs\n#         url: \"https://docs.example.com\"      a link out: not a page\n# The application passes `path`, the page the user is on. It is matched exactly: `/products/phones/42`\n# is no page of the menu. Items below the third level are not found.\n\n$schema:\n  required: [menu*:Item]\n  optional: [pages, active, current, breadcrumbs, sitemap]\n  Item:\n    key: label\n    required: [label]\n    optional: [path, url, icon, badge, about, items*:Item]\n\n$vars:\n  path: { default: /, about: The page the user is on. }\n\n$functions:\n  children(list)!: flatten(for entry in list return get value(entry, \"items\"))[item != null]\n  everything()!: concatenate(menu, children(menu), children(children(menu)))\n  below(entry)!: concatenate(children([entry]), children(children([entry])))\n  at(entry)!: get value(entry, \"path\") = vars.path\n  trail()!: everything()[at(item) or (some page in below(item) satisfies at(page) and list contains(everything(), page))]\n\nmenu: []\n\n# Every item that is a page, dropdowns opened.\npages!: 'for entry in everything()[get value(item, \"path\") != null] return { label: entry.label, path: entry.path }'\n# The labels to highlight: from the top item down to the page the user is on.\nactive!: trail().label\ncurrent!: if count(active) > 0 then active[-1] else null\nbreadcrumbs!: 'for entry in trail() return { label: entry.label, path: get value(entry, \"path\") }'\nsitemap!: pages.path\n"
+  },
+  "markers": [
+    "js"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "path": "/admin",
+    "user": {
+      "role": "reader"
+    }
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "menu": [
+      {
+        "label": "Home",
+        "path": "/",
+        "icon": "home"
+      },
+      {
+        "label": "Products",
+        "items": [
+          {
+            "label": "Phones",
+            "path": "/products/phones"
+          },
+          {
+            "label": "Laptops",
+            "path": "/products/laptops",
+            "items": [
+              {
+                "label": "Gaming",
+                "path": "/products/laptops/gaming"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Docs",
+        "url": "https://docs.example.com"
+      }
+    ],
+    "pages": [
+      {
+        "label": "Home",
+        "path": "/"
+      },
+      {
+        "label": "Phones",
+        "path": "/products/phones"
+      },
+      {
+        "label": "Laptops",
+        "path": "/products/laptops"
+      },
+      {
+        "label": "Gaming",
+        "path": "/products/laptops/gaming"
+      }
+    ],
+    "active": [],
+    "current": null,
+    "breadcrumbs": [],
+    "sitemap": [
+      "/",
+      "/products/phones",
+      "/products/laptops",
+      "/products/laptops/gaming"
+    ]
+  },
+  "merged": {
+    "$schema": {
+      "required": [
+        "menu*:Item"
+      ],
+      "optional": [
+        "pages",
+        "active",
+        "current",
+        "breadcrumbs",
+        "sitemap"
+      ],
+      "Item": {
+        "key": "label",
+        "required": [
+          "label"
+        ],
+        "optional": [
+          "path",
+          "url",
+          "icon",
+          "badge",
+          "about",
+          "items*:Item"
+        ]
+      }
+    },
+    "$vars": {
+      "path": {
+        "default": "/",
+        "about": "The page the user is on."
+      },
+      "user": {
+        "optional": true
+      }
+    },
+    "$functions": {
+      "children(list)!": "flatten(for entry in list return get value(entry, \"items\"))[item != null]",
+      "everything()!": "concatenate(menu, children(menu), children(children(menu)))",
+      "below(entry)!": "concatenate(children([entry]), children(children([entry])))",
+      "at(entry)!": "get value(entry, \"path\") = vars.path",
+      "trail()!": "everything()[at(item) or (some page in below(item) satisfies at(page) and list contains(everything(), page))]"
+    },
+    "menu": [
+      {
+        "label": "Home",
+        "path": "/",
+        "icon": "home"
+      },
+      {
+        "label": "Products",
+        "items": [
+          {
+            "label": "Phones",
+            "path": "/products/phones"
+          },
+          {
+            "label": "Laptops",
+            "path": "/products/laptops",
+            "items": [
+              {
+                "label": "Gaming",
+                "path": "/products/laptops/gaming"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Admin",
+        "path": "/admin",
+        "$if!": "vars.user != null and vars.user.role = \"admin\""
+      },
+      {
+        "label": "Docs",
+        "url": "https://docs.example.com"
+      }
+    ],
+    "pages!": "for entry in everything()[get value(item, \"path\") != null] return { label: entry.label, path: entry.path }",
+    "active!": "trail().label",
+    "current!": "if count(active) > 0 then active[-1] else null",
+    "breadcrumbs!": "for entry in trail() return { label: entry.label, path: get value(entry, \"path\") }",
+    "sitemap!": "pages.path"
+  }
+}

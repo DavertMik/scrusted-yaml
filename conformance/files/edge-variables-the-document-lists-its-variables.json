@@ -1,0 +1,20 @@
+{
+  "id": "edge/variables/the-document-lists-its-variables",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/edge.test.ts: variables > the document lists its variables",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  KEY: { optional: true, secret: true, about: The key. }\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {}
+}

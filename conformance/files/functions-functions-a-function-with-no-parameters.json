@@ -1,0 +1,18 @@
+{
+  "id": "functions/functions/a-function-with-no-parameters",
+  "about": "the variables of the test: a function with no parameters",
+  "test": "test/functions.test.ts: $functions > a function with no parameters",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$functions:\n  answer()!: 6 * 7\nx!: answer()\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "x": 42
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "fixtures/loop-a",
+  "file": "test/fixtures/loop-a.yml",
+  "files": {
+    "test/fixtures/loop-a.yml": "$extends: ./loop-b.yml\n",
+    "test/fixtures/loop-b.yml": "$extends: ./loop-a.yml\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "test/fixtures/loop-b.yml",
+      "line": 1,
+      "key": "$extends",
+      "severity": "error",
+      "message": "\"./loop-a.yml\" extends itself, directly or through other files"
+    }
+  ]
+}

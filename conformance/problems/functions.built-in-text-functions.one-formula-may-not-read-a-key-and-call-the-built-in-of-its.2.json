@@ -1,0 +1,28 @@
+{
+  "id": "functions/built-in-text-functions/one-formula-may-not-read-a-key-and-call-the-built-in-of-its/2",
+  "test": "test/functions.test.ts: built-in text functions > one formula may not read a key and call the built-in of its name",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$schema:\n  required: [pages*:Page]\n  Page:\n    required: [slug, title]\n    rules:\n      - valid!: slug = slug(title)\n        message: bad slug\npages:\n  - slug: summer-sale\n    title: Summer Sale\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "$schema",
+      "severity": "error",
+      "message": "a rule of Page: \"slug\" is read as a key and called as a built-in function in one formula; put the call in a key of its own"
+    },
+    {
+      "file": "x.yml",
+      "line": 9,
+      "key": "pages[1]",
+      "severity": "error",
+      "message": "bad slug"
+    }
+  ]
+}

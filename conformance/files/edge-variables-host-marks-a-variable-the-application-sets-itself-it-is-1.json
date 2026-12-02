@@ -1,0 +1,24 @@
+{
+  "id": "edge/variables/host-marks-a-variable-the-application-sets-itself-it-is/1",
+  "about": "the variables of the test: host marks a variable the application sets itself; it is required unless it is optional",
+  "test": "test/edge.test.ts: variables > host marks a variable the application sets itself; it is required unless it is optional",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  STAGE_DIR: { host: true, optional: true }\n  RUN_ID: { host: true }\ndir!: vars.STAGE_DIR\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "RUN_ID": 7
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "dir": null
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "files/dsl/a-dsl-gives-no-value-and-asks-for-none",
+  "about": "the variables of the test: a DSL gives no value and asks for none",
+  "test": "test/files.test.ts: $dsl > a DSL gives no value and asks for none",
+  "file": "test/fixtures/steps.yml",
+  "files": {
+    "test/fixtures/steps.yml": "$dsl: ./step.dsl.yml\nsteps:\n  - name: a\n    task: x\n",
+    "test/fixtures/step.dsl.yml": "$vars:\n  '/[A-Z_]+/': { optional: true }\n$schema:\n  required: [steps*:Step]\n  Step:\n    key: name\n    required: [name]\n    optional: [task, run, note]\n    with: { note: [attempt] }\n    rules:\n      - valid!: (task != null) != (run != null)\n        message: a step has either task or run\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "steps": [
+      {
+        "name": "a",
+        "task": "x"
+      }
+    ]
+  }
+}

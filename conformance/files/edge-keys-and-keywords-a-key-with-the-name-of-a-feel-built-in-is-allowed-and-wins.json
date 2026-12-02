@@ -1,0 +1,26 @@
+{
+  "id": "edge/keys-and-keywords/a-key-with-the-name-of-a-feel-built-in-is-allowed-and-wins",
+  "about": "the variables of the test: a key with the name of a FEEL built-in is allowed, and wins as a name",
+  "test": "test/edge.test.ts: keys and keywords > a key with the name of a FEEL built-in is allowed, and wins as a name",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "today: { month: 11 }\nsum: 5\nis_november!: today.month = 11 and sum = 5\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "today": {
+      "month": 11
+    },
+    "sum": 5,
+    "is_november": true
+  }
+}

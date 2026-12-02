@@ -1,0 +1,79 @@
+{
+  "id": "parsers-pipeline/pipeline-parser/on-a-release-branch-with-a-token-every-stage-runs",
+  "about": "the variables of the test: on a release branch with a token, every stage runs",
+  "test": "test/parsers/pipeline/pipeline.test.ts: pipeline parser > on a release branch with a token, every stage runs",
+  "file": "test/parsers/pipeline/fixtures/release.yml",
+  "files": {
+    "test/parsers/pipeline/fixtures/release.yml": "$dsl: ./pipeline.dsl.yml\nname: release\ndescription: Lint, test and publish a release branch.\ntarget: pr\n\n$vars:\n  NODE_VERSION: { default: \"22\" }\n  NPM_TOKEN:    { optional: true, secret: true }\n\nprerequisites:\n  release:\n    $value!: vars.GIT_BRANCH != null and starts with(vars.GIT_BRANCH, \"release/\")\n    message: Not a release branch.\n  token:\n    $value!: vars.NPM_TOKEN != null\n    message: No NPM_TOKEN. The package cannot be published.\n  clean:\n    $value!sh: git diff --quiet\n    message: The working tree has changes.\n  can_publish:\n    $value!: prerequisites.release and prerequisites.token and prerequisites.clean\n    message: Publishing needs a release branch, a token and a clean tree.\n\nstages:\n  - id: lint\n    title: Lint\n    run!sh: npm run lint\n\n  - id: test\n    title: Tests on Node {{ vars.NODE_VERSION }}\n    run!sh: |\n      npm ci\n      npm test -- --reporter dot\n    timeout: 10m\n\n  - id: notes\n    title: Release notes\n    when!: prerequisites.release\n    session: writer\n    task: Write the release notes for {{ vars.GIT_BRANCH }} from the merged pull requests.\n\n  - id: publish\n    title: Publish\n    when!: prerequisites.can_publish\n    run!sh: npm publish --access public\n",
+    "test/parsers/pipeline/fixtures/pipeline.dsl.yml": "# For checking pipeline files only: their shape and the variables they may read.\n# A pipeline loads and computes the same without this file.\n# Formulas are FEEL. A variable that is unset or empty is null, so \"is set\" is: vars.NAME != null\n\n# Markers (!sh) are registered by the application. Functions (fileExists, glob) are imported\n# by each pipeline that calls them, from ./pipeline-host.ts.\n\n$vars:\n  '/[A-Z][A-Z0-9_]*/': { optional: true, about: Any environment variable. }\n  STAGE_DIR: { host: true, about: The folder of the stage that is running. }\n  ITEM:      { host: true, optional: true, about: The current line or file of a loop. }\n\n$schema:\n  required: [name, description, stages*:Stage]\n  optional: [target, summary, env, packages, when, prerequisites*:Prerequisite]\n  Prerequisite:\n    required: [$value, message]\n    optional: [secret]\n  Stage:\n    key: id\n    required: [id, title]\n    optional: [emoji, task, run, session, when, inputs*, outputs*, continueOn:Continue, optional, timeout, each_line, each_file]\n    rules:\n      - valid!: (task != null) != (run != null)\n        message: a stage has either task or run\n      - valid!: not(each_line != null and each_file != null)\n        message: a stage loops over each_line or each_file, not both\n  Continue: [fail, gate]\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "GIT_BRANCH": "release/2.0",
+    "NPM_TOKEN": "secret"
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "release",
+    "description": "Lint, test and publish a release branch.",
+    "target": "pr",
+    "prerequisites": {
+      "release": {
+        "$value": true,
+        "message": "Not a release branch."
+      },
+      "token": {
+        "$value": true,
+        "message": "No NPM_TOKEN. The package cannot be published."
+      },
+      "clean": {
+        "$value": "git diff --quiet",
+        "message": "The working tree has changes."
+      },
+      "can_publish": {
+        "$value": null,
+        "message": "Publishing needs a release branch, a token and a clean tree."
+      }
+    },
+    "stages": [
+      {
+        "id": "lint",
+        "title": "Lint",
+        "run": {
+          "marker": "sh",
+          "source": "npm run lint"
+        }
+      },
+      {
+        "id": "test",
+        "title": "Tests on Node 22",
+        "run": {
+          "marker": "sh",
+          "source": "npm ci\nnpm test -- --reporter dot\n"
+        },
+        "timeout": "10m"
+      },
+      {
+        "id": "notes",
+        "title": "Release notes",
+        "when": true,
+        "session": "writer",
+        "task": "Write the release notes for release/2.0 from the merged pull requests."
+      },
+      {
+        "id": "publish",
+        "title": "Publish",
+        "when": null,
+        "run": {
+          "marker": "sh",
+          "source": "npm publish --access public"
+        }
+      }
+    ]
+  }
+}

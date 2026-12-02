@@ -1,0 +1,30 @@
+{
+  "id": "edge/structure-keywords/a-formula-that-reads-a-list-sees-it-with-if-applied",
+  "about": "the variables of the test: a formula that reads a list sees it with $if applied",
+  "test": "test/edge.test.ts: structure keywords > a formula that reads a list sees it with $if applied",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "on: false\nlist:\n  - name: a\n  - name: b\n    $if!: on\nnames!: list.name\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "on": false,
+    "list": [
+      {
+        "name": "a"
+      }
+    ],
+    "names": [
+      "a"
+    ]
+  }
+}

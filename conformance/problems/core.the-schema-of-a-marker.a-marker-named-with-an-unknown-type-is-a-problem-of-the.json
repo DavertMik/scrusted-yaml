@@ -1,0 +1,21 @@
+{
+  "id": "core/the-schema-of-a-marker/a-marker-named-with-an-unknown-type-is-a-problem-of-the",
+  "test": "test/core.test.ts: the schema of a marker > a marker named with an unknown type is a problem of the schema",
+  "file": "(text)",
+  "files": {
+    "(text)": "$schema:\n  optional: [a]\n  markers: { decide: Nope }\na: 1\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "(text)",
+      "line": 2,
+      "key": "$schema",
+      "severity": "error",
+      "message": "the schema names the type \"Nope\" and does not define it"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "scripted-yaml/resolve/a-marker-value-is-asked-for-only-when-a-formula-reads-it-1",
+  "about": "the variables of the test: a marker value is asked for only when a formula reads it; \"1\" is true and \"0\" is false",
+  "test": "test/scripted-yaml.test.ts: resolve > a marker value is asked for only when a formula reads it; \"1\" is true and \"0\" is false",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\nprerequisites:\n  browser:\n    $value!sh: ls chromium\n  broken:\n    $value!sh: fail\ncan_explore!: prerequisites.browser and not(prerequisites.broken)\nrun!sh: npx explorbot\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "prerequisites": {
+      "browser": {
+        "$value": "ls chromium"
+      },
+      "broken": {
+        "$value": "fail"
+      }
+    },
+    "can_explore": null,
+    "run": {
+      "marker": "sh",
+      "source": "npx explorbot"
+    }
+  }
+}

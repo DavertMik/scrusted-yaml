@@ -1,0 +1,29 @@
+{
+  "id": "edge/variables/variables-are-not-converted-text-stays-text",
+  "test": "test/edge.test.ts: variables > variables are not converted: text stays text",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  amount: {}\nmore!: vars.amount + 1\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "resolve",
+  "vars": {
+    "amount": "5"
+  },
+  "functions": [],
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 3,
+      "key": "more!",
+      "severity": "error",
+      "message": "Can't add '1' to '\"5\"'"
+    }
+  ]
+}

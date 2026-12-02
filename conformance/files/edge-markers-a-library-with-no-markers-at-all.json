@@ -1,0 +1,18 @@
+{
+  "id": "edge/markers/a-library-with-no-markers-at-all",
+  "about": "the variables of the test: a library with no markers at all",
+  "test": "test/edge.test.ts: markers > a library with no markers at all",
+  "file": "(text)",
+  "files": {
+    "(text)": "a!: 1 + 1\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "a": 2
+  }
+}

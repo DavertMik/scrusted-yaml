@@ -1,0 +1,28 @@
+{
+  "id": "functions/functions/a-function-reads-keys-of-the-file-and-other-functions",
+  "about": "the variables of the test: a function reads keys of the file and other functions",
+  "test": "test/functions.test.ts: $functions > a function reads keys of the file and other functions",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$functions:\n  inCart(wanted)!: items[category = wanted]\n  countOf(wanted)!: count(inCart(wanted))\nitems:\n  - { name: Dune, category: books }\n  - { name: Lamp, category: home }\nbooks!: countOf(\"books\")\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "items": [
+      {
+        "name": "Dune",
+        "category": "books"
+      },
+      {
+        "name": "Lamp",
+        "category": "home"
+      }
+    ],
+    "books": 1
+  }
+}

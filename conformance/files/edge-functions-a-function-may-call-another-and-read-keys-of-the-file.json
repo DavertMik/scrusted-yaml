@@ -1,0 +1,38 @@
+{
+  "id": "edge/functions/a-function-may-call-another-and-read-keys-of-the-file",
+  "about": "the variables of the test: a function may call another, and read keys of the file",
+  "test": "test/edge.test.ts: $functions > a function may call another, and read keys of the file",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$functions:\n  inCart!: function(wanted) cart.items[category = wanted]\n  total!: function(items) sum(items.price)\n  spent!: function(wanted) total(inCart(wanted))\ncart:\n  items:\n    - { category: books, price: 5 }\n    - { category: books, price: 7 }\n    - { category: home, price: 30 }\nbooks!: spent(\"books\")\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "cart": {
+      "items": [
+        {
+          "category": "books",
+          "price": 5
+        },
+        {
+          "category": "books",
+          "price": 7
+        },
+        {
+          "category": "home",
+          "price": 30
+        }
+      ]
+    },
+    "books": 12
+  }
+}

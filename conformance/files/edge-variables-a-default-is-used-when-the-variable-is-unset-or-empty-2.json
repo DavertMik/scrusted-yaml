@@ -1,0 +1,24 @@
+{
+  "id": "edge/variables/a-default-is-used-when-the-variable-is-unset-or-empty/2",
+  "about": "the variables of the test: a default is used when the variable is unset or empty",
+  "test": "test/edge.test.ts: variables > a default is used when the variable is unset or empty",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  BRANCH: { default: main }\nb!: vars.BRANCH\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "BRANCH": ""
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "b": "main"
+  }
+}

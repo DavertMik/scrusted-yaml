@@ -1,0 +1,22 @@
+{
+  "id": "core/files-the-application-gives/a-loop-across-given-files-is-found",
+  "test": "test/core.test.ts: files the application gives > a loop across given files is found",
+  "file": "a",
+  "files": {
+    "a": "$extends: b\n",
+    "b": "$extends: a\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "b",
+      "line": 1,
+      "key": "$extends",
+      "severity": "error",
+      "message": "\"a\" extends itself, directly or through other files"
+    }
+  ]
+}

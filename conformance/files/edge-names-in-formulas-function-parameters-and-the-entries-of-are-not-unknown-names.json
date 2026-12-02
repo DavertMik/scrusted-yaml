@@ -1,0 +1,32 @@
+{
+  "id": "edge/names-in-formulas/function-parameters-and-the-entries-of-are-not-unknown-names",
+  "about": "the variables of the test: function parameters and the entries of { } are not unknown names",
+  "test": "test/edge.test.ts: names in formulas > function parameters and the entries of { } are not unknown names",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "items: [3, 1, 2]\nsorted!: sort(items, function(a, b) a < b)\nsteps!: \"{ first: 1, second: first + 1 }.second\"\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "items": [
+      3,
+      1,
+      2
+    ],
+    "sorted": [
+      1,
+      2,
+      3
+    ],
+    "steps": 2
+  }
+}

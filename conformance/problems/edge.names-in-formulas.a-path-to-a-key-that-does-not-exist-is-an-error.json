@@ -1,0 +1,25 @@
+{
+  "id": "edge/names-in-formulas/a-path-to-a-key-that-does-not-exist-is-an-error",
+  "test": "test/edge.test.ts: names in formulas > a path to a key that does not exist is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "prerequisites: { local: true }\nx!: prerequisites.locl\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "x!",
+      "severity": "error",
+      "message": "\"prerequisites.locl\": there is no key \"locl\" in \"prerequisites\"; did you mean \"local\"?"
+    }
+  ]
+}

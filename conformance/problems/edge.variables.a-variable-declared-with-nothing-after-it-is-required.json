@@ -1,0 +1,27 @@
+{
+  "id": "edge/variables/a-variable-declared-with-nothing-after-it-is-required",
+  "test": "test/edge.test.ts: variables > a variable declared with nothing after it is required",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  NEEDED:\nx!: vars.NEEDED\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "resolve",
+  "vars": {},
+  "functions": [],
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "$vars",
+      "severity": "error",
+      "message": "missing required variable: NEEDED"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "edge/the-shape-of-a-file/a-key-with-a-dash-cannot-be-read-by-a-formula-the-error",
+  "test": "test/edge.test.ts: the shape of a file > a key with a dash cannot be read by a formula: the error says why",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "test-command: npm test\nready!: test-command != null\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "ready!",
+      "severity": "error",
+      "message": "unknown name \"test\"; a key with a dash cannot be read by a formula: name it with an underscore"
+    },
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "ready!",
+      "severity": "error",
+      "message": "unknown name \"command\"; a key with a dash cannot be read by a formula: name it with an underscore"
+    }
+  ]
+}

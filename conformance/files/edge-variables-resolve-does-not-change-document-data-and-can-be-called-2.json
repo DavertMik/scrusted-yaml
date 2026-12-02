@@ -1,0 +1,24 @@
+{
+  "id": "edge/variables/resolve-does-not-change-document-data-and-can-be-called/2",
+  "about": "the variables of the test: resolve does not change document.data, and can be called again",
+  "test": "test/edge.test.ts: variables > resolve does not change document.data, and can be called again",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  N: {}\ndouble!: vars.N * 2\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "N": 5
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "double": 10
+  }
+}

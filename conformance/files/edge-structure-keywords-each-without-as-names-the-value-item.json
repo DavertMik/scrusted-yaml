@@ -1,0 +1,29 @@
+{
+  "id": "edge/structure-keywords/each-without-as-names-the-value-item",
+  "about": "the variables of the test: $each without $as names the value \"item\"",
+  "test": "test/edge.test.ts: structure keywords > $each without $as names the value \"item\"",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "list:\n  - $each!: \"[1, 2]\"\n    double!: item * 2\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "list": [
+      {
+        "double": 2
+      },
+      {
+        "double": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "edge/the-shape-of-a-file/deep-nesting-a-formula-finds-a-sibling-first-then-each",
+  "about": "the variables of the test: deep nesting: a formula finds a sibling first, then each enclosing map, then the root",
+  "test": "test/edge.test.ts: the shape of a file > deep nesting: a formula finds a sibling first, then each enclosing map, then the root",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\nlimit: 1\na:\n  limit: 2\n  b:\n    c:\n      limit: 3\n      here!: limit\n    d:\n      up!: limit\ntop!: a.b.c.here + a.b.d.up\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "limit": 1,
+    "a": {
+      "limit": 2,
+      "b": {
+        "c": {
+          "limit": 3,
+          "here": 3
+        },
+        "d": {
+          "up": 2
+        }
+      }
+    },
+    "top": 5
+  }
+}

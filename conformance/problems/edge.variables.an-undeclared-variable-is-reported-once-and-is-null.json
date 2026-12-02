@@ -1,0 +1,25 @@
+{
+  "id": "edge/variables/an-undeclared-variable-is-reported-once-and-is-null",
+  "test": "test/edge.test.ts: variables > an undeclared variable is reported once, and is null",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a!: vars.CI = null\nb!: vars.CI != null\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "a!",
+      "severity": "warning",
+      "message": "the variable \"CI\" is not declared in $vars; it is null unless the application passes it"
+    }
+  ]
+}

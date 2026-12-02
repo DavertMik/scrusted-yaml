@@ -1,0 +1,18 @@
+{
+  "id": "functions/functions/the-long-form-still-works-and-both-may-be-mixed",
+  "about": "the variables of the test: the long form still works, and both may be mixed",
+  "test": "test/functions.test.ts: $functions > the long form still works, and both may be mixed",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$functions:\n  double!: function(n) n * 2\n  triple(n)!: n * 3\nx!: double(2) + triple(2)\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "x": 10
+  }
+}

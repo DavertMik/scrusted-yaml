@@ -1,0 +1,25 @@
+{
+  "id": "core/marked-values/a-computed-marker-has-its-checked-and-resolve-calls-its/2",
+  "test": "test/core.test.ts: marked values > a computed marker has its {{ }} checked, and resolve calls its function with the text filled in",
+  "file": "(text)",
+  "files": {
+    "(text)": "$vars:\n  URL: {}\nplan:\n  run!task: Test {{ vars.URLL }}\n"
+  },
+  "markers": [
+    "task"
+  ],
+  "computed": [
+    "task"
+  ],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "(text)",
+      "line": 4,
+      "key": "plan.run!task",
+      "severity": "warning",
+      "message": "the variable \"URLL\" is not declared in $vars; it is null unless the application passes it"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "functions/functions-the-application-passes/its-name-may-not-be-a-built-in-a-formula-of-functions-an/3",
+  "test": "test/functions.test.ts: $functions the application passes > its name may not be a built-in, a formula of $functions, an import or a key",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$functions:\n  f(a):\n  f(b)!: b\nx!: f(1)\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 3,
+      "key": "$functions.f(b)!",
+      "severity": "error",
+      "message": "the function \"f\" is declared twice in $functions; keep one"
+    }
+  ]
+}

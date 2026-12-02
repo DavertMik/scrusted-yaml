@@ -1,0 +1,23 @@
+{
+  "id": "spec/function-values",
+  "about": "SPEC 14, open question 4: a key whose formula gives a function is kept in the result, as a function value",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$functions:\n  double(n)!: n * 2\nf!: function(x) x * 2\ng!: double\nh!: f(2) + g(3)\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "f": {
+      "$type": "function"
+    },
+    "g": {
+      "$type": "function"
+    },
+    "h": 10
+  }
+}

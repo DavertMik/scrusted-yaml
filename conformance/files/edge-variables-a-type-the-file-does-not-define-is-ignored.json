@@ -1,0 +1,26 @@
+{
+  "id": "edge/variables/a-type-the-file-does-not-define-is-ignored",
+  "about": "the variables of the test: a type the file does not define is ignored",
+  "test": "test/edge.test.ts: variables > a type the file does not define is ignored",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  cart: { type: Cart }\nn!: vars.cart.n\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "cart": {
+      "n": 1
+    }
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "n": 1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "scripted-yaml/validate/a-variable-that-is-read-but-not-declared-is-a-warning",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/scripted-yaml.test.ts: validate > a variable that is read but not declared is a warning",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "ci!: vars.CI = null\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "ci!",
+      "severity": "warning",
+      "message": "the variable \"CI\" is not declared in $vars; it is null unless the application passes it"
+    }
+  ],
+  "result": {
+    "ci": true
+  }
+}

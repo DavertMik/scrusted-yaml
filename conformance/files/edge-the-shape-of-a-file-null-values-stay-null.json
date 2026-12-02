@@ -1,0 +1,24 @@
+{
+  "id": "edge/the-shape-of-a-file/null-values-stay-null",
+  "about": "the variables of the test: null values stay null",
+  "test": "test/edge.test.ts: the shape of a file > null values stay null",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a:\nb: ~\nc!: a = null\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "a": null,
+    "b": null,
+    "c": true
+  }
+}

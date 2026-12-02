@@ -1,0 +1,27 @@
+{
+  "id": "files/dsl/a-rule-that-cannot-be-computed-says-so-instead-of-looking/3",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/files.test.ts: $dsl > a rule that cannot be computed says so, instead of looking like a rule that failed",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$schema:\n  required: [items*:Item]\n  Item:\n    required: [id, size]\n    rules:\n      - valid!: size.width > 0\n        message: too narrow\nitems:\n  - id: a\n    size: { width: 3 }\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "items": [
+      {
+        "id": "a",
+        "size": {
+          "width": 3
+        }
+      }
+    ]
+  }
+}

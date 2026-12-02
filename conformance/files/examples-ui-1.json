@@ -1,0 +1,42 @@
+{
+  "id": "examples/ui/1",
+  "about": "signed out, free plan",
+  "file": "examples/ui.yml",
+  "files": {
+    "examples/ui.yml": "# UI: one description of a screen; parts appear, disappear or change with the user and the plan.\n\n$vars:\n  user:  { optional: true, about: The signed-in user. Null when signed out. }\n  plan:  { default: free }\n  flags: { default: [] }\n\nsigned_in!: vars.user != null\nis_admin!: if signed_in then vars.user.role = \"admin\" else false\npaid!: vars.plan != \"free\"\n\nheader:\n  title: Dashboard\n  greeting!: if signed_in then \"Welcome back, \" + vars.user.name else \"Welcome\"\n\nsidebar:\n  - label: Home\n    icon: home\n  - label: Reports\n    icon: chart\n    $if!: paid\n  - label: Upgrade\n    icon: star\n    action!js: openCheckout()\n    $unless!: paid\n  - label: Admin\n    icon: shield\n    $if!: is_admin\n  - $each!: vars.flags\n    $as: flag\n    label: Beta {{ flag }}\n    icon: flask\n\ntheme:\n  accent: blue\n  $when:\n    - $if!: paid\n      accent: gold\n"
+  },
+  "markers": [
+    "js"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "signed_in": false,
+    "is_admin": false,
+    "paid": false,
+    "header": {
+      "title": "Dashboard",
+      "greeting": "Welcome"
+    },
+    "sidebar": [
+      {
+        "label": "Home",
+        "icon": "home"
+      },
+      {
+        "label": "Upgrade",
+        "icon": "star",
+        "action": {
+          "marker": "js",
+          "source": "openCheckout()"
+        }
+      }
+    ],
+    "theme": {
+      "accent": "blue"
+    }
+  }
+}

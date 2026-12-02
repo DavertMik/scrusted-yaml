@@ -1,0 +1,19 @@
+{
+  "id": "functions/functions-the-application-passes/a-patch-can-turn-a-declared-function-into-a-formula-and-the/2",
+  "about": "the variables of the test: a patch can turn a declared function into a formula, and the merged form keeps it",
+  "test": "test/functions.test.ts: $functions the application passes > a patch can turn a declared function into a formula, and the merged form keeps it",
+  "file": "merged.yml",
+  "files": {
+    "merged.yml": "$functions:\n  fileCount(mask)!: 3\n  many(mask)!: fileCount(mask) > 2\nspecs!: fileCount(\"*.spec.ts\")\ncrowded!: many(\"*.ts\")\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "specs": 3,
+    "crowded": true
+  }
+}

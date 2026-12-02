@@ -1,0 +1,28 @@
+{
+  "id": "edge/cycles/a-map-that-reads-a-key-of-its-own-is-not-a-cycle",
+  "about": "the variables of the test: a map that reads a key of its own is not a cycle",
+  "test": "test/edge.test.ts: cycles > a map that reads a key of its own is not a cycle",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "order:\n  items: [1, 2]\n  size!: count(order.items)\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "order": {
+      "items": [
+        1,
+        2
+      ],
+      "size": 2
+    }
+  }
+}

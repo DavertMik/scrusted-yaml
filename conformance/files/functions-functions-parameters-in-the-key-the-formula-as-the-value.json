@@ -1,0 +1,19 @@
+{
+  "id": "functions/functions/parameters-in-the-key-the-formula-as-the-value",
+  "about": "the variables of the test: parameters in the key, the formula as the value",
+  "test": "test/functions.test.ts: $functions > parameters in the key, the formula as the value",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$functions:\n  bonus(score)!: floor((score - 10) / 3)\n  within(low, value, high)!: value >= low and value <= high\nstrong!: bonus(18)\nin_range!: within(1, 5, 10)\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "strong": 2,
+    "in_range": true
+  }
+}

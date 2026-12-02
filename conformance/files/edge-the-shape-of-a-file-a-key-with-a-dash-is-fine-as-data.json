@@ -1,0 +1,22 @@
+{
+  "id": "edge/the-shape-of-a-file/a-key-with-a-dash-is-fine-as-data",
+  "about": "the variables of the test: a key with a dash is fine as data",
+  "test": "test/edge.test.ts: the shape of a file > a key with a dash is fine as data",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "test-command: npm test\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "test-command": "npm test"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "edge/structure-keywords/a-formula-reads-the-value-a-when-case-put-in-place",
+  "about": "the variables of the test: a formula reads the value a $when case put in place",
+  "test": "test/edge.test.ts: structure keywords > a formula reads the value a $when case put in place",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "n: 9\nbox:\n  size: small\n  $when:\n    - $if!: n > 5\n      size: big\nlabel!: box.size\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "n": 9,
+    "box": {
+      "size": "big"
+    },
+    "label": "big"
+  }
+}

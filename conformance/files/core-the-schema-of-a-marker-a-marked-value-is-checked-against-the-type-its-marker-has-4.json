@@ -1,0 +1,31 @@
+{
+  "id": "core/the-schema-of-a-marker/a-marked-value-is-checked-against-the-type-its-marker-has/4",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/core.test.ts: the schema of a marker > a marked value is checked against the type its marker has, wherever it is",
+  "file": "(text)",
+  "files": {
+    "(text)": "$schema:\n  optional: [stages*:Stage]\n  markers: { decide: Decide }\n  Stage:\n    required: [id, run]\n  Decide:\n    required: [question]\n    optional: [context:Context, threshold]\n  Context:\n    optional: [stages+, files+]\nstages:\n  - id: a\n    run!sh: { anything: goes }\n"
+  },
+  "markers": [
+    "decide",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "stages": [
+      {
+        "id": "a",
+        "run": {
+          "marker": "sh",
+          "source": {
+            "anything": "goes"
+          }
+        }
+      }
+    ]
+  }
+}

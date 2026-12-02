@@ -1,0 +1,27 @@
+{
+  "id": "scripted-yaml/schema/a-file-that-fits",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/scripted-yaml.test.ts: $schema > a file that fits",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$schema:\n  required: [name, stages*:Stage]\n  optional: [target:Target]\n  Stage:\n    required: [id, title]\n    optional: [run, task]\n  Target: [issue, pr]\nname: demo\ntarget: pr\nstages:\n  - { id: a, title: A }\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "demo",
+    "target": "pr",
+    "stages": [
+      {
+        "id": "a",
+        "title": "A"
+      }
+    ]
+  }
+}

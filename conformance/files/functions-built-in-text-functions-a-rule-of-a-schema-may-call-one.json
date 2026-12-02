@@ -1,0 +1,23 @@
+{
+  "id": "functions/built-in-text-functions/a-rule-of-a-schema-may-call-one",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/functions.test.ts: built-in text functions > a rule of a $schema may call one",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$schema:\n  required: [pages*:Page]\n  Page:\n    required: [id, title]\n    rules:\n      - valid!: id = slug(title)\n        message: the id must be the slug of the title\npages:\n  - id: summer-sale\n    title: Summer Sale\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "pages": [
+      {
+        "id": "summer-sale",
+        "title": "Summer Sale"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "files/schema/one-value-where-many-are-marked-is-an-error",
+  "test": "test/files.test.ts: $schema > one value where many are marked is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$schema:\n  required: [name, agents*:Agent]\n  optional: [tags*, launch:Look]\n  Agent:\n    key: name\n    required: [name, role:Role]\n    optional: [about]\n  Look:\n    required: [icon]\n  Role: [reviewer, tester]\nname: x\nagents: ann\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 13,
+      "key": "agents",
+      "severity": "error",
+      "message": "\"agents\" takes many values: write a list"
+    }
+  ]
+}

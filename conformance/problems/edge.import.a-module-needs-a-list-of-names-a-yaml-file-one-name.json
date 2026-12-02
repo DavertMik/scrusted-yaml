@@ -1,0 +1,26 @@
+{
+  "id": "edge/import/a-module-needs-a-list-of-names-a-yaml-file-one-name",
+  "test": "test/edge.test.ts: $import > a module needs a list of names, a YAML file one name",
+  "file": "test/fixtures/edge.yml",
+  "files": {
+    "test/fixtures/edge.yml": "$import:\n  ./settings.yml: [a, b]\n",
+    "test/fixtures/settings.yml": "currency: EUR\nvip_after_orders: 10\nhome_countries: [NL, BE, DE]\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "test/fixtures/edge.yml",
+      "line": 2,
+      "key": "$import../settings.yml",
+      "severity": "error",
+      "message": "\"./settings.yml\" is imported under one name: ./settings.yml: name"
+    }
+  ]
+}

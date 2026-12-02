@@ -1,0 +1,26 @@
+{
+  "id": "examples/5-traps/5",
+  "why": "SPEC 2.3 row \"not x without brackets\"; SPEC 3.8 row \"not x\"",
+  "about": "WRONG: not without brackets. FEEL reads \"not prerequisites\" as one name.",
+  "feel": "not prerequisites.testomatio",
+  "context": "the context of feel/examples.json (docs/examples/data.yml and the host functions)",
+  "scriptedYaml": {
+    "result": null,
+    "warns": true,
+    "error": false,
+    "warnings": [
+      {
+        "type": "NO_VARIABLE_FOUND",
+        "message": "Variable 'not prerequisites' not found"
+      },
+      {
+        "type": "NO_PROPERTY_FOUND",
+        "message": "Property 'testomatio' not found in 'null'"
+      }
+    ],
+    "reported": true
+  },
+  "scrusted": {
+    "refused": "`not` is a function: write `not(x)`"
+  }
+}

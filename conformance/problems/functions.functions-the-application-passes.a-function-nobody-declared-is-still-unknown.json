@@ -1,0 +1,21 @@
+{
+  "id": "functions/functions-the-application-passes/a-function-nobody-declared-is-still-unknown",
+  "test": "test/functions.test.ts: $functions the application passes > a function nobody declared is still unknown",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "x!: fileCount(\"*\")\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "x!",
+      "severity": "error",
+      "message": "unknown function \"fileCount\""
+    }
+  ]
+}

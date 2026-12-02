@@ -1,0 +1,23 @@
+{
+  "id": "files/schema/a-type-the-schema-names-and-does-not-define-is-an-error",
+  "test": "test/files.test.ts: $schema > a type the schema names and does not define is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$schema:\n  required: [size:Size]\nsize: big\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "$schema",
+      "severity": "error",
+      "message": "the schema names the type \"Size\" and does not define it"
+    }
+  ]
+}

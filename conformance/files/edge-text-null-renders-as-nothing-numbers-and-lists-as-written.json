@@ -1,0 +1,27 @@
+{
+  "id": "edge/text/null-renders-as-nothing-numbers-and-lists-as-written",
+  "about": "the variables of the test: null renders as nothing, numbers and lists as written",
+  "test": "test/edge.test.ts: text > null renders as nothing, numbers and lists as written",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  X: { optional: true }\nn: 3\nlist: [a, b]\nt: \"[{{ vars.X }}] {{ n }} {{ list }}\"\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "n": 3,
+    "list": [
+      "a",
+      "b"
+    ],
+    "t": "[] 3 [\"a\",\"b\"]"
+  }
+}

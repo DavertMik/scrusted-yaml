@@ -1,0 +1,30 @@
+{
+  "id": "core/a-patch-and-its-merged-form/a-base-that-names-no-entry-is-a-problem",
+  "test": "test/core.test.ts: a patch and its merged form > a $base that names no entry is a problem",
+  "file": "(text)",
+  "files": {
+    "(text)": "a!: base\n$base:\n  b: 1\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "(text)",
+      "line": 1,
+      "key": "a!",
+      "severity": "error",
+      "message": "unknown name \"base\"; for text, remove the \"!\""
+    },
+    {
+      "file": "(text)",
+      "line": 3,
+      "key": "$base.b",
+      "severity": "error",
+      "message": "\"b\" of $base is the base of no entry beside it"
+    }
+  ]
+}

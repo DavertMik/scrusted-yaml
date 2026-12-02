@@ -1,0 +1,27 @@
+{
+  "id": "core/a-patch-and-its-merged-form/a-replaced-marked-entry-that-nothing-reads-as-base-is-not",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/core.test.ts: a patch and its merged form > a replaced marked entry that nothing reads as base is not passed to its marker",
+  "file": "(text)",
+  "files": {
+    "(text)": "$extends: b.yml\n$replace:\n  run!sh: new\n",
+    "b.yml": "run!sh: old\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "run": {
+      "marker": "sh",
+      "source": "new"
+    }
+  },
+  "merged": {
+    "run!sh": "new"
+  }
+}

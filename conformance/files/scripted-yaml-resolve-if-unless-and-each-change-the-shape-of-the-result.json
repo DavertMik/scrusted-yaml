@@ -1,0 +1,39 @@
+{
+  "id": "scripted-yaml/resolve/if-unless-and-each-change-the-shape-of-the-result",
+  "about": "the variables of the test: $if, $unless and $each change the shape of the result",
+  "test": "test/scripted-yaml.test.ts: resolve > $if, $unless and $each change the shape of the result",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$vars:\n  vip: {}\n  cities: {}\nshipping:\n  - name: Standard\n  - name: Express\n    $if!: vars.vip\n  - name: Slow\n    $unless!: vars.vip\n  - $each!: vars.cities\n    $as: city\n    name: Pickup in {{ city }}\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "vip": true,
+    "cities": [
+      "Kyiv",
+      "Lviv"
+    ]
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "shipping": [
+      {
+        "name": "Standard"
+      },
+      {
+        "name": "Express"
+      },
+      {
+        "name": "Pickup in Kyiv"
+      },
+      {
+        "name": "Pickup in Lviv"
+      }
+    ]
+  }
+}

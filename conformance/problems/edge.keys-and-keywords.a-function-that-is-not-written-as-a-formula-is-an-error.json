@@ -1,0 +1,25 @@
+{
+  "id": "edge/keys-and-keywords/a-function-that-is-not-written-as-a-formula-is-an-error",
+  "test": "test/edge.test.ts: keys and keywords > a function that is not written as a formula is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$functions:\n  double: function(n) n * 2\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "$functions.double",
+      "severity": "error",
+      "message": "\"double\" declares a function the application passes, with a map: { about: … }; for a formula, write \"double!\""
+    }
+  ]
+}

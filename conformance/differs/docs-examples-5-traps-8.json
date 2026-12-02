@@ -1,0 +1,17 @@
+{
+  "id": "examples/5-traps/8",
+  "why": "SPEC 2.3 row \"x in [..] and y without brackets\"; SPEC 3.8 row \"x in [..] and y\"",
+  "about": "WRONG: \"in\" swallows what follows it. This reads as: role in (list and coverage). Null, silently.",
+  "feel": "vars.user.role in [\"admin\", \"editor\"] and prerequisites.coverage",
+  "context": "the context of feel/examples.json (docs/examples/data.yml and the host functions)",
+  "scriptedYaml": {
+    "result": null,
+    "warns": false,
+    "error": false,
+    "warnings": [],
+    "reported": false
+  },
+  "scrusted": {
+    "refused": "put the `in` test in brackets: `(x in [..]) and y`"
+  }
+}

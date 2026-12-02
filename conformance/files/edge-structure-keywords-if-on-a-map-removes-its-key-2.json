@@ -1,0 +1,26 @@
+{
+  "id": "edge/structure-keywords/if-on-a-map-removes-its-key/2",
+  "about": "the variables of the test: $if on a map removes its key",
+  "test": "test/edge.test.ts: structure keywords > $if on a map removes its key",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  on: {}\npanel:\n  title: Hi\n  $if!: vars.on\nfooter:\n  $unless!: vars.on\n  text: bye\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "on": false
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "footer": {
+      "text": "bye"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "functions/built-in-text-functions/a-key-may-have-the-name-of-one-the-call-is-still-the",
+  "about": "the variables of the test: a key may have the name of one; the call is still the function",
+  "test": "test/functions.test.ts: built-in text functions > a key may have the name of one; the call is still the function",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "title: Summer Sale\nslug!: slug(title)\ncopy!: slug\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "title": "Summer Sale",
+    "slug": "summer-sale",
+    "copy": "summer-sale"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "edge/names-in-formulas/a-close-name-is-suggested",
+  "test": "test/edge.test.ts: names in formulas > a close name is suggested",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "prerequisites: { a: 1 }\nx!: prerequisite.a\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "x!",
+      "severity": "error",
+      "message": "unknown name \"prerequisite\"; did you mean \"prerequisites\"?"
+    }
+  ]
+}

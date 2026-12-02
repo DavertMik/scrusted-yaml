@@ -1,0 +1,29 @@
+{
+  "id": "edge/the-feel-traps/text-used-as-yes-no-is-null-and-if-refuses-null",
+  "test": "test/edge.test.ts: the FEEL traps > text used as yes/no is null, and $if refuses null",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  CMD: { optional: true }\nok: true\nlist:\n  - name: a\n    $if!: vars.CMD and ok\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "resolve",
+  "vars": {
+    "CMD": "npm test"
+  },
+  "functions": [],
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 6,
+      "key": "list[1].$if!",
+      "severity": "error",
+      "message": "$if must be true or false; it is null. FEEL has no truthiness: compare, for example \"x != null\""
+    }
+  ]
+}

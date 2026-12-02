@@ -1,0 +1,20 @@
+{
+  "id": "edge/the-shape-of-a-file/a-file-of-comments-only-is-empty-too",
+  "about": "the variables of the test: a file of comments only is empty too",
+  "test": "test/edge.test.ts: the shape of a file > a file of comments only is empty too",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "# nothing here\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {}
+}

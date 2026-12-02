@@ -1,0 +1,27 @@
+{
+  "id": "edge/functions/a-warning-inside-a-function-is-an-error-that-names-the",
+  "test": "test/edge.test.ts: $functions > a warning inside a function is an error that names the function and the key",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$functions:\n  rate!: function(order) order.totl * 2\nx!: \"rate({ total: 5 })\"\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "resolve",
+  "vars": {},
+  "functions": [],
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 3,
+      "key": "x!",
+      "severity": "error",
+      "message": "in the function \"rate\": Key 'totl' not found in '{...}'; in the function \"rate\": Can't multiply '2' to 'null'"
+    }
+  ]
+}

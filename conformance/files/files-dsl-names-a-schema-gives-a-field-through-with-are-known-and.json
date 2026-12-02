@@ -1,0 +1,27 @@
+{
+  "id": "files/dsl/names-a-schema-gives-a-field-through-with-are-known-and",
+  "about": "the variables of the test: names a schema gives a field through \"with\" are known, and null when resolved",
+  "test": "test/files.test.ts: $dsl > names a schema gives a field through \"with\" are known, and null when resolved",
+  "file": "test/fixtures/steps.yml",
+  "files": {
+    "test/fixtures/steps.yml": "$dsl: ./step.dsl.yml\nsteps:\n  - name: a\n    task: x\n    note: Attempt {{ attempt }}.\n",
+    "test/fixtures/step.dsl.yml": "$vars:\n  '/[A-Z_]+/': { optional: true }\n$schema:\n  required: [steps*:Step]\n  Step:\n    key: name\n    required: [name]\n    optional: [task, run, note]\n    with: { note: [attempt] }\n    rules:\n      - valid!: (task != null) != (run != null)\n        message: a step has either task or run\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "steps": [
+      {
+        "name": "a",
+        "task": "x",
+        "note": "Attempt ."
+      }
+    ]
+  }
+}

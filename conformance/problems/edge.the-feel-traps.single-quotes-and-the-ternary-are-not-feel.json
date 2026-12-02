@@ -1,0 +1,25 @@
+{
+  "id": "edge/the-feel-traps/single-quotes-and-the-ternary-are-not-feel",
+  "test": "test/edge.test.ts: the FEEL traps > single quotes, && and the ternary are not FEEL",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a: x\nb!: a = 'x'\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "b!",
+      "severity": "error",
+      "message": "not a valid formula (FEEL) at position 5, near \"a = 'x'\""
+    }
+  ]
+}

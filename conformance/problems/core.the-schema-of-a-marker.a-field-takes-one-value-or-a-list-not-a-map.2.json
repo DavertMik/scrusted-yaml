@@ -1,0 +1,21 @@
+{
+  "id": "core/the-schema-of-a-marker/a-field-takes-one-value-or-a-list-not-a-map/2",
+  "test": "test/core.test.ts: the schema of a marker > a + field takes one value or a list, not a map",
+  "file": "(text)",
+  "files": {
+    "(text)": "$schema:\n  optional: [tag+:Tag]\n  Tag: [a, b]\ntag: c\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "(text)",
+      "line": 4,
+      "key": "tag",
+      "severity": "error",
+      "message": "\"c\" is not one of: a, b"
+    }
+  ]
+}

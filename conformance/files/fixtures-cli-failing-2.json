@@ -1,0 +1,40 @@
+{
+  "id": "fixtures/cli/failing/2",
+  "about": "$tests[2]: A wrong expectation",
+  "file": "test/fixtures/cli/failing.yml",
+  "files": {
+    "test/fixtures/cli/failing.yml": "$vars:\n  subtotal: {}\n\ndiscount!: if vars.subtotal >= 200 then vars.subtotal * 0.10 else 0\n\n$tests:\n  - { about: A big order, vars: { subtotal: 240 }, expect: { discount: 24 } }\n  - { about: A wrong expectation, vars: { subtotal: 50 }, expect: { discount: 5 } }\n  - { about: A missing variable, vars: {}, expect: { discount: 0 } }\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "subtotal": 50
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "discount": 0
+  },
+  "tests": [
+    {
+      "about": "A big order",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "about": "A wrong expectation",
+      "passed": false,
+      "failures": [
+        "discount: expected 5, got 0"
+      ]
+    },
+    {
+      "about": "A missing variable",
+      "passed": false,
+      "failures": [
+        "test/fixtures/cli/failing.yml:1  $vars  missing required variable: subtotal"
+      ]
+    }
+  ]
+}

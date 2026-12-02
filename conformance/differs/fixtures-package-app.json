@@ -1,0 +1,51 @@
+{
+  "id": "fixtures/package/app",
+  "why": "SPEC 2.2: no $import of .ts, .js or .md",
+  "file": "test/fixtures/package/app.yml",
+  "files": {
+    "test/fixtures/package/app.yml": "$import:\n  ./host.js: [double]\n  ../settings.yml: settings\n  ../book.md: book\n\n$vars:\n  NAME: { default: world }\n\ngreeting: Hello {{ vars.NAME }}\ntwice!: double(settings.vip_after_orders)\ntitle!: book(\"h1\")\nrun!sh: npm test\n",
+    "test/fixtures/book.md": "# Dune\n\nA novel: politics, sand, worms.\n\n## Characters\n\n| name  | role    |\n| ----- | ------- |\n| Paul  | hero    |\n| Baron | villain |\n\n## Places\n\n- Arrakis\n- Caladan\n",
+    "test/fixtures/package/host.js": "/** Imported by app.yml when the built package runs under node, which cannot import TypeScript. */\nexport class Host {\n  static double(value) {\n    return value * 2;\n  }\n}\n\nexport const double = Host.double;\n",
+    "test/fixtures/settings.yml": "currency: EUR\nvip_after_orders: 10\nhome_countries: [NL, BE, DE]\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "scriptedYaml": {
+    "problems": [],
+    "results": [
+      {
+        "vars": {},
+        "result": {
+          "greeting": "Hello world",
+          "twice": 20,
+          "title": "# Dune\n\n",
+          "run": {
+            "marker": "sh",
+            "source": "npm test"
+          }
+        }
+      }
+    ]
+  },
+  "scrusted": {
+    "problems": [
+      {
+        "file": "test/fixtures/package/app.yml",
+        "line": 2,
+        "key": "$import../host.js",
+        "severity": "error",
+        "message": "Scrusted-yaml does not import code. Declare `fileExists(path)` under `$functions` without `!`, and pass it to `resolve`."
+      },
+      {
+        "file": "test/fixtures/package/app.yml",
+        "line": 4,
+        "key": "$import.../book.md",
+        "severity": "error",
+        "message": "Scrusted-yaml does not import code. Declare `fileExists(path)` under `$functions` without `!`, and pass it to `resolve`."
+      }
+    ]
+  }
+}

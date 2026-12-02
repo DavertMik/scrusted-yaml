@@ -1,0 +1,26 @@
+{
+  "id": "fixtures/cli/typed/3",
+  "about": "a number given as text",
+  "file": "test/fixtures/cli/typed.yml",
+  "files": {
+    "test/fixtures/cli/typed.yml": "$vars:\n  amount: { type: number }\n  items: {}\n  label: { default: none }\ntotal!: vars.amount * count(vars.items)\nlabel!: vars.label\nfirst!: vars.items[1]\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "amount": "4",
+    "items": []
+  },
+  "functions": [],
+  "problems": [],
+  "resolveError": [
+    {
+      "file": "test/fixtures/cli/typed.yml",
+      "line": 1,
+      "key": "$vars",
+      "severity": "error",
+      "message": "variable \"amount\" must be a number; variables are not converted"
+    }
+  ]
+}

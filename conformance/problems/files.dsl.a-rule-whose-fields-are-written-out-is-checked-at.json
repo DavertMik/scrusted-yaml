@@ -1,0 +1,31 @@
+{
+  "id": "files/dsl/a-rule-whose-fields-are-written-out-is-checked-at",
+  "test": "test/files.test.ts: $dsl > a rule whose fields are written out is checked at validation: text with {{ }} and a marked value as written",
+  "file": "test/fixtures/steps.yml",
+  "files": {
+    "test/fixtures/steps.yml": "$dsl: ./step.dsl.yml\nsteps:\n  - name: a\n    task: Check {{ vars.URL }}\n    run!sh: ls\n  - name: b\n  - name: c\n    task: Check {{ vars.URL }}\n",
+    "test/fixtures/step.dsl.yml": "$vars:\n  '/[A-Z_]+/': { optional: true }\n$schema:\n  required: [steps*:Step]\n  Step:\n    key: name\n    required: [name]\n    optional: [task, run, note]\n    with: { note: [attempt] }\n    rules:\n      - valid!: (task != null) != (run != null)\n        message: a step has either task or run\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "test/fixtures/steps.yml",
+      "line": 3,
+      "key": "steps.a",
+      "severity": "error",
+      "message": "a step has either task or run"
+    },
+    {
+      "file": "test/fixtures/steps.yml",
+      "line": 6,
+      "key": "steps.b",
+      "severity": "error",
+      "message": "a step has either task or run"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "examples/5-traps/23",
+  "why": "SPEC 3.8 row \"a filter that is only a call\"",
+  "about": "WRONG: a filter that is only a function call loses the item.",
+  "feel": "cart.items[not(on_sale)].name",
+  "context": "the context of feel/examples.json (docs/examples/data.yml and the host functions)",
+  "scriptedYaml": {
+    "result": [],
+    "warns": true,
+    "error": false,
+    "warnings": [
+      {
+        "type": "NO_VARIABLE_FOUND",
+        "message": "Variable 'on_sale' not found"
+      }
+    ],
+    "reported": true
+  },
+  "scrusted": {
+    "refused": "compare it: `[not(x) = true]`"
+  }
+}

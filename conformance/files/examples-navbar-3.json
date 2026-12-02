@@ -1,0 +1,32 @@
+{
+  "id": "examples/navbar/3",
+  "about": "the team plan",
+  "file": "examples/navbar.yml",
+  "files": {
+    "examples/navbar.yml": "# A nav bar by plan: which items each plan sees. The application passes the plan.\n$vars:\n  plan: { default: free }\n\nnavbar:\n  - label: Dashboard\n    path: /\n  - label: Reports\n    path: /reports\n    $if!: vars.plan in [\"pro\", \"team\"]\n  - label: Team\n    path: /team\n    $if!: vars.plan = \"team\"\n  - label: Upgrade\n    path: /pricing\n    $if!: vars.plan = \"free\"\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "plan": "team"
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "navbar": [
+      {
+        "label": "Dashboard",
+        "path": "/"
+      },
+      {
+        "label": "Reports",
+        "path": "/reports"
+      },
+      {
+        "label": "Team",
+        "path": "/team"
+      }
+    ]
+  }
+}

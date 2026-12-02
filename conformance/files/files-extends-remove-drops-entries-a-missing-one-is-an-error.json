@@ -1,0 +1,53 @@
+{
+  "id": "files/extends/remove-drops-entries-a-missing-one-is-an-error",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/files.test.ts: $extends > $remove drops entries; a missing one is an error",
+  "file": "test/fixtures/patch.yml",
+  "files": {
+    "test/fixtures/patch.yml": "$extends: ./base.yml\nstages:\n  $remove: [test]\nchecks:\n  $remove: [lint]\n",
+    "test/fixtures/base.yml": "name: base\n$vars:\n  LEVEL: { default: 1 }\nchecks:\n  lint: { title: Lint }\nstages:\n  - id: build\n    title: Build\n    when!: vars.LEVEL > 0\n    task: Build it.\n    tags: [a]\n  - id: test\n    title: Test\n    run!sh: npm test\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "base",
+    "checks": {},
+    "stages": [
+      {
+        "id": "build",
+        "title": "Build",
+        "when": true,
+        "task": "Build it.",
+        "tags": [
+          "a"
+        ]
+      }
+    ]
+  },
+  "merged": {
+    "name": "base",
+    "$vars": {
+      "LEVEL": {
+        "default": 1
+      }
+    },
+    "checks": {},
+    "stages": [
+      {
+        "id": "build",
+        "title": "Build",
+        "when!": "vars.LEVEL > 0",
+        "task": "Build it.",
+        "tags": [
+          "a"
+        ]
+      }
+    ]
+  }
+}

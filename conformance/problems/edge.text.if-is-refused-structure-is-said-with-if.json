@@ -1,0 +1,25 @@
+{
+  "id": "edge/text/if-is-refused-structure-is-said-with-if",
+  "test": "test/edge.test.ts: text > {{#if}} is refused: structure is said with $if!",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a: true\nt: \"{{#if a}}yes{{/if}}\"\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "t",
+      "severity": "error",
+      "message": "{{#if}} and {{#loop}} are not supported in text: use $if! and $each!"
+    }
+  ]
+}

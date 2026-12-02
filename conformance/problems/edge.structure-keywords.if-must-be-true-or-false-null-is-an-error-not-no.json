@@ -1,0 +1,27 @@
+{
+  "id": "edge/structure-keywords/if-must-be-true-or-false-null-is-an-error-not-no",
+  "test": "test/edge.test.ts: structure keywords > $if must be true or false: null is an error, not \"no\"",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  vip: { optional: true }\nlist:\n  - name: a\n    $if!: vars.vip\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "resolve",
+  "vars": {},
+  "functions": [],
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 5,
+      "key": "list[1].$if!",
+      "severity": "error",
+      "message": "$if must be true or false; it is null. FEEL has no truthiness: compare, for example \"x != null\""
+    }
+  ]
+}

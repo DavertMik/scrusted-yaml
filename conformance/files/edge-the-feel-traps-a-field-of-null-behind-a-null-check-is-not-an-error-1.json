@@ -1,0 +1,22 @@
+{
+  "id": "edge/the-feel-traps/a-field-of-null-behind-a-null-check-is-not-an-error/1",
+  "about": "the variables of the test: a field of null behind a null check is not an error",
+  "test": "test/edge.test.ts: the FEEL traps > a field of null behind a null check is not an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  user: { optional: true }\nadmin!: vars.user != null and vars.user.role = \"admin\"\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "admin": false
+  }
+}

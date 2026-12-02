@@ -1,0 +1,24 @@
+{
+  "id": "edge/the-shape-of-a-file/unicode-keys-can-be-read-by-a-formula",
+  "about": "the variables of the test: unicode keys can be read by a formula",
+  "test": "test/edge.test.ts: the shape of a file > unicode keys can be read by a formula",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "ціна: 4\nподвійна!: ціна * 2\nназва: Борщ за {{ ціна }}\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "ціна": 4,
+    "подвійна": 8,
+    "назва": "Борщ за 4"
+  }
+}

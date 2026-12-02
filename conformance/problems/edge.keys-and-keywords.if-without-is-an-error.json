@@ -1,0 +1,25 @@
+{
+  "id": "edge/keys-and-keywords/if-without-is-an-error",
+  "test": "test/edge.test.ts: keys and keywords > $if without \"!\" is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "list:\n  - name: a\n    $if: true\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 3,
+      "key": "list[1].$if",
+      "severity": "error",
+      "message": "$if is a formula: write \"$if!\""
+    }
+  ]
+}

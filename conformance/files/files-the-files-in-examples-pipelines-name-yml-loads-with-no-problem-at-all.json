@@ -1,0 +1,83 @@
+{
+  "id": "files/the-files-in-examples/pipelines-name-yml-loads-with-no-problem-at-all",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/files.test.ts: the files in examples/ > `pipelines/${name}.yml loads with no problem at all`",
+  "file": "examples/pipelines/api-testing.yml",
+  "files": {
+    "examples/pipelines/api-testing.yml": "$dsl: ./pipeline.dsl.yml\nname: api-testing\ndescription: Find the API endpoints a pull request changed, test each with Explorbot, explain what broke.\ntarget: pr\n\n$vars:\n  EXPLORBOT_VERSION: { default: latest }\n  EXPLORBOT_AUTH:    { optional: true, secret: true }\n\nprerequisites:\n  api:\n    $value!: vars.EXPLORBOT_URL != null and vars.OPENAPI_SPEC != null\n    message: No API to test. Set EXPLORBOT_URL to the API base and OPENAPI_SPEC to its OpenAPI spec.\n  api_auth:\n    $value!: vars.EXPLORBOT_AUTH != null\n    message: No auth instructions passed. If your API is publicly available with no auth - add lines explaining this. But EXPLORBOT_AUTH variable must be set\n  explorbot_ai:\n    $value!: vars.EXPLORBOT_AI_PROVIDER != null\n    message: Explorbot has no AI provider. Set EXPLORBOT_AI_PROVIDER and its key.\n\nenv:\n  EXPLORBOT_NO_BANNER: \"1\"\n\npackages:\n  explorbot!: vars.EXPLORBOT_VERSION\n  \"@apidevtools/swagger-cli\": latest\n\nstages:\n  - id: spec\n    title: OpenAPI spec\n    emoji: 📜\n    when!: prerequisites.api\n    run!sh: npx swagger-cli validate \"$OPENAPI_SPEC\"\n    timeout: 2m\n\n  - id: review\n    title: API review\n    emoji: 🔍\n    session: qa\n    when!: prerequisites.api and prerequisites.api_auth\n    task: |\n      Review this pull request for public API changes\n      List the API endpoints it adds or changes in endpoints.txt,\n      List only paths defined in the OpenAPI spec at {{ vars.OPENAPI_SPEC }}; other APIs are out of scope.\n      one path per line, empty if none.\n      Write each path exactly as it appears under `paths:` in {{ vars.OPENAPI_SPEC }},\n      relative to {{ vars.EXPLORBOT_URL }} — no host, no base prefix.\n\n      Check if API is available at {{ vars.EXPLORBOT_URL }}, use {{ vars.EXPLORBOT_AUTH }} to authorize\n      If you need to fill data use /qa-data-seeder to prepare data\n      The endpoints you need to write MUST NOT contain placeholders like {id} - fill them in with exact values\n      Fill in placeholders with values you find out while examining api\n      Exit if API is not accessible\n    outputs: [endpoints.txt]\n\n  - id: explore\n    title: API exploration\n    emoji: 🤖\n    when!: prerequisites.api and prerequisites.explorbot_ai\n    each_line: endpoints.txt\n    run!sh: EXPLORBOT_OUTPUT=\"$STAGE_DIR/explorbot\" npx explorbot api explore \"$ITEM\" --spec \"$OPENAPI_SPEC\"\n    outputs: [explorbot/]\n    timeout: 10m\n",
+    "examples/pipelines/pipeline.dsl.yml": "# For checking pipeline files only: their shape and the variables they may read.\n# A pipeline loads and computes the same without this file.\n# Formulas are FEEL. A variable that is unset or empty is null, so \"is set\" is: vars.NAME != null\n\n# Markers (!sh) are registered by the application. Functions (fileExists, glob) are imported\n# by each pipeline that calls them, from ./pipeline-host.ts.\n\n$vars:\n  '/[A-Z][A-Z0-9_]*/': { optional: true, about: Any environment variable. }\n  STAGE_DIR: { host: true, about: The folder of the stage that is running. }\n  ITEM:      { host: true, optional: true, about: The current line or file of a loop. }\n\n$schema:\n  required: [name, description, stages*:Stage]\n  optional: [target, summary, env, packages, when, prerequisites*:Prerequisite]\n  Prerequisite:\n    required: [$value, message]\n    optional: [secret]\n  Stage:\n    key: id\n    required: [id, title]\n    optional: [emoji, task, run, session, when, inputs*, outputs*, continueOn:Continue, optional, timeout, each_line, each_file]\n    rules:\n      - valid!: (task != null) != (run != null)\n        message: a stage has either task or run\n      - valid!: not(each_line != null and each_file != null)\n        message: a stage loops over each_line or each_file, not both\n  Continue: [fail, gate]\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "api-testing",
+    "description": "Find the API endpoints a pull request changed, test each with Explorbot, explain what broke.",
+    "target": "pr",
+    "prerequisites": {
+      "api": {
+        "$value": false,
+        "message": "No API to test. Set EXPLORBOT_URL to the API base and OPENAPI_SPEC to its OpenAPI spec."
+      },
+      "api_auth": {
+        "$value": false,
+        "message": "No auth instructions passed. If your API is publicly available with no auth - add lines explaining this. But EXPLORBOT_AUTH variable must be set"
+      },
+      "explorbot_ai": {
+        "$value": false,
+        "message": "Explorbot has no AI provider. Set EXPLORBOT_AI_PROVIDER and its key."
+      }
+    },
+    "env": {
+      "EXPLORBOT_NO_BANNER": "1"
+    },
+    "packages": {
+      "explorbot": "latest",
+      "@apidevtools/swagger-cli": "latest"
+    },
+    "stages": [
+      {
+        "id": "spec",
+        "title": "OpenAPI spec",
+        "emoji": "📜",
+        "when": false,
+        "run": {
+          "marker": "sh",
+          "source": "npx swagger-cli validate \"$OPENAPI_SPEC\""
+        },
+        "timeout": "2m"
+      },
+      {
+        "id": "review",
+        "title": "API review",
+        "emoji": "🔍",
+        "session": "qa",
+        "when": false,
+        "task": "Review this pull request for public API changes\nList the API endpoints it adds or changes in endpoints.txt,\nList only paths defined in the OpenAPI spec at ; other APIs are out of scope.\none path per line, empty if none.\nWrite each path exactly as it appears under `paths:` in ,\nrelative to  — no host, no base prefix.\n\nCheck if API is available at , use  to authorize\nIf you need to fill data use /qa-data-seeder to prepare data\nThe endpoints you need to write MUST NOT contain placeholders like {id} - fill them in with exact values\nFill in placeholders with values you find out while examining api\nExit if API is not accessible\n",
+        "outputs": [
+          "endpoints.txt"
+        ]
+      },
+      {
+        "id": "explore",
+        "title": "API exploration",
+        "emoji": "🤖",
+        "when": false,
+        "each_line": "endpoints.txt",
+        "run": {
+          "marker": "sh",
+          "source": "EXPLORBOT_OUTPUT=\"$STAGE_DIR/explorbot\" npx explorbot api explore \"$ITEM\" --spec \"$OPENAPI_SPEC\""
+        },
+        "outputs": [
+          "explorbot/"
+        ],
+        "timeout": "10m"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "edge/keys-and-keywords/a-patch-keyword-in-a-file-without-extends-is-an-error",
+  "test": "test/edge.test.ts: keys and keywords > a patch keyword in a file without $extends is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a:\n  $replace: { b: 1 }\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "a.$replace",
+      "severity": "error",
+      "message": "$replace changes a base file: it needs $extends at the top of this file"
+    }
+  ]
+}

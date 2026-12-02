@@ -1,0 +1,15 @@
+{
+  "id": "fixtures/step.dsl/1",
+  "about": "no variables",
+  "file": "test/fixtures/step.dsl.yml",
+  "files": {
+    "test/fixtures/step.dsl.yml": "$vars:\n  '/[A-Z_]+/': { optional: true }\n$schema:\n  required: [steps*:Step]\n  Step:\n    key: name\n    required: [name]\n    optional: [task, run, note]\n    with: { note: [attempt] }\n    rules:\n      - valid!: (task != null) != (run != null)\n        message: a step has either task or run\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {}
+}

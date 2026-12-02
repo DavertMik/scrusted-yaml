@@ -1,0 +1,131 @@
+{
+  "id": "examples/router",
+  "why": "SPEC 2.2: no $import of .ts, .js or .md",
+  "file": "examples/router.yml",
+  "files": {
+    "examples/router.yml": "# API router.  \"METHOD /path!: Controller.action\".  A key ending in \"!\" is a formula, written in FEEL.\n\n$import:\n  ./controllers.ts: [Health, Sessions, Webhooks, Users, Tokens, Projects, Tests, Runs, Admin]\n\n$vars:\n  user:    { type: User, optional: true, about: The signed-in user. Empty when signed out. }\n  method:  { about: The request method. }\n  project: { type: slug }\n  token:   { type: uuid }\n  test:    { type: number }\n  run:     { type: number }\n  member:  { type: number }\n\nsigned_in!: vars.user != null\nadmin!: signed_in and vars.user.role = \"admin\"\nin_project!: signed_in and (admin or vars.project in vars.user.projects)\nwriter!: in_project and vars.user.role != \"viewer\"\n\nroutes:\n  GET /health!: Health.show\n  POST /login!: Sessions.create\n  DELETE /logout!: Sessions.destroy\n  POST /webhooks/github!: Webhooks.github\n\n  /api/v1:\n    allow!: signed_in\n    limit: 120/min\n    GET /me!: Users.me\n    resources /tokens/:token: { to!: Tokens, only: [index, create, destroy] }\n    resources /projects/:project: { to!: Projects, only: [index, create] }\n\n    /projects/:project:\n      allow!: if vars.method = \"GET\" then in_project else writer\n      GET /!: Projects.show\n      PATCH /!: Projects.update\n      resources /tests/:test!: Tests\n      resources /runs/:run: { to!: Runs, only: [index, show, create] }\n      POST /runs/:run/rerun!: Runs.rerun\n      GET /runs/:run/report.pdf!: Runs.report\n\n  /admin:\n    allow!: admin\n    limit: 30/min\n    resources /members/:member!: Admin.Members\n    GET /stats!: Admin.Stats.show\n    DELETE /projects/:project!: Admin.Projects.destroy\n",
+    "examples/controllers.ts": "/**\n * The controllers `router.yml` imports. A route names an action (`Users.me`) or a whole\n * controller (`resources /tests/:test!: Tests`).\n *\n * Each action is written on its own class: FEEL reads `Users.me` as a field of `Users`,\n * and it does not see a field a class inherits. Actions are synchronous: a formula cannot wait.\n */\nexport type Request = { params: Record<string, string> };\n\nexport class Health {\n  static show = (_request: Request) => 'Health.show';\n}\n\nexport class Sessions {\n  static create = (_request: Request) => 'Sessions.create';\n  static destroy = (_request: Request) => 'Sessions.destroy';\n}\n\nexport class Webhooks {\n  static github = (_request: Request) => 'Webhooks.github';\n}\n\nexport class Users {\n  static me = (_request: Request) => 'Users.me';\n}\n\nexport class Tokens {\n  static index = (_request: Request) => 'Tokens.index';\n  static create = (_request: Request) => 'Tokens.create';\n  static destroy = (_request: Request) => 'Tokens.destroy';\n}\n\nexport class Projects {\n  static index = (_request: Request) => 'Projects.index';\n  static create = (_request: Request) => 'Projects.create';\n  static show = (_request: Request) => 'Projects.show';\n  static update = (_request: Request) => 'Projects.update';\n}\n\nexport class Tests {\n  static index = (_request: Request) => 'Tests.index';\n  static show = (_request: Request) => 'Tests.show';\n  static create = (_request: Request) => 'Tests.create';\n  static update = (_request: Request) => 'Tests.update';\n  static destroy = (_request: Request) => 'Tests.destroy';\n}\n\nexport class Runs {\n  static index = (_request: Request) => 'Runs.index';\n  static show = (_request: Request) => 'Runs.show';\n  static create = (_request: Request) => 'Runs.create';\n  static rerun = (_request: Request) => 'Runs.rerun';\n  static report = (_request: Request) => 'Runs.report';\n}\n\nclass Members {\n  static index = (_request: Request) => 'Admin.Members.index';\n  static show = (_request: Request) => 'Admin.Members.show';\n  static create = (_request: Request) => 'Admin.Members.create';\n  static update = (_request: Request) => 'Admin.Members.update';\n  static destroy = (_request: Request) => 'Admin.Members.destroy';\n}\n\nclass Stats {\n  static show = (_request: Request) => 'Admin.Stats.show';\n}\n\nclass AdminProjects {\n  static destroy = (_request: Request) => 'Admin.Projects.destroy';\n}\n\nexport class Admin {\n  static readonly Members = Members;\n  static readonly Stats = Stats;\n  static readonly Projects = AdminProjects;\n}\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "scriptedYaml": {
+    "problems": [],
+    "results": [
+      {
+        "vars": {
+          "user": {
+            "role": "editor",
+            "projects": [
+              "shop"
+            ]
+          },
+          "method": "PATCH",
+          "project": "shop",
+          "token": "t",
+          "test": 1,
+          "run": 2,
+          "member": 3
+        },
+        "result": {
+          "signed_in": true,
+          "admin": false,
+          "in_project": true,
+          "writer": true,
+          "routes": {
+            "GET /health": {
+              "$type": "function"
+            },
+            "POST /login": {
+              "$type": "function"
+            },
+            "DELETE /logout": {
+              "$type": "function"
+            },
+            "POST /webhooks/github": {
+              "$type": "function"
+            },
+            "/api/v1": {
+              "allow": true,
+              "limit": "120/min",
+              "GET /me": {
+                "$type": "function"
+              },
+              "resources /tokens/:token": {
+                "to": {
+                  "$type": "function"
+                },
+                "only": [
+                  "index",
+                  "create",
+                  "destroy"
+                ]
+              },
+              "resources /projects/:project": {
+                "to": {
+                  "$type": "function"
+                },
+                "only": [
+                  "index",
+                  "create"
+                ]
+              },
+              "/projects/:project": {
+                "allow": true,
+                "GET /": {
+                  "$type": "function"
+                },
+                "PATCH /": {
+                  "$type": "function"
+                },
+                "resources /tests/:test": {
+                  "$type": "function"
+                },
+                "resources /runs/:run": {
+                  "to": {
+                    "$type": "function"
+                  },
+                  "only": [
+                    "index",
+                    "show",
+                    "create"
+                  ]
+                },
+                "POST /runs/:run/rerun": {
+                  "$type": "function"
+                },
+                "GET /runs/:run/report.pdf": {
+                  "$type": "function"
+                }
+              }
+            },
+            "/admin": {
+              "allow": false,
+              "limit": "30/min",
+              "resources /members/:member": {
+                "$type": "function"
+              },
+              "GET /stats": {
+                "$type": "function"
+              },
+              "DELETE /projects/:project": {
+                "$type": "function"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "scrusted": {
+    "problems": [
+      {
+        "file": "examples/router.yml",
+        "line": 4,
+        "key": "$import../controllers.ts",
+        "severity": "error",
+        "message": "Scrusted-yaml does not import code. Declare `fileExists(path)` under `$functions` without `!`, and pass it to `resolve`."
+      }
+    ]
+  }
+}

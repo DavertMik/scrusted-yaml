@@ -1,0 +1,25 @@
+{
+  "id": "edge/functions/an-unknown-name-inside-a-function-is-a-validation-error",
+  "test": "test/edge.test.ts: $functions > an unknown name inside a function is a validation error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$functions:\n  rate!: function(order) order.total * factr\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "$functions.rate!",
+      "severity": "error",
+      "message": "unknown name \"factr\"; for text, remove the \"!\""
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "parsers/router/router",
+  "why": "SPEC 2.2: no $import of .ts, .js or .md",
+  "file": "test/parsers/router/fixtures/router.yml",
+  "files": {
+    "test/parsers/router/fixtures/router.yml": "# \"METHOD /path!: Controller.action\". A group is a path with routes under it; \"allow!\" guards the group.\n\n$import:\n  ./controllers.ts: [Health, Sessions, Users, Projects, Runs]\n\n$vars:\n  user:    { optional: true, about: The signed-in user. Empty when signed out. }\n  method:  { about: The request method. }\n  project: { optional: true }\n  run:     { optional: true }\n\nsigned_in!: vars.user != null\nadmin!: signed_in and vars.user.role = \"admin\"\nin_project!: signed_in and (admin or vars.project in vars.user.projects)\nwriter!: in_project and vars.user.role != \"viewer\"\n\nroutes:\n  GET /health!: Health.show\n  POST /login!: Sessions.create\n\n  /api:\n    allow!: signed_in\n    limit: 120/min\n    GET /me!: Users.me\n    resources /projects/:project: { to!: Projects, only: [index, create] }\n\n    /projects/:project:\n      allow!: if vars.method = \"GET\" then in_project else writer\n      GET /!: Projects.show\n      resources /runs/:run!: Runs\n      POST /runs/:run/rerun!: Runs.rerun\n\n  /admin:\n    allow!: admin\n    DELETE /projects/:project!: Projects.destroy\n",
+    "test/parsers/router/fixtures/controllers.ts": "/** The controllers the router fixture imports. Each action is its own static field: FEEL does not see inherited ones. */\nexport class Health {\n  static show = () => 'ok';\n}\n\nexport class Sessions {\n  static create = () => 'signed in';\n}\n\nexport class Users {\n  static me = () => 'me';\n}\n\nexport class Projects {\n  static index = () => 'projects';\n  static create = () => 'project created';\n  static show = () => 'project';\n  static destroy = () => 'project deleted';\n}\n\nexport class Runs {\n  static index = () => 'runs';\n  static show = () => 'run';\n  static create = () => 'run created';\n  static update = () => 'run updated';\n  static destroy = () => 'run deleted';\n  static rerun = () => 'run again';\n}\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "scriptedYaml": {
+    "problems": [],
+    "results": [
+      {
+        "vars": {
+          "user": {
+            "role": "editor",
+            "projects": [
+              "shop"
+            ]
+          },
+          "method": "GET",
+          "project": "shop",
+          "run": 1
+        },
+        "result": {
+          "signed_in": true,
+          "admin": false,
+          "in_project": true,
+          "writer": true,
+          "routes": {
+            "GET /health": {
+              "$type": "function"
+            },
+            "POST /login": {
+              "$type": "function"
+            },
+            "/api": {
+              "allow": true,
+              "limit": "120/min",
+              "GET /me": {
+                "$type": "function"
+              },
+              "resources /projects/:project": {
+                "to": {
+                  "$type": "function"
+                },
+                "only": [
+                  "index",
+                  "create"
+                ]
+              },
+              "/projects/:project": {
+                "allow": true,
+                "GET /": {
+                  "$type": "function"
+                },
+                "resources /runs/:run": {
+                  "$type": "function"
+                },
+                "POST /runs/:run/rerun": {
+                  "$type": "function"
+                }
+              }
+            },
+            "/admin": {
+              "allow": false,
+              "DELETE /projects/:project": {
+                "$type": "function"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "scrusted": {
+    "problems": [
+      {
+        "file": "test/parsers/router/fixtures/router.yml",
+        "line": 4,
+        "key": "$import../controllers.ts",
+        "severity": "error",
+        "message": "Scrusted-yaml does not import code. Declare `fileExists(path)` under `$functions` without `!`, and pass it to `resolve`."
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "edge/keys-and-keywords/a-function-with-the-name-of-a-feel-built-in-is-an-error",
+  "test": "test/edge.test.ts: keys and keywords > a function with the name of a FEEL built-in is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$functions:\n  sum!: function(a) a\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "$functions.sum!",
+      "severity": "error",
+      "message": "the function \"sum\" has the name of a built-in function; give it another name"
+    }
+  ]
+}

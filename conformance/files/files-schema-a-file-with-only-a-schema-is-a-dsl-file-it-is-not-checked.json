@@ -1,0 +1,18 @@
+{
+  "id": "files/schema/a-file-with-only-a-schema-is-a-dsl-file-it-is-not-checked",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/files.test.ts: $schema > a file with only a schema is a DSL file: it is not checked against itself",
+  "file": "agents.dsl.yml",
+  "files": {
+    "agents.dsl.yml": "\n$schema:\n  required: [name, agents*:Agent]\n  optional: [tags*, launch:Look]\n  Agent:\n    key: name\n    required: [name, role:Role]\n    optional: [about]\n  Look:\n    required: [icon]\n  Role: [reviewer, tester]\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {}
+}

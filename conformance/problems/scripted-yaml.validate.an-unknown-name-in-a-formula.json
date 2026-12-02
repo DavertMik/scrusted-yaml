@@ -1,0 +1,23 @@
+{
+  "id": "scripted-yaml/validate/an-unknown-name-in-a-formula",
+  "test": "test/scripted-yaml.test.ts: validate > an unknown name in a formula",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "total: 5\nbig!: totl > 3\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "big!",
+      "severity": "error",
+      "message": "unknown name \"totl\"; did you mean \"total\"?"
+    }
+  ]
+}

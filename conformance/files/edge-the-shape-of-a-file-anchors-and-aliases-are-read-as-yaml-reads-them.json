@@ -1,0 +1,28 @@
+{
+  "id": "edge/the-shape-of-a-file/anchors-and-aliases-are-read-as-yaml-reads-them",
+  "about": "the variables of the test: anchors and aliases are read as YAML reads them",
+  "test": "test/edge.test.ts: the shape of a file > anchors and aliases are read as YAML reads them",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "first: &shared { size: 3 }\nsecond: *shared\ntotal!: first.size + second.size\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "first": {
+      "size": 3
+    },
+    "second": {
+      "size": 3
+    },
+    "total": 6
+  }
+}

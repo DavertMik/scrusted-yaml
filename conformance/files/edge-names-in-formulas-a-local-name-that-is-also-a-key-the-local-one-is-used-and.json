@@ -1,0 +1,36 @@
+{
+  "id": "edge/names-in-formulas/a-local-name-that-is-also-a-key-the-local-one-is-used-and",
+  "about": "the variables of the test: a local name that is also a key: the local one is used, and the key is not checked against it",
+  "test": "test/edge.test.ts: names in formulas > a local name that is also a key: the local one is used, and the key is not checked against it",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "order: { id: 1 }\nn!: 1 + 1\na!: for a in [1, 2] return a * 2\nlist!: for n in [1, 2] return n * 2\ntotals!: \"for order in [{ total: 5 }] return order.total\"\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "order": {
+      "id": 1
+    },
+    "n": 2,
+    "a": [
+      2,
+      4
+    ],
+    "list": [
+      2,
+      4
+    ],
+    "totals": [
+      5
+    ]
+  }
+}

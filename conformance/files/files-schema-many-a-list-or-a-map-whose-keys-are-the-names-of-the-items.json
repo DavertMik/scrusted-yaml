@@ -1,0 +1,26 @@
+{
+  "id": "files/schema/many-a-list-or-a-map-whose-keys-are-the-names-of-the-items",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/files.test.ts: $schema > many: a list, or a map whose keys are the names of the items",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$schema:\n  required: [name, agents*:Agent]\n  optional: [tags*, launch:Look]\n  Agent:\n    key: name\n    required: [name, role:Role]\n    optional: [about]\n  Look:\n    required: [icon]\n  Role: [reviewer, tester]\nname: x\nagents:\n  - { name: ann, role: tester }\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "x",
+    "agents": [
+      {
+        "name": "ann",
+        "role": "tester"
+      }
+    ]
+  }
+}

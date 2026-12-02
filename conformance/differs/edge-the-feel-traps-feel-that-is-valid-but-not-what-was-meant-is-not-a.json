@@ -1,0 +1,65 @@
+{
+  "id": "edge/the-feel-traps/feel-that-is-valid-but-not-what-was-meant-is-not-a",
+  "why": "SPEC 3.8: a form scripted-yaml accepts and Scrusted-yaml refuses at validation",
+  "test": "test/edge.test.ts: the FEEL traps > FEEL that is valid but not what was meant is not a validation problem",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "role: admin\nok: true\nitems:\n  - { on_sale: false }\nsame!: role == \"admin\"\nallowed!: role in [\"admin\"] or ok\nfirst!: items[0]\nfull!: items[not(on_sale)]\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "scriptedYaml": {
+    "problems": [],
+    "results": [
+      {
+        "vars": {},
+        "resolveError": [
+          {
+            "file": "x.yml",
+            "line": 8,
+            "key": "full!",
+            "severity": "error",
+            "message": "Variable 'on_sale' not found"
+          }
+        ]
+      }
+    ]
+  },
+  "scrusted": {
+    "problems": [
+      {
+        "file": "x.yml",
+        "line": 5,
+        "key": "same!",
+        "severity": "error",
+        "message": "equals is one `=`"
+      },
+      {
+        "file": "x.yml",
+        "line": 6,
+        "key": "allowed!",
+        "severity": "error",
+        "message": "put the `in` test in brackets: `(x in [..]) and y`"
+      },
+      {
+        "file": "x.yml",
+        "line": 7,
+        "key": "first!",
+        "severity": "error",
+        "message": "positions start at 1"
+      },
+      {
+        "file": "x.yml",
+        "line": 8,
+        "key": "full!",
+        "severity": "error",
+        "message": "compare it: `[not(x) = true]`"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "edge/the-feel-traps/not-without-brackets-is-an-unknown-name",
+  "test": "test/edge.test.ts: the FEEL traps > not without brackets is an unknown name",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "ready: true\nblocked!: not ready\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "blocked!",
+      "severity": "error",
+      "message": "unknown name \"not ready\"; for text, remove the \"!\""
+    }
+  ]
+}

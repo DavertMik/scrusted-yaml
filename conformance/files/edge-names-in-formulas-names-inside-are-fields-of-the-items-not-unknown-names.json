@@ -1,0 +1,35 @@
+{
+  "id": "edge/names-in-formulas/names-inside-are-fields-of-the-items-not-unknown-names",
+  "about": "the variables of the test: names inside [ ] are fields of the items, not unknown names",
+  "test": "test/edge.test.ts: names in formulas > names inside [ ] are fields of the items, not unknown names",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "items:\n  - { price: 2, on_sale: false }\n  - { price: 30, on_sale: true }\nlimit: 10\ncheap!: items[price < limit and on_sale = false].price\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "items": [
+      {
+        "price": 2,
+        "on_sale": false
+      },
+      {
+        "price": 30,
+        "on_sale": true
+      }
+    ],
+    "limit": 10,
+    "cheap": [
+      2
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "files/dsl/the-dsl-checks-the-shape-and-makes-its-variables-known/2",
+  "test": "test/files.test.ts: $dsl > the DSL checks the shape and makes its variables known",
+  "file": "test/fixtures/steps.yml",
+  "files": {
+    "test/fixtures/steps.yml": "$dsl: ./step.dsl.yml\nsteps:\n  - task: x\n    colour: red\n",
+    "test/fixtures/step.dsl.yml": "$vars:\n  '/[A-Z_]+/': { optional: true }\n$schema:\n  required: [steps*:Step]\n  Step:\n    key: name\n    required: [name]\n    optional: [task, run, note]\n    with: { note: [attempt] }\n    rules:\n      - valid!: (task != null) != (run != null)\n        message: a step has either task or run\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "test/fixtures/steps.yml",
+      "line": 3,
+      "key": "steps[1]",
+      "severity": "error",
+      "message": "missing required field \"name\""
+    },
+    {
+      "file": "test/fixtures/steps.yml",
+      "line": 4,
+      "key": "steps[1].colour",
+      "severity": "warning",
+      "message": "\"colour\" is not a field of the schema"
+    }
+  ]
+}

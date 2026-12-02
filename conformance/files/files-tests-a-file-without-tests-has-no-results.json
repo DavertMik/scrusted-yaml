@@ -1,0 +1,20 @@
+{
+  "id": "files/tests/a-file-without-tests-has-no-results",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/files.test.ts: $tests > a file without $tests has no results",
+  "file": "(text)",
+  "files": {
+    "(text)": "a: 1\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "a": 1
+  }
+}

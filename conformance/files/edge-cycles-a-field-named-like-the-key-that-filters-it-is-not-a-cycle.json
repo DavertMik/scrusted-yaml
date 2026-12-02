@@ -1,0 +1,32 @@
+{
+  "id": "edge/cycles/a-field-named-like-the-key-that-filters-it-is-not-a-cycle",
+  "about": "the variables of the test: a field named like the key that filters it is not a cycle",
+  "test": "test/edge.test.ts: cycles > a field named like the key that filters it is not a cycle",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "items:\n  - { price: 5 }\n  - { price: 20 }\nprice!: items[price > 10].price\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "items": [
+      {
+        "price": 5
+      },
+      {
+        "price": 20
+      }
+    ],
+    "price": [
+      20
+    ]
+  }
+}

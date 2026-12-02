@@ -1,0 +1,26 @@
+{
+  "id": "edge/import/an-imported-name-with-the-name-of-a-feel-built-in-is-an",
+  "test": "test/edge.test.ts: $import > an imported name with the name of a FEEL built-in is an error",
+  "file": "test/fixtures/edge.yml",
+  "files": {
+    "test/fixtures/edge.yml": "$import:\n  ./settings.yml: sum\n",
+    "test/fixtures/settings.yml": "currency: EUR\nvip_after_orders: 10\nhome_countries: [NL, BE, DE]\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "test/fixtures/edge.yml",
+      "line": 2,
+      "key": "$import../settings.yml",
+      "severity": "error",
+      "message": "the imported name \"sum\" has the name of a built-in function; give it another name"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "scripted-yaml/validate/reports-file-line-key-and-message",
+  "test": "test/scripted-yaml.test.ts: validate > reports file, line, key and message",
+  "file": "demo.yml",
+  "files": {
+    "demo.yml": "name: demo\nstage:\n  run!bash: npm test\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "demo.yml",
+      "line": 3,
+      "key": "stage.run!bash",
+      "severity": "error",
+      "message": "no function is registered for the marker \"bash\""
+    }
+  ]
+}

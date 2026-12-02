@@ -1,0 +1,23 @@
+{
+  "id": "functions/functions-the-application-passes/a-declared-function-that-is-not-passed-or-is-not-a-function",
+  "test": "test/functions.test.ts: $functions the application passes > a declared function that is not passed, or is not a function, fails the resolve",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$functions:\n  fileCount(mask):\n    about: How many files match the mask.\n  many(mask)!: fileCount(mask) > 2\nspecs!: fileCount(\"*.spec.ts\")\ncrowded!: many(\"*.ts\")\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "resolve",
+  "vars": {},
+  "functions": [],
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "$functions",
+      "severity": "error",
+      "message": "the function \"fileCount\" is declared in $functions for the application to pass; it was not passed"
+    }
+  ]
+}

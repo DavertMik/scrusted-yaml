@@ -1,0 +1,20 @@
+{
+  "id": "functions/built-in-text-functions/slug-keeps-a-path-readable-an-issue-url-becomes-a-branch",
+  "about": "the variables of the test: slug keeps a path readable: an issue URL becomes a branch name",
+  "test": "test/functions.test.ts: built-in text functions > slug keeps a path readable: an issue URL becomes a branch name",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  ISSUE_URL: {}\nbranch!: slug(replace(vars.ISSUE_URL, \"^[a-z]+://[^/]*|[?#].*$\", \"\"))\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "ISSUE_URL": "https://github.com/org/Repo/issues/42?x=1"
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "branch": "org-repo-issues-42"
+  }
+}

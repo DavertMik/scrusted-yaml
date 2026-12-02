@@ -1,0 +1,15 @@
+{
+  "id": "numbers/0.1+0.2",
+  "why": "SPEC 2.3 row \"Numbers\": JavaScript doubles in scripted-yaml, decimals in Scrusted-yaml",
+  "feel": "0.1 + 0.2 = 0.3",
+  "scriptedYaml": {
+    "result": false,
+    "warns": false,
+    "error": false,
+    "warnings": [],
+    "reported": false
+  },
+  "scrusted": {
+    "result": true
+  }
+}

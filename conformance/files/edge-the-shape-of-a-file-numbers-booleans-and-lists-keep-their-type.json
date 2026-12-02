@@ -1,0 +1,28 @@
+{
+  "id": "edge/the-shape-of-a-file/numbers-booleans-and-lists-keep-their-type",
+  "about": "the variables of the test: numbers, booleans and lists keep their type",
+  "test": "test/edge.test.ts: the shape of a file > numbers, booleans and lists keep their type",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "n: 4.5\nyes: true\nlist: [1, two, null]\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "n": 4.5,
+    "yes": true,
+    "list": [
+      1,
+      "two",
+      null
+    ]
+  }
+}

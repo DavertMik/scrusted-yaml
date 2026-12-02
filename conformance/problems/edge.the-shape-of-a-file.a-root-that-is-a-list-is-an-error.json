@@ -1,0 +1,25 @@
+{
+  "id": "edge/the-shape-of-a-file/a-root-that-is-a-list-is-an-error",
+  "test": "test/edge.test.ts: the shape of a file > a root that is a list is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "- a\n- b\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "",
+      "severity": "error",
+      "message": "the root of a file must be a map of keys"
+    }
+  ]
+}

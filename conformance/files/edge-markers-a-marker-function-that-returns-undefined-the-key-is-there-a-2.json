@@ -1,0 +1,25 @@
+{
+  "id": "edge/markers/a-marker-function-that-returns-undefined-the-key-is-there-a/2",
+  "about": "the variables of the test: a marker function that returns undefined: the key is there, a formula reads null",
+  "test": "test/edge.test.ts: markers > a marker function that returns undefined: the key is there, a formula reads null",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "gone!nothing: x\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "gone": {
+      "marker": "nothing",
+      "source": "x"
+    }
+  }
+}

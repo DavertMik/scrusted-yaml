@@ -1,0 +1,23 @@
+{
+  "id": "files/schema/a-schema-names-the-field-that-identifies-an-item",
+  "test": "test/files.test.ts: $schema > a schema names the field that identifies an item",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\n$schema:\n  required: [name, agents*:Agent]\n  optional: [tags*, launch:Look]\n  Agent:\n    key: name\n    required: [name, role:Role]\n    optional: [about]\n  Look:\n    required: [icon]\n  Role: [reviewer, tester]\nname: x\nagents:\n  - { name: ann, role: tester }\nrole_of_ann!: agents.ann.role\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 15,
+      "key": "role_of_ann!",
+      "severity": "warning",
+      "message": "\"role_of_ann\" is not a field of the schema"
+    }
+  ]
+}

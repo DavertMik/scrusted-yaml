@@ -1,0 +1,23 @@
+{
+  "id": "scripted-yaml/validate/key-and-key-together",
+  "test": "test/scripted-yaml.test.ts: validate > key and key! together",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a: 1\na!: 2\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "a!",
+      "severity": "error",
+      "message": "\"a\" and \"a!\" are the same key \"a\": keep one"
+    }
+  ]
+}

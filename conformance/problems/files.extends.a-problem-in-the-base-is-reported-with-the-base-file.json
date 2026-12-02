@@ -1,0 +1,24 @@
+{
+  "id": "files/extends/a-problem-in-the-base-is-reported-with-the-base-file",
+  "test": "test/files.test.ts: $extends > a problem in the base is reported with the base file",
+  "file": "test/fixtures/patch.yml",
+  "files": {
+    "test/fixtures/patch.yml": "$extends: ./broken-base.yml\n",
+    "test/fixtures/broken-base.yml": "name: broken\nx!: nope + 1\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "test/fixtures/broken-base.yml",
+      "line": 2,
+      "key": "x!",
+      "severity": "error",
+      "message": "unknown name \"nope\"; for text, remove the \"!\""
+    }
+  ]
+}

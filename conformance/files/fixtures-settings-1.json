@@ -1,0 +1,23 @@
+{
+  "id": "fixtures/settings/1",
+  "about": "no variables",
+  "file": "test/fixtures/settings.yml",
+  "files": {
+    "test/fixtures/settings.yml": "currency: EUR\nvip_after_orders: 10\nhome_countries: [NL, BE, DE]\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "currency": "EUR",
+    "vip_after_orders": 10,
+    "home_countries": [
+      "NL",
+      "BE",
+      "DE"
+    ]
+  }
+}

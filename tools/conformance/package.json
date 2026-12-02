@@ -1,0 +1,11 @@
+{
+  "name": "scrusted-yaml-conformance",
+  "private": true,
+  "type": "module",
+  "description": "Generates conformance/ from reference/scripted-yaml. Dependencies are the reference's own (reference/scripted-yaml/node_modules).",
+  "scripts": {
+    "generate": "bun generate.ts",
+    "capture": "bun capture.ts",
+    "dsntk": "bun dsntk.ts"
+  }
+}

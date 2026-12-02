@@ -1,0 +1,24 @@
+{
+  "id": "fixtures/cli/reads-marker/1",
+  "about": "no variables",
+  "file": "test/fixtures/cli/reads-marker.yml",
+  "files": {
+    "test/fixtures/cli/reads-marker.yml": "check!sh: ls chromium\nshout!: upper case(check)\nother!sh: npm test\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "check": "ls chromium",
+    "shout": "LS CHROMIUM",
+    "other": {
+      "marker": "sh",
+      "source": "npm test"
+    }
+  }
+}

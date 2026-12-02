@@ -1,0 +1,24 @@
+{
+  "id": "edge/names-in-formulas/a-text-lists-the-names-of-all-its-blocks",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/edge.test.ts: names in formulas > a text lists the names of all its blocks",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a: 1\nb: 2\nt: \"{{ a }} and {{ b }} and {{ a }}\"\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "a": 1,
+    "b": 2,
+    "t": "1 and 2 and 1"
+  }
+}

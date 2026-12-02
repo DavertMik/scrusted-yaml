@@ -1,0 +1,25 @@
+{
+  "id": "edge/keys-and-keywords/a-top-keyword-deeper-in-the-file-is-an-error",
+  "test": "test/edge.test.ts: keys and keywords > a top keyword deeper in the file is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a:\n  $vars: {}\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "a.$vars",
+      "severity": "error",
+      "message": "$vars belongs at the top of the file"
+    }
+  ]
+}

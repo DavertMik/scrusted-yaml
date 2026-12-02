@@ -1,0 +1,23 @@
+{
+  "id": "core/marked-values/the-application-sets-a-marked-value-after-load-resolve",
+  "about": "the variables of the test: the application sets a marked value after load; resolve reads it, a boolean as it is",
+  "test": "test/core.test.ts: marked values > the application sets a marked value after load; resolve reads it, a boolean as it is",
+  "file": "(text)",
+  "files": {
+    "(text)": "ok:\n  $value!sh: test -f x\ngo!: ok\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "ok": {
+      "$value": "test -f x"
+    },
+    "go": "test -f x"
+  }
+}

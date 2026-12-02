@@ -1,0 +1,25 @@
+{
+  "id": "edge/names-in-formulas/an-unknown-name-inside-a-loop-is-still-an-error",
+  "test": "test/edge.test.ts: names in formulas > an unknown name inside a loop is still an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "items: [1]\nx!: for n in items return n * factr\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "x!",
+      "severity": "error",
+      "message": "unknown name \"factr\"; for text, remove the \"!\""
+    }
+  ]
+}

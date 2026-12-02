@@ -1,0 +1,25 @@
+{
+  "id": "fixtures/cli/warn/1",
+  "about": "no variables",
+  "file": "test/fixtures/cli/warn.yml",
+  "files": {
+    "test/fixtures/cli/warn.yml": "ci!: vars.CI = null\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [
+    {
+      "file": "test/fixtures/cli/warn.yml",
+      "line": 1,
+      "key": "ci!",
+      "severity": "warning",
+      "message": "the variable \"CI\" is not declared in $vars; it is null unless the application passes it"
+    }
+  ],
+  "result": {
+    "ci": true
+  }
+}

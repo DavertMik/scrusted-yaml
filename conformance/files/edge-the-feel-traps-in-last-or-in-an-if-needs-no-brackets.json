@@ -1,0 +1,25 @@
+{
+  "id": "edge/the-feel-traps/in-last-or-in-an-if-needs-no-brackets",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/edge.test.ts: the FEEL traps > \"in\" last, or in an if, needs no brackets",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "role: admin\nok: true\na!: ok and role in [\"admin\"]\nb!: if role in [\"admin\"] then 1 else 2\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "role": "admin",
+    "ok": true,
+    "a": true,
+    "b": 1
+  }
+}

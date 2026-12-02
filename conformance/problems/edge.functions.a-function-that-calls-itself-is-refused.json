@@ -1,0 +1,25 @@
+{
+  "id": "edge/functions/a-function-that-calls-itself-is-refused",
+  "test": "test/edge.test.ts: $functions > a function that calls itself is refused",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$functions:\n  fact!: function(n) if n <= 1 then 1 else n * fact(n - 1)\nx!: fact(3)\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "$functions.fact!",
+      "severity": "error",
+      "message": "reads itself, directly or through other keys"
+    }
+  ]
+}

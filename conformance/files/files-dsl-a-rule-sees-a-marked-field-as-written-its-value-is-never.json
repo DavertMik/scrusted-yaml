@@ -1,0 +1,29 @@
+{
+  "id": "files/dsl/a-rule-sees-a-marked-field-as-written-its-value-is-never",
+  "about": "the variables of the test: a rule sees a marked field as written: its value is never asked for",
+  "test": "test/files.test.ts: $dsl > a rule sees a marked field as written: its value is never asked for",
+  "file": "test/fixtures/steps.yml",
+  "files": {
+    "test/fixtures/steps.yml": "$dsl: ./step.dsl.yml\nsteps:\n  - name: a\n    run!sh: rm -rf /\n",
+    "test/fixtures/step.dsl.yml": "$vars:\n  '/[A-Z_]+/': { optional: true }\n$schema:\n  required: [steps*:Step]\n  Step:\n    key: name\n    required: [name]\n    optional: [task, run, note]\n    with: { note: [attempt] }\n    rules:\n      - valid!: (task != null) != (run != null)\n        message: a step has either task or run\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "steps": [
+      {
+        "name": "a",
+        "run": {
+          "marker": "sh",
+          "source": "rm -rf /"
+        }
+      }
+    ]
+  }
+}

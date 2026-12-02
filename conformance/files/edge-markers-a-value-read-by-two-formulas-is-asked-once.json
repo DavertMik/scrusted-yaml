@@ -1,0 +1,25 @@
+{
+  "id": "edge/markers/a-value-read-by-two-formulas-is-asked-once",
+  "about": "the variables of the test: a value read by two formulas is asked once",
+  "test": "test/edge.test.ts: markers > a value read by two formulas is asked once",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "check!sh: ls\na!: check\nb!: not(check)\nc: \"{{ check }}\"\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "check": "ls",
+    "a": "ls",
+    "b": null,
+    "c": "ls"
+  }
+}

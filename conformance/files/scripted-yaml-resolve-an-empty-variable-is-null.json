@@ -1,0 +1,22 @@
+{
+  "id": "scripted-yaml/resolve/an-empty-variable-is-null",
+  "about": "the variables of the test: an empty variable is null",
+  "test": "test/scripted-yaml.test.ts: resolve > an empty variable is null",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  REMOTE: { optional: true }\nlocal!: vars.REMOTE = null\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "REMOTE": ""
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "local": true
+  }
+}

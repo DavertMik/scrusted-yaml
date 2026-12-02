@@ -1,0 +1,23 @@
+{
+  "id": "files/extends/a-base-that-does-not-exist-is-a-problem-on-the-extends-line",
+  "test": "test/files.test.ts: $extends > a base that does not exist is a problem on the $extends line",
+  "file": "test/fixtures/patch.yml",
+  "files": {
+    "test/fixtures/patch.yml": "name: x\n$extends: ./nope.yml\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "test/fixtures/patch.yml",
+      "line": 2,
+      "key": "$extends",
+      "severity": "error",
+      "message": "cannot read \"./nope.yml\": the file does not exist"
+    }
+  ]
+}

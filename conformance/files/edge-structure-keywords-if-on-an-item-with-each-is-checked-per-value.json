@@ -1,0 +1,45 @@
+{
+  "id": "edge/structure-keywords/if-on-an-item-with-each-is-checked-per-value",
+  "about": "the variables of the test: $if on an item with $each is checked per value",
+  "test": "test/edge.test.ts: structure keywords > $if on an item with $each is checked per value",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "\nwarehouses:\n  - { city: Kyiv, stock: 3 }\n  - { city: Lviv, stock: 0 }\n  - { city: Odesa, stock: 9 }\nshipping:\n  - $each!: warehouses\n    $as: warehouse\n    name: Pickup in {{ warehouse.city }}\n    left!: warehouse.stock\n    $if!: warehouse.stock > 0\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "warehouses": [
+      {
+        "city": "Kyiv",
+        "stock": 3
+      },
+      {
+        "city": "Lviv",
+        "stock": 0
+      },
+      {
+        "city": "Odesa",
+        "stock": 9
+      }
+    ],
+    "shipping": [
+      {
+        "name": "Pickup in Kyiv",
+        "left": 3
+      },
+      {
+        "name": "Pickup in Odesa",
+        "left": 9
+      }
+    ]
+  }
+}

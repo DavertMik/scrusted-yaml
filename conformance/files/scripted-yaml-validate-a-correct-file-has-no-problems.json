@@ -1,0 +1,26 @@
+{
+  "id": "scripted-yaml/validate/a-correct-file-has-no-problems",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/scripted-yaml.test.ts: validate > a correct file has no problems",
+  "file": "demo.yml",
+  "files": {
+    "demo.yml": "\nname: demo\n$vars:\n  REMOTE: { optional: true }\nlocal!: vars.REMOTE = null\ntitle: Tests on {{ name }}\nrun!sh: npm test\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "demo",
+    "local": true,
+    "title": "Tests on demo",
+    "run": {
+      "marker": "sh",
+      "source": "npm test"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "scripted-yaml/validate/an-import-of-an-unknown-kind-of-file",
+  "test": "test/scripted-yaml.test.ts: validate > an import of an unknown kind of file",
+  "file": "test/fixtures/x.yml",
+  "files": {
+    "test/fixtures/x.yml": "$import:\n  ./data.csv: rows\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "test/fixtures/x.yml",
+      "line": 2,
+      "key": "$import../data.csv",
+      "severity": "error",
+      "message": "cannot import \"./data.csv\": there is no importer for this kind of file (only .ts, .js, .yml, .yaml, .md)"
+    }
+  ]
+}

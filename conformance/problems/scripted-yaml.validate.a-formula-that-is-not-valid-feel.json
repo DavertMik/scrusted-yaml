@@ -1,0 +1,23 @@
+{
+  "id": "scripted-yaml/validate/a-formula-that-is-not-valid-feel",
+  "test": "test/scripted-yaml.test.ts: validate > a formula that is not valid FEEL",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a: 1\nb!: a ==\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "b!",
+      "severity": "error",
+      "message": "not a valid formula (FEEL) at position 5, near \"a ==\""
+    }
+  ]
+}

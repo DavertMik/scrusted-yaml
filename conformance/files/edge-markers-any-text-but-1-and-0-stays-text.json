@@ -1,0 +1,23 @@
+{
+  "id": "edge/markers/any-text-but-1-and-0-stays-text",
+  "about": "the variables of the test: any text but \"1\" and \"0\" stays text",
+  "test": "test/edge.test.ts: markers > any text but \"1\" and \"0\" stays text",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "out!sh: text\nshout!: upper case(out)\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "out": "text",
+    "shout": "TEXT"
+  }
+}

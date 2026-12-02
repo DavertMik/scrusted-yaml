@@ -1,0 +1,25 @@
+{
+  "id": "edge/keys-and-keywords/a-key-its-formula-and-its-marked-form-are-one-name",
+  "test": "test/edge.test.ts: keys and keywords > a key, its formula and its marked form are one name",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a!: 1\na!sh: ls\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "a!sh",
+      "severity": "error",
+      "message": "\"a!\" and \"a!sh\" are the same key \"a\": keep one"
+    }
+  ]
+}

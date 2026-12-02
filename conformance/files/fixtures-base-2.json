@@ -1,0 +1,45 @@
+{
+  "id": "fixtures/base/2",
+  "about": "level 0: the build stage is off",
+  "file": "test/fixtures/base.yml",
+  "files": {
+    "test/fixtures/base.yml": "name: base\n$vars:\n  LEVEL: { default: 1 }\nchecks:\n  lint: { title: Lint }\nstages:\n  - id: build\n    title: Build\n    when!: vars.LEVEL > 0\n    task: Build it.\n    tags: [a]\n  - id: test\n    title: Test\n    run!sh: npm test\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "LEVEL": 0
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "base",
+    "checks": {
+      "lint": {
+        "title": "Lint"
+      }
+    },
+    "stages": [
+      {
+        "id": "build",
+        "title": "Build",
+        "when": false,
+        "task": "Build it.",
+        "tags": [
+          "a"
+        ]
+      },
+      {
+        "id": "test",
+        "title": "Test",
+        "run": {
+          "marker": "sh",
+          "source": "npm test"
+        }
+      }
+    ]
+  }
+}

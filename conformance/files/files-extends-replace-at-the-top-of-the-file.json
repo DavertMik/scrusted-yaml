@@ -1,0 +1,74 @@
+{
+  "id": "files/extends/replace-at-the-top-of-the-file",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/files.test.ts: $extends > $replace at the top of the file",
+  "file": "test/fixtures/patch.yml",
+  "files": {
+    "test/fixtures/patch.yml": "$extends: ./base.yml\n$replace:\n  name: smoke\n",
+    "test/fixtures/base.yml": "name: base\n$vars:\n  LEVEL: { default: 1 }\nchecks:\n  lint: { title: Lint }\nstages:\n  - id: build\n    title: Build\n    when!: vars.LEVEL > 0\n    task: Build it.\n    tags: [a]\n  - id: test\n    title: Test\n    run!sh: npm test\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "smoke",
+    "checks": {
+      "lint": {
+        "title": "Lint"
+      }
+    },
+    "stages": [
+      {
+        "id": "build",
+        "title": "Build",
+        "when": true,
+        "task": "Build it.",
+        "tags": [
+          "a"
+        ]
+      },
+      {
+        "id": "test",
+        "title": "Test",
+        "run": {
+          "marker": "sh",
+          "source": "npm test"
+        }
+      }
+    ]
+  },
+  "merged": {
+    "name": "smoke",
+    "$vars": {
+      "LEVEL": {
+        "default": 1
+      }
+    },
+    "checks": {
+      "lint": {
+        "title": "Lint"
+      }
+    },
+    "stages": [
+      {
+        "id": "build",
+        "title": "Build",
+        "when!": "vars.LEVEL > 0",
+        "task": "Build it.",
+        "tags": [
+          "a"
+        ]
+      },
+      {
+        "id": "test",
+        "title": "Test",
+        "run!sh": "npm test"
+      }
+    ]
+  }
+}

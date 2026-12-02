@@ -1,0 +1,87 @@
+{
+  "id": "examples/pipelines/regression",
+  "why": "SPEC 2.2: no $import of .ts, .js or .md",
+  "file": "examples/pipelines/regression.yml",
+  "files": {
+    "examples/pipelines/regression.yml": "$dsl: ./pipeline.dsl.yml\n$import:\n  ./pipeline-host.ts: [fileExists]\n\nname: regression\ndescription: Run the tests a change can break, from the coverage map, then explain the failures.\ntarget: pr\n\n$vars:\n  TESTOMATIO:  { optional: true, secret: true }\n  BASE_BRANCH: { default: origin/main }\n\nprerequisites:\n  coverage:\n    $value!: fileExists(\"coverage.tests.yml\")\n    message: No coverage.tests.yml. Create one with /qa-test-code-coverage to run only affected tests.\n  testomatio:\n    $value!: vars.TESTOMATIO != null\n    message: No Testomat.io project. Set TESTOMATIO to the project's API key.\n  local:\n    $value!: vars.REMOTE = null\n    message: Tests run on the Testomat.io CI profile. No local log to read.\n  test_command:\n    $value!: vars.TEST_COMMAND != null\n    message: No test command. Set TEST_COMMAND, e.g. \"npx playwright test\".\n\nwhen!: prerequisites.coverage\n\nstages:\n  - id: tests\n    title: Tests\n    emoji: 🧪\n    when!: prerequisites.testomatio\n    run!sh: |\n      npx -y @testomatio/reporter run --kind detect --warn \\\n        --filter \"coverage:file=coverage.tests.yml,diff=$BASE_BRANCH\" \\\n        ${REMOTE:+--remote \"$REMOTE\"} ${TEST_COMMAND:+\"$TEST_COMMAND\"}\n    # Failing tests fail the run, and the next stage triages them.\n    continueOn: fail\n    timeout: 30m\n\n  - id: failures\n    title: Failures\n    emoji: 🐞\n    when!: prerequisites.local and prerequisites.test_command\n    session: triage\n    task: |\n      Triage the failures in tests.log without editing files. /debug-fix-failed-flaky-autotests\n      Fail the run if this change caused a failure.\n    inputs: [tests.log]\n",
+    "examples/pipelines/pipeline-host.ts": "import { existsSync } from 'node:fs';\n\n/**\n * Functions pipeline formulas may call. A pipeline imports the ones it uses:\n *\n *   $import:\n *     ./pipeline-host.ts: [fileExists]\n *\n * Every function here is synchronous: a formula cannot wait for a promise.\n */\nexport class PipelineHost {\n  static fileExists(path: string): boolean {\n    return existsSync(path);\n  }\n\n  static glob(path: string, pattern: string): boolean {\n    return new Bun.Glob(pattern).match(path);\n  }\n}\n\nexport const fileExists = PipelineHost.fileExists;\nexport const glob = PipelineHost.glob;\n",
+    "examples/pipelines/pipeline.dsl.yml": "# For checking pipeline files only: their shape and the variables they may read.\n# A pipeline loads and computes the same without this file.\n# Formulas are FEEL. A variable that is unset or empty is null, so \"is set\" is: vars.NAME != null\n\n# Markers (!sh) are registered by the application. Functions (fileExists, glob) are imported\n# by each pipeline that calls them, from ./pipeline-host.ts.\n\n$vars:\n  '/[A-Z][A-Z0-9_]*/': { optional: true, about: Any environment variable. }\n  STAGE_DIR: { host: true, about: The folder of the stage that is running. }\n  ITEM:      { host: true, optional: true, about: The current line or file of a loop. }\n\n$schema:\n  required: [name, description, stages*:Stage]\n  optional: [target, summary, env, packages, when, prerequisites*:Prerequisite]\n  Prerequisite:\n    required: [$value, message]\n    optional: [secret]\n  Stage:\n    key: id\n    required: [id, title]\n    optional: [emoji, task, run, session, when, inputs*, outputs*, continueOn:Continue, optional, timeout, each_line, each_file]\n    rules:\n      - valid!: (task != null) != (run != null)\n        message: a stage has either task or run\n      - valid!: not(each_line != null and each_file != null)\n        message: a stage loops over each_line or each_file, not both\n  Continue: [fail, gate]\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "scriptedYaml": {
+    "problems": [],
+    "results": [
+      {
+        "vars": {
+          "STAGE_DIR": "/tmp/stage",
+          "TESTOMATIO": "key",
+          "TEST_COMMAND": "npx playwright test"
+        },
+        "result": {
+          "name": "regression",
+          "description": "Run the tests a change can break, from the coverage map, then explain the failures.",
+          "target": "pr",
+          "prerequisites": {
+            "coverage": {
+              "$value": false,
+              "message": "No coverage.tests.yml. Create one with /qa-test-code-coverage to run only affected tests."
+            },
+            "testomatio": {
+              "$value": true,
+              "message": "No Testomat.io project. Set TESTOMATIO to the project's API key."
+            },
+            "local": {
+              "$value": true,
+              "message": "Tests run on the Testomat.io CI profile. No local log to read."
+            },
+            "test_command": {
+              "$value": true,
+              "message": "No test command. Set TEST_COMMAND, e.g. \"npx playwright test\"."
+            }
+          },
+          "when": false,
+          "stages": [
+            {
+              "id": "tests",
+              "title": "Tests",
+              "emoji": "🧪",
+              "when": true,
+              "run": {
+                "marker": "sh",
+                "source": "npx -y @testomatio/reporter run --kind detect --warn \\\n  --filter \"coverage:file=coverage.tests.yml,diff=$BASE_BRANCH\" \\\n  ${REMOTE:+--remote \"$REMOTE\"} ${TEST_COMMAND:+\"$TEST_COMMAND\"}\n"
+              },
+              "continueOn": "fail",
+              "timeout": "30m"
+            },
+            {
+              "id": "failures",
+              "title": "Failures",
+              "emoji": "🐞",
+              "when": true,
+              "session": "triage",
+              "task": "Triage the failures in tests.log without editing files. /debug-fix-failed-flaky-autotests\nFail the run if this change caused a failure.\n",
+              "inputs": [
+                "tests.log"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "scrusted": {
+    "problems": [
+      {
+        "file": "examples/pipelines/regression.yml",
+        "line": 3,
+        "key": "$import../pipeline-host.ts",
+        "severity": "error",
+        "message": "Scrusted-yaml does not import code. Declare `fileExists(path)` under `$functions` without `!`, and pass it to `resolve`."
+      }
+    ]
+  }
+}

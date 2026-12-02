@@ -1,0 +1,21 @@
+{
+  "id": "functions/functions/an-unknown-name-in-the-body-is-a-validation-error-on-the",
+  "test": "test/functions.test.ts: $functions > an unknown name in the body is a validation error on the function",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$functions:\n  bonus(score)!: floor((scor - 10) / 3)\nx!: bonus(1)\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "$functions.bonus(score)!",
+      "severity": "error",
+      "message": "unknown name \"scor\"; for text, remove the \"!\""
+    }
+  ]
+}

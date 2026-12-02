@@ -1,0 +1,36 @@
+{
+  "id": "edge/markers/a-marked-value-may-be-a-map-or-a-list-handed-over-as-data",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/edge.test.ts: markers > a marked value may be a map or a list, handed over as data",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a!keep: { x: 1 }\nb!keep: [1, 2]\nc!keep: 7\n"
+  },
+  "markers": [
+    "keep"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "a": {
+      "marker": "keep",
+      "source": {
+        "x": 1
+      }
+    },
+    "b": {
+      "marker": "keep",
+      "source": [
+        1,
+        2
+      ]
+    },
+    "c": {
+      "marker": "keep",
+      "source": 7
+    }
+  }
+}

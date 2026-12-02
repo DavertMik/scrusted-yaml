@@ -1,0 +1,25 @@
+{
+  "id": "edge/cycles/a-key-that-reads-itself",
+  "test": "test/edge.test.ts: cycles > a key that reads itself",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a!: a + 1\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "a!",
+      "severity": "error",
+      "message": "reads itself, directly or through other keys"
+    }
+  ]
+}

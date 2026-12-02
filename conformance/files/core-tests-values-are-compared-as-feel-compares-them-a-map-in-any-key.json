@@ -1,0 +1,34 @@
+{
+  "id": "core/tests/values-are-compared-as-feel-compares-them-a-map-in-any-key",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/core.test.ts: $tests > values are compared as FEEL compares them: a map in any key order, a number is not its text",
+  "file": "(text)",
+  "files": {
+    "(text)": "m:\n  a: 1\n  b: [1, 2]\nn: 1\n$tests:\n  - expect: { m: { b: [1, 2], a: 1 }, n: \"1\" }\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "m": {
+      "a": 1,
+      "b": [
+        1,
+        2
+      ]
+    },
+    "n": 1
+  },
+  "tests": [
+    {
+      "about": "test 1",
+      "passed": false,
+      "failures": [
+        "n: expected \"1\", got 1"
+      ]
+    }
+  ]
+}

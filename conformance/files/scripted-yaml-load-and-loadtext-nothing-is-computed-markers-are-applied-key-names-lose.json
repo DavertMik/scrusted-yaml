@@ -1,0 +1,26 @@
+{
+  "id": "scripted-yaml/load-and-loadtext/nothing-is-computed-markers-are-applied-key-names-lose",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/scripted-yaml.test.ts: load and loadText > nothing is computed; markers are applied; key names lose their marker",
+  "file": "demo.yml",
+  "files": {
+    "demo.yml": "\nname: demo\n$vars:\n  URL: { optional: true }\nready!: vars.URL != null\ntask: Open {{ vars.URL }} now\nrun!sh: echo \"${HOME}\" {{ not ours }}\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "name": "demo",
+    "ready": false,
+    "task": "Open  now",
+    "run": {
+      "marker": "sh",
+      "source": "echo \"${HOME}\" {{ not ours }}"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "lazy/if-branch-not-taken",
+  "why": "SPEC 2.3 row \"A reference in an if branch not taken\": feelin reads every name first, so scripted-yaml computes account.greeting and fails; Scrusted-yaml computes only the branch taken",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "# A reference in an `if` branch that is not taken (SPEC 2.3, 4.4).\n$vars:\n  user: { optional: true }\nsigned_in!: vars.user != null\naccount:\n  $if!: signed_in\n  greeting!: '\"Welcome back, \" + vars.user.name'\ntitle!: if signed_in then account.greeting else \"Welcome\"\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "scriptedYaml": {
+    "problems": [],
+    "results": [
+      {
+        "vars": {},
+        "resolveError": [
+          {
+            "file": "x.yml",
+            "line": 7,
+            "key": "account.greeting!",
+            "severity": "error",
+            "message": "Can't add 'null' to '\"Welcome back, \"'"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "user": {
+            "name": "Ada"
+          }
+        },
+        "result": {
+          "signed_in": true,
+          "account": {
+            "greeting": "Welcome back, Ada"
+          },
+          "title": "Welcome back, Ada"
+        }
+      }
+    ]
+  },
+  "scrusted": {
+    "results": [
+      {
+        "vars": {},
+        "result": {
+          "signed_in": false,
+          "title": "Welcome"
+        }
+      },
+      {
+        "vars": {
+          "user": {
+            "name": "Ada"
+          }
+        },
+        "result": {
+          "signed_in": true,
+          "account": {
+            "greeting": "Welcome back, Ada"
+          },
+          "title": "Welcome back, Ada"
+        }
+      }
+    ]
+  }
+}

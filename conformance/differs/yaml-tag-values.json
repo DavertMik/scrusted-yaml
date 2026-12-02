@@ -1,0 +1,71 @@
+{
+  "id": "yaml/tag-values",
+  "why": "SPEC 2.3 row \"A value that starts with !x (a YAML tag)\"; SPEC 4.12",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "note: !x hello\nflag: !important\nn!: !x 1 + 1\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "scriptedYaml": {
+    "problems": [
+      {
+        "file": "x.yml",
+        "line": 1,
+        "key": "",
+        "severity": "warning",
+        "message": "Unresolved tag: !x"
+      },
+      {
+        "file": "x.yml",
+        "line": 2,
+        "key": "",
+        "severity": "warning",
+        "message": "Unresolved tag: !important"
+      },
+      {
+        "file": "x.yml",
+        "line": 3,
+        "key": "",
+        "severity": "warning",
+        "message": "Unresolved tag: !x"
+      }
+    ],
+    "results": [
+      {
+        "vars": {},
+        "result": {
+          "note": "hello",
+          "flag": "",
+          "n": 2
+        }
+      }
+    ]
+  },
+  "scrusted": {
+    "problems": [
+      {
+        "file": "x.yml",
+        "line": 1,
+        "key": "",
+        "severity": "error",
+        "message": "a YAML tag (`!x`) is not allowed: put the value in quotes"
+      },
+      {
+        "file": "x.yml",
+        "line": 2,
+        "key": "",
+        "severity": "error",
+        "message": "a YAML tag (`!x`) is not allowed: put the value in quotes"
+      },
+      {
+        "file": "x.yml",
+        "line": 3,
+        "key": "",
+        "severity": "error",
+        "message": "a YAML tag (`!x`) is not allowed: put the value in quotes"
+      }
+    ]
+  }
+}

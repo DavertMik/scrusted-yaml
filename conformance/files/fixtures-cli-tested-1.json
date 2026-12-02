@@ -1,0 +1,38 @@
+{
+  "id": "fixtures/cli/tested/1",
+  "about": "$tests[1]: A big order gets ten percent off",
+  "file": "test/fixtures/cli/tested.yml",
+  "files": {
+    "test/fixtures/cli/tested.yml": "$vars:\n  subtotal: {}\n\ndiscount!: if vars.subtotal >= 200 then vars.subtotal * 0.10 else 0\nto_pay!: vars.subtotal - discount\nship!sh: ./ship.sh\n\n$tests:\n  - { about: A big order gets ten percent off, vars: { subtotal: 240 }, expect: { discount: 24, to_pay: 216 } }\n  - { about: A small order pays in full, vars: { subtotal: 50 }, expect: { discount: 0 } }\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "subtotal": 240
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "discount": 24,
+    "to_pay": 216,
+    "ship": {
+      "marker": "sh",
+      "source": "./ship.sh"
+    }
+  },
+  "tests": [
+    {
+      "about": "A big order gets ten percent off",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "about": "A small order pays in full",
+      "passed": true,
+      "failures": []
+    }
+  ]
+}

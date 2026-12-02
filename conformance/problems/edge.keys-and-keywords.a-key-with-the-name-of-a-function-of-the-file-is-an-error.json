@@ -1,0 +1,25 @@
+{
+  "id": "edge/keys-and-keywords/a-key-with-the-name-of-a-function-of-the-file-is-an-error",
+  "test": "test/edge.test.ts: keys and keywords > a key with the name of a function of the file is an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$functions:\n  double!: function(n) n * 2\ndouble: 4\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 3,
+      "key": "double",
+      "severity": "error",
+      "message": "the key \"double\" has the name of a function of this file; rename one of them"
+    }
+  ]
+}

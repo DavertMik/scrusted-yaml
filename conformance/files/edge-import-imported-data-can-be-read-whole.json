@@ -1,0 +1,32 @@
+{
+  "id": "edge/import/imported-data-can-be-read-whole",
+  "about": "the variables of the test: imported data can be read whole",
+  "test": "test/edge.test.ts: $import > imported data can be read whole",
+  "file": "test/fixtures/edge.yml",
+  "files": {
+    "test/fixtures/edge.yml": "$import:\n  ./settings.yml: settings\nhome!: count(settings.home_countries)\nall!: settings\n",
+    "test/fixtures/settings.yml": "currency: EUR\nvip_after_orders: 10\nhome_countries: [NL, BE, DE]\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "home": 3,
+    "all": {
+      "currency": "EUR",
+      "vip_after_orders": 10,
+      "home_countries": [
+        "NL",
+        "BE",
+        "DE"
+      ]
+    }
+  }
+}

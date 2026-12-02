@@ -1,0 +1,46 @@
+{
+  "id": "edge/the-order-of-problems/problems-come-in-reading-order-whatever-check-found-them",
+  "test": "test/edge.test.ts: the order of problems > problems come in reading order, whatever check found them",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a!: nope\nb!bash: x\nc!: 1 +\nd!: vars.X\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "a!",
+      "severity": "error",
+      "message": "unknown name \"nope\"; for text, remove the \"!\""
+    },
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "b!bash",
+      "severity": "error",
+      "message": "no function is registered for the marker \"bash\""
+    },
+    {
+      "file": "x.yml",
+      "line": 3,
+      "key": "c!",
+      "severity": "error",
+      "message": "not a valid formula (FEEL) at position 4, near \"1 +\""
+    },
+    {
+      "file": "x.yml",
+      "line": 4,
+      "key": "d!",
+      "severity": "warning",
+      "message": "the variable \"X\" is not declared in $vars; it is null unless the application passes it"
+    }
+  ]
+}

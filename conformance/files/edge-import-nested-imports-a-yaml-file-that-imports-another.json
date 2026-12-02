@@ -1,0 +1,25 @@
+{
+  "id": "edge/import/nested-imports-a-yaml-file-that-imports-another",
+  "about": "the variables of the test: nested imports: a YAML file that imports another",
+  "test": "test/edge.test.ts: $import > nested imports: a YAML file that imports another",
+  "file": "test/fixtures/edge.yml",
+  "files": {
+    "test/fixtures/edge.yml": "$import:\n  ./inner.yml: inner\nx!: inner.limit\nname!: inner.label\n",
+    "test/fixtures/inner.yml": "$import:\n  ./settings.yml: settings\nlimit!: settings.vip_after_orders + 1\nlabel: inner\n",
+    "test/fixtures/settings.yml": "currency: EUR\nvip_after_orders: 10\nhome_countries: [NL, BE, DE]\n"
+  },
+  "markers": [
+    "boom",
+    "nothing",
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "x": 11,
+    "name": "inner"
+  }
+}

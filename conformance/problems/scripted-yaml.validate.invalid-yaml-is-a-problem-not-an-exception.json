@@ -1,0 +1,23 @@
+{
+  "id": "scripted-yaml/validate/invalid-yaml-is-a-problem-not-an-exception",
+  "test": "test/scripted-yaml.test.ts: validate > invalid YAML is a problem, not an exception",
+  "file": "bad.yml",
+  "files": {
+    "bad.yml": "a: [1, 2\nb: 3\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "bad.yml",
+      "line": 2,
+      "key": "",
+      "severity": "error",
+      "message": "Flow sequence in block collection must be sufficiently indented and end with a ]"
+    }
+  ]
+}

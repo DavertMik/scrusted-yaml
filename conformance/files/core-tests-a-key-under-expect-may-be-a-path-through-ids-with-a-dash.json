@@ -1,0 +1,41 @@
+{
+  "id": "core/tests/a-key-under-expect-may-be-a-path-through-ids-with-a-dash",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/core.test.ts: $tests > a key under expect may be a path through ids with a dash",
+  "file": "(text)",
+  "files": {
+    "(text)": "$vars:\n  GO: { default: false }\nstages:\n  - id: write-plan\n    when!: vars.GO\n  - id: test-cases\n    when!: not(vars.GO)\n$tests:\n  - vars: { GO: true }\n    expect:\n      stages.write-plan.when: true\n      stages.test-cases.when: false\n      count(stages): 2\n  - expect:\n      stages.write-plan.when: true\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "stages": [
+      {
+        "id": "write-plan",
+        "when": false
+      },
+      {
+        "id": "test-cases",
+        "when": true
+      }
+    ]
+  },
+  "tests": [
+    {
+      "about": "test 1",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "about": "test 2",
+      "passed": false,
+      "failures": [
+        "stages.write-plan.when: expected true, got false"
+      ]
+    }
+  ]
+}

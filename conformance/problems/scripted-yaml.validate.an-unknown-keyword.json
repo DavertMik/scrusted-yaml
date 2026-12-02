@@ -1,0 +1,23 @@
+{
+  "id": "scripted-yaml/validate/an-unknown-keyword",
+  "test": "test/scripted-yaml.test.ts: validate > an unknown $keyword",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$varz:\n  A: {}\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 1,
+      "key": "$varz",
+      "severity": "error",
+      "message": "unknown keyword \"$varz\"; did you mean \"$vars\"?"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "parsers-ui/ui-parser/each-makes-one-card-per-project-and-if-drops-the-archived",
+  "about": "the variables of the test: $each makes one card per project, and $if drops the archived one",
+  "test": "test/parsers/ui/ui.test.ts: ui parser > $each makes one card per project, and $if drops the archived one",
+  "file": "test/parsers/ui/fixtures/dashboard.yml",
+  "files": {
+    "test/parsers/ui/fixtures/dashboard.yml": "# A page made of components. Conditions switch parts on and off; \"!action\" names a handler of the application.\n\n$vars:\n  user:     { optional: true, about: The signed-in user. }\n  projects: { default: [] }\n  theme:    { default: light }\n\n$schema:\n  required: [title, components*:Component]\n  optional: [signed_in, is_admin, failing]\n  Component:\n    required: [type:Kind]\n    optional: [text, click, badge, style, hint, children*:Component]\n  Kind: [heading, button, card, panel, text]\n\nsigned_in!: vars.user != null\nis_admin!: signed_in and vars.user.role = \"admin\"\nfailing!: count(vars.projects[failed > 0])\n\ntitle: Dashboard\n\ncomponents:\n  - type: heading\n    text: Welcome back, {{ vars.user.name }}\n    $if!: signed_in\n\n  - type: button\n    text: Sign in\n    click!action: auth.signIn\n    $unless!: signed_in\n\n  - type: text\n    text: \"{{ failing }} of {{ count(vars.projects) }} projects are failing\"\n    style: plain\n    $if!: signed_in\n    $when:\n      - $if!: failing > 0\n        style: warning\n      - $if!: failing > 2\n        style: danger\n        hint: Stop the line.\n\n  - $each!: vars.projects\n    $as: project\n    type: card\n    text: \"{{ project.name }}\"\n    badge!: if project.failed > 0 then string(project.failed) + \" failing\" else \"ok\"\n    click!action: projects.open\n    $if!: signed_in and project.archived = false\n\n  - type: panel\n    text: Settings\n    $if!: signed_in\n    children:\n      - type: button\n        text: Theme is {{ vars.theme }}\n        click!action: settings.toggleTheme\n      - type: button\n        text: Invite people\n        click!action: members.invite\n        $if!: is_admin\n      - type: text\n        $when:\n          - $if!: is_admin\n            text: You manage this workspace.\n          - $else:\n            text: Ask an admin to invite people.\n"
+  },
+  "markers": [
+    "action"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "user": {
+      "name": "Ann",
+      "role": "member"
+    },
+    "projects": [
+      {
+        "name": "Shop",
+        "failed": 0,
+        "archived": false
+      },
+      {
+        "name": "Blog",
+        "failed": 2,
+        "archived": false
+      },
+      {
+        "name": "Old",
+        "failed": 9,
+        "archived": true
+      }
+    ]
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "signed_in": true,
+    "is_admin": false,
+    "failing": 2,
+    "title": "Dashboard",
+    "components": [
+      {
+        "type": "heading",
+        "text": "Welcome back, Ann"
+      },
+      {
+        "type": "text",
+        "text": "2 of 3 projects are failing",
+        "style": "warning"
+      },
+      {
+        "type": "card",
+        "text": "Shop",
+        "badge": "ok",
+        "click": {
+          "marker": "action",
+          "source": "projects.open"
+        }
+      },
+      {
+        "type": "card",
+        "text": "Blog",
+        "badge": "2 failing",
+        "click": {
+          "marker": "action",
+          "source": "projects.open"
+        }
+      },
+      {
+        "type": "panel",
+        "text": "Settings",
+        "children": [
+          {
+            "type": "button",
+            "text": "Theme is light",
+            "click": {
+              "marker": "action",
+              "source": "settings.toggleTheme"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Ask an admin to invite people."
+          }
+        ]
+      }
+    ]
+  }
+}

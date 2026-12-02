@@ -1,0 +1,28 @@
+{
+  "id": "edge/markers/the-marker-function-gets-the-value-and-nothing-else",
+  "about": "no variables (the test only validates or loads)",
+  "test": "test/edge.test.ts: markers > the marker function gets the value and nothing else",
+  "file": "p.yml",
+  "files": {
+    "p.yml": "stages:\n  - id: a\n    run!sh: ls\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "stages": [
+      {
+        "id": "a",
+        "run": {
+          "marker": "sh",
+          "source": "ls"
+        }
+      }
+    ]
+  }
+}

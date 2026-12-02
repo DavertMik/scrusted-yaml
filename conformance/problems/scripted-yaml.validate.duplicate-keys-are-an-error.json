@@ -1,0 +1,23 @@
+{
+  "id": "scripted-yaml/validate/duplicate-keys-are-an-error",
+  "test": "test/scripted-yaml.test.ts: validate > duplicate keys are an error",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a: 1\na: 2\n"
+  },
+  "markers": [
+    "sh"
+  ],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "",
+      "severity": "error",
+      "message": "Map keys must be unique"
+    }
+  ]
+}
