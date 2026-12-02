@@ -106,6 +106,11 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .gut::after{content:"";position:absolute;left:50%;top:44px;width:4px;height:36px;margin-left:-2px;border-radius:2px;background:var(--muted);opacity:.55}
 .gut:hover::before,.gut.drag::before,.gut:focus-visible::before{background:var(--red)}
 body.resizing{cursor:col-resize;user-select:none}
+.cmp .pane{cursor:pointer;transition:filter .2s,opacity .2s,border-color .2s}
+.cmp .pane:not(.sel){filter:grayscale(1) brightness(.8);opacity:.5}
+.cmp .pane:not(.sel):hover{opacity:.75}
+.cmp .pane.sel{cursor:auto;border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.cmp .pane:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .pane{display:flex;flex-direction:column;background:var(--code-bg);border-radius:14px;overflow:hidden;border:1px solid var(--code-edge)}
 .pane header{display:flex;align-items:baseline;gap:10px;padding:10px 10px 10px 18px;border-bottom:1px solid var(--code-edge);color:var(--code-ink)}
 .pane header .lbl{font:700 15px Figtree,sans-serif;white-space:nowrap}
@@ -146,7 +151,7 @@ body.lock{overflow:hidden}
 @media(max-width:1100px){.hero,.why,.reload{grid-template-columns:minmax(0,1fr)}.tools .ghost{display:none}}
 @media(max-width:900px){.cmp{grid-template-columns:minmax(0,1fr);gap:12px}.gut{display:none}.sm,.two{grid-template-columns:minmax(0,1fr)}.scroll{display:none}}
 @media(max-width:600px){body{font-size:16px}.steps{gap:3px}.step{font-size:12px;padding:8px 2px}.step small{display:none}table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);color:var(--muted);flex:none}}
-@media(prefers-reduced-motion:reduce){.step,.gut::before,.seam summary::before{transition:none}}
+@media(prefers-reduced-motion:reduce){.cmp .pane,.step,.gut::before,.seam summary::before{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -968,11 +973,11 @@ fn shared_props(request: &Request) -> laravel::Result<Navigation> {
 ];
 
 const NAV={'rate-limits':'Rate limits',throttling:'Throttling',validation:'Validation',notifications:'Notifications',authorization:'Authorization',workflows:'Workflows','order-states':'Order states',pricing:'Pricing',navigation:'Navigation UI'};
-const COLS=[['rust','Rust today'],['yaml','Rules'],['after','Rust with Scrusted-yaml']];
+const COLS=[['rust','Rust today'],['yaml','Rules'],['after','Rules applied in Rust with Scrusted-yaml']];
 document.getElementById('toc').innerHTML='<a href="#reload">Live reload</a>'+cases.map(c=>'<a href="#'+c.id+'">'+NAV[c.id]+'</a>').join('')+'<a href="#guarantees">Guarantees</a>';
 const pane=(c,k,label)=>{
   const file=k==='yaml'?(c.yaml.match(/^# (\S+)/)||[,''])[1]:'';
-  return '<div class="pane" data-col="'+k+'"><header><span class="lbl">'+label+'</span>'+(file?'<span class="file">'+esc(file)+'</span>':'')+'<button data-copy="'+c.id+'" data-k="'+k+'">Copy</button></header><pre>'+lines(hl(k==='yaml'?'yaml':'rust',c[k]))+'</pre></div>';
+  return '<div class="pane'+(k==='yaml'?' sel':'')+'" data-col="'+k+'" tabindex="0" aria-current="'+(k==='yaml')+'"><header><span class="lbl">'+label+'</span>'+(file?'<span class="file">'+esc(file)+'</span>':'')+'<button data-copy="'+c.id+'" data-k="'+k+'">Copy</button></header><pre>'+lines(hl(k==='yaml'?'yaml':'rust',c[k]))+'</pre></div>';
 };
 const gut=i=>'<div class="gut" data-g="'+i+'" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize columns '+(i+1)+' and '+(i+2)+'" title="Drag to resize. Double-click for equal columns."></div>';
 document.getElementById('cases').innerHTML=cases.map((c,i)=>`
@@ -1018,6 +1023,9 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();shift(+g.dataset.g,e.key==='ArrowLeft'?-step:step,widthsOf(g))}
   if(e.key==='Home'||e.key==='Enter'){e.preventDefault();W=[1,1,1];applyW()}
 });
+function selectPane(p){const cmp=p.parentElement;cmp.querySelectorAll(':scope>.pane').forEach(x=>{const on=x===p;x.classList.toggle('sel',on);x.setAttribute('aria-current',on)})}
+document.addEventListener('click',e=>{const p=e.target.closest('.cmp>.pane');if(p&&!p.classList.contains('sel'))selectPane(p)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.cmp>.pane')){e.preventDefault();selectPane(e.target)}});
 document.getElementById('cols-reset').onclick=()=>{W=[1,1,1];applyW()};
 let size=store.get('sy-code',15);
 function applySize(){size=Math.min(24,Math.max(12,size));rootStyle.setProperty('--code',size+'px');document.getElementById('fs-v').textContent=size;store.set('sy-code',size)}
