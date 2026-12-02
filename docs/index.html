@@ -409,66 +409,6 @@ async fn api_limits(request: Request, next: Next) -> Response {
     throttle.handle(request, next).await
 }`},
 
-{id:'throttling',title:'Throttling sign-in and one-time codes',
-seam:'The code-level limiter: <code>rate_limit::attempt(&amp;key, Limit::per_minute(n)).await??</code>, with <code>check</code> and <code>hit</code> for failed attempts only.',
-live:'Attempts per minute for each action, when to ask for a captcha, when to lock the account, and the message shown.',
-rust:R`async fn sign_in(request: Request, form: Valid<SignIn>) -> laravel::Result<Response> {
-    let key = format!("login:{}", form.email);
-    let failures = Failures::today(&form.email).await?;
-
-    if failures >= 20 {
-        return Err(Error::locked("Too many failed attempts today. Reset your password to sign in."));
-    }
-    if failures >= 5 && !form.captcha_passed() {
-        return Ok(Response::needs_captcha());
-    }
-    rate_limit::attempt(&key, Limit::per_minute(5)).await??;
-    // ... check the password
-}`,
-yaml:R`# rules/attempts.yml
-$vars:
-  action: { about: "login, otp or password_reset" }
-  failures_today: { type: number, about: Failed attempts of this account today. }
-
-actions:
-  login:
-    per_minute: 5
-  otp:
-    per_minute: 3
-  password_reset:
-    per_minute: 2
-
-limit!: get value(actions, vars.action)
-per_minute!: limit.per_minute
-captcha!: vars.failures_today >= 5
-locked!: vars.failures_today >= 20
-message!: |
-  if locked
-  then "Too many failed attempts today. Reset your password to sign in."
-  else "Too many attempts. Try again in a minute."`,
-after:R`#[derive(Deserialize)]
-struct Attempts { per_minute: u32, captcha: bool, locked: bool, message: String }
-
-async fn sign_in(request: Request, form: Valid<SignIn>) -> laravel::Result<Response> {
-    let key = format!("login:{}", form.email);
-    // I/O stays in Rust: the count is fetched first and passed in
-    let failures = Failures::today(&form.email).await?;
-
-    let rules: Attempts = SCRUSTED.resolve_as("attempts.yml", &vars! {
-        action: "login",
-        failures_today: failures,
-    }, &ResolveOptions::default())?;
-
-    if rules.locked {
-        return Err(Error::locked(&rules.message));
-    }
-    if rules.captcha && !form.captcha_passed() {
-        return Ok(Response::needs_captcha());
-    }
-    rate_limit::attempt(&key, Limit::per_minute(rules.per_minute)).await??;
-    // ... check the password
-}`},
-
 {id:'validation',title:'Validation rules that depend on plan and tenant',
 seam:'The struct and <code>#[validate]</code> keep types and fixed checks. <code>ValidatesRequest::rules</code> adds the rules from YAML with <code>rules.field(name, [...])</code>. <code>unique</code> and <code>exists</code> stay in Rust: they query the database.',
 live:'Which fields are required for which plan, limits per tenant tier, formats per country. The same file can draw the form on the client.',
@@ -637,15 +577,22 @@ impl PostPolicy {
             Access::deny("An editor publishes a post once it is in review.")
         }
     }
+
+    pub fn delete(user: &User, _post: &Post) -> Access {
+        if user.role == Role::Admin {
+            Access::allow()
+        } else {
+            Access::deny("Only admins delete posts.")
+        }
+    }
 }`,
 yaml:R`# rules/policies/posts.yml
 $vars:
-  user: { optional: true, about: The signed-in user; null for a guest. }
+  user: { about: The signed-in user. }
   post: { about: The post. }
 
-signed_in!: vars.user != null
-is_owner!: signed_in and vars.user.id = vars.post.user_id
-is_editor!: signed_in and vars.user.role in ["editor", "admin"]
+is_owner!: vars.user.id = vars.post.user_id
+is_editor!: vars.user.role in ["editor", "admin"]
 
 abilities:
   update:
@@ -655,7 +602,7 @@ abilities:
     $value!: is_editor and vars.post.status = "review"
     message: An editor publishes a post once it is in review.
   delete:
-    $value!: signed_in and vars.user.role = "admin"
+    $value!: vars.user.role = "admin"
     message: Only admins delete posts.`,
 after:R`#[derive(Deserialize)]
 struct Ability {
@@ -694,6 +641,9 @@ impl OnboardUser {
     async fn handle(self, run: &Run) -> laravel::Result<()> {
         run.step("send welcome email", self.send_welcome_email()).await?;
 
+        if self.plan == Plan::Enterprise {
+            run.step("assign manager", self.assign_manager()).await?;
+        }
         let days = if self.plan == Plan::Trial { 2 } else { 5 };
         run.sleep(days.days()).await?;
 
@@ -977,7 +927,7 @@ fn shared_props(request: &Request) -> laravel::Result<Navigation> {
 // at /admin/users an admin gets breadcrumbs: Admin › Users`}
 ];
 
-const NAV={'rate-limits':'Rate limits',throttling:'Throttling',validation:'Validation',notifications:'Notifications',authorization:'Authorization',workflows:'Workflows','order-states':'Order states',pricing:'Pricing',navigation:'Navigation UI'};
+const NAV={'rate-limits':'Rate limits',validation:'Validation',notifications:'Notifications',authorization:'Authorization',workflows:'Workflows','order-states':'Order states',pricing:'Pricing',navigation:'Navigation UI'};
 const COLS=[['rust','Rust today'],['yaml','Rules'],['after','Rules applied in Rust with Scrusted-yaml']];
 document.getElementById('toc').innerHTML='<a href="#laravel">Laravel</a>'+cases.map(c=>'<a href="#'+c.id+'">'+NAV[c.id]+'</a>').join('')+'<a href="#guarantees">Guarantees</a>';
 const pane=(c,k,label)=>{
