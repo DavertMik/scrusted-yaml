@@ -87,7 +87,7 @@ plans:
   enterprise:
     per_minute: 3000
 
-per_minute!: get value(plans, vars.plan).per_minute
+per_minute!: dig(plans, vars.plan).per_minute
 ```
 
 The middleware reads the version being served now:
@@ -281,10 +281,10 @@ routes:
   search:
     share: 2
 
-limit!: get value(plans, vars.plan)
+limit!: dig(plans, vars.plan)
 route_rule!: |
   if vars.route = null then null
-  else get value(routes, vars.route)
+  else dig(routes, vars.route)
 
 per_minute!: |
   if route_rule = null then limit.per_minute
@@ -508,7 +508,7 @@ pays 225, and is offered Express. Numbers are decimals: money adds up exactly.
 Built on the bundled template `scripted-yaml/state-machine`. Each state lists the
 events it takes and where they lead; a guard is a formula that gives the next state,
 or null while the event is not allowed. `on` names the job to dispatch on entering a
-state, and `$any` the one for every move. The jobs come from functions the file
+state, and `_` the one for every move. The jobs come from functions the file
 declares and the application passes, so `validate` refuses a name nobody declared.
 
 ```yaml
@@ -541,11 +541,11 @@ states:
   cancelled:
   refunded:
 
-# The job to dispatch on entering a state; `$any` on every move.
+# The job to dispatch on entering a state; `_` on every move.
 on:
   paid!: SendReceipt(vars.order)
   refunded!: RefundPayment(vars.order)
-  $any!: WriteAudit(vars.order, vars.event)
+  _!: WriteAudit(vars.order, vars.event)
 ```
 
 ```rust,ignore
@@ -674,7 +674,7 @@ actions:
   password_reset:
     per_minute: 2
 
-per_minute!: get value(actions, vars.action).per_minute
+per_minute!: dig(actions, vars.action).per_minute
 captcha!: vars.failures_today >= 5
 locked!: vars.failures_today >= 20
 message!: |
@@ -855,7 +855,8 @@ item of a list by its `id`: `stages.explore.when`.
 The built-in functions are FEEL's (`string join`, `starts with`, `substring`,
 `round half up`, `date and time`, …) and ten one-word text functions:
 `trim`, `lowercase`, `uppercase`, `capitalize`, `slug`, `snakecase`,
-`kebabcase`, `camelcase`, `pascalcase`, `titlecase`.
+`kebabcase`, `camelcase`, `pascalcase`, `titlecase`; and `dig(map, key)`, the
+one-word `get value(map, key)` for a key known only at run time.
 
 The validator refuses forms that would silently give a wrong answer, and says
 how to write them:

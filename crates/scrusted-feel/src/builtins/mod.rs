@@ -22,6 +22,14 @@ pub use case::{camel_case, capital_case, kebab_case, pascal_case, slug, snake_ca
 pub const TEXT_FUNCTIONS: &[&str] =
     &["trim", "lowercase", "uppercase", "capitalize", "slug", "snakecase", "kebabcase", "camelcase", "pascalcase", "titlecase"];
 
+/// The one-word map functions scripted-yaml adds: `dig(map, key)` is `get value(map, key)`.
+pub const MAP_FUNCTIONS: &[&str] = &["dig"];
+
+/// True for a function scripted-yaml adds to FEEL's: a one-word text or map function.
+pub fn is_own(name: &str) -> bool {
+    TEXT_FUNCTIONS.contains(&name) || MAP_FUNCTIONS.contains(&name)
+}
+
 /// Every built-in function with its parameter names (for named arguments).
 pub const BUILTINS: &[(&str, &[&str])] = &[
     ("trim", &["text"]),
@@ -34,6 +42,7 @@ pub const BUILTINS: &[(&str, &[&str])] = &[
     ("camelcase", &["text"]),
     ("pascalcase", &["text"]),
     ("titlecase", &["text"]),
+    ("dig", &["map", "key"]),
     ("number", &["from", "grouping separator", "decimal separator"]),
     ("string", &["from"]),
     ("date", &["year", "month", "day", "from"]),
@@ -699,7 +708,7 @@ fn dispatch(a: &Args<'_, '_>, locals: &mut Locals) -> EvalResult {
             Ok(Value::Bool(if a.name == "odd" { r == Decimal::ONE } else { r.is_zero() }))
         }
         // ── maps ──
-        "get value" => {
+        "get value" | "dig" => {
             let Some(Value::Map(m)) = a.one(0) else { return a.wrong() };
             match a.one(1) {
                 Some(Value::String(k)) => Ok(m.get(&*k).cloned().unwrap_or(Value::Null)),

@@ -27,8 +27,8 @@ states:
   cancelled:
   refunded:
 
-# The job to dispatch on entering a state; `$any` on every move.
+# The job to dispatch on entering a state; `_` on every move.
 on:
   paid!: SendReceipt(vars.order)
   refunded!: RefundPayment(vars.order)
-  $any!: WriteAudit(vars.order, vars.event)
+  _!: WriteAudit(vars.order, vars.event)
