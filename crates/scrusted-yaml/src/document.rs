@@ -1,8 +1,8 @@
 //! A loaded file: its data with formulas kept as formulas, and the way to compute them (SPEC 5.4).
 
 use indexmap::IndexMap;
+use rustc_hash::FxHashMap as HashMap;
 use scrusted_feel::{EvalOptions, Map, Value};
-use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
 
 use crate::checker::Checked;
@@ -203,7 +203,7 @@ impl Document {
         markers: Markers,
         problems: &mut Problems,
     ) -> Document {
-        let mut marked = HashMap::new();
+        let mut marked = HashMap::default();
         let mut marked_order = Vec::new();
         {
             let scope = Scope { model: &model, shapes: &checked.shapes };

@@ -9,6 +9,7 @@
 //! assert_eq!(value, Value::from(12));
 //! ```
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 
 pub mod ast;
 pub mod builtins;

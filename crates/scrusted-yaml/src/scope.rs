@@ -1,7 +1,7 @@
 //! What a name in a formula stands for at a place in the file (SPEC 4.3).
 
+use rustc_hash::FxHashMap as HashMap;
 use scrusted_feel::{Formula, Reference, Template, builtins};
-use std::collections::HashMap;
 use std::sync::Arc;
 
 use crate::node::{EntryId, KeyKind, NodeId, Tree};
@@ -105,9 +105,8 @@ impl Scope<'_> {
     /// What `r` means when it is read at `reader`.
     pub fn resolve(&self, reader: NodeId, r: &Reference) -> Target {
         let tree = self.tree();
-        let mut chain = vec![reader];
-        chain.extend(tree.ancestors(reader));
-        for &node in &chain {
+        let chain = std::iter::successors(Some(reader), |n| tree.node(*n).parent);
+        for node in chain.clone() {
             if tree.is_map(node)
                 && let Some(each) = tree.get(node, "$each")
                 && tree.node(reader).entry != Some(each)
@@ -127,7 +126,7 @@ impl Scope<'_> {
         if &*r.head == "vars" {
             return Target::Vars;
         }
-        let replaced = chain.iter().find_map(|n| tree.node(*n).entry.and_then(|e| tree.entry(e).base));
+        let replaced = chain.clone().find_map(|n| tree.node(n).entry.and_then(|e| tree.entry(e).base));
         if &*r.head == "base"
             && let Some(b) = replaced
         {

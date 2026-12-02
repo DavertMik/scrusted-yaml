@@ -11,6 +11,7 @@
 //! assert_eq!(value.as_map().unwrap()["per_minute"], scrusted_feel::Value::from(600));
 //! ```
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 
 pub mod api;
 pub mod checker;
@@ -28,6 +29,7 @@ pub mod resolution;
 pub mod schema;
 pub mod scope;
 pub mod source;
+pub mod types;
 pub mod yaml_out;
 
 use indexmap::IndexMap;

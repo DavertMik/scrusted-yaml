@@ -1,7 +1,8 @@
 # Scrusted-yaml
 
-Status: specification for a Rust rewrite of scripted-yaml. Nothing in this
-document is built. It is written to start a new repository from.
+Status: specification for a Rust rewrite of scripted-yaml, built in this
+repository (`crates/`). Where the implementation settles something this text
+left open, it is listed under "Implementation notes" at the end.
 
 Scrusted-yaml is a Rust library that validates, loads and resolves
 **scripted-yaml files**: YAML that carries small pieces of logic in marked keys
@@ -1014,3 +1015,78 @@ One experienced Rust developer: about 11–15 weeks to milestone 7.
    built here until they are.
 6. **Template prefix.** Keep `scripted-yaml/` only, or also accept
    `scrusted-yaml/`? Keeping one prefix keeps files portable.
+
+## Implementation notes
+
+Where this document is silent, the implementation does what scripted-yaml does (its `src/`);
+where it looked wrong, the closest reading was taken. Each choice is listed here.
+
+**Conformance (11).**
+
+- The suite is JSON, not YAML: `conformance/README.md` gives the format ("tagged JSON": dates,
+  times, durations and ranges as `{"$type": …}`). JSON is YAML too, and both libraries read it
+  without a YAML library of their own.
+- Problems are compared by file, line, key and severity, as 11 says. Messages follow
+  scripted-yaml's wording where one exists, but name the formula where 3.8 writes `x`.
+- dsntk's evaluator tests are cases too (`feel/dsntk.json`, 3 300 expressions run through
+  `feelin`). A case passes when Scrusted-yaml agrees with `feelin` or with dsntk. 460 are outside
+  the subset of section 3 (names with spaces, IANA zone names, the eight range functions of 3.6,
+  `range("…")`, unary tests alone, numbers beyond 28 digits, XML Schema regular expressions); they
+  are listed with the reason in `crates/scrusted-feel/tests/dsntk-outside.txt`. dsntk itself is
+  not run as a property-test oracle: it is not a dependency (3.1), and its answers are in the suite.
+- Besides 2.3 and 3.8, `differs/` holds the cases of 3.4 where scripted-yaml reports a warning of
+  `feelin` that 3.4 calls "null, not reported": a missing map key (`{a: 1}.b`, `cart.items.length`,
+  `vars.cart.subtotl`).
+
+**Formulas (3).**
+
+- A name may hold Unicode letters (`ціна`), as in scripted-yaml; 3.2 says ASCII. A name never holds
+  a space, as 3.2 says.
+- `and` and `or` read both sides, as FEEL defines them and `feelin` does. Only `if` is lazy (2.3),
+  and `for`, `some`, `every` stop where their result is known.
+- `if` takes any value but `false` and `null` as true, as `feelin` does (3.4 only fixes null).
+- A field of text, a number or a boolean (`"abc".length`) is an error at resolve, as scripted-yaml
+  reports it; a field of null or of a map without the key is null (3.4).
+- Iterating over a value that is not a list or a range gives null, as `feelin` does.
+- Text with `{{ }}` renders a list or a map as JSON and a date, time or duration as its text in
+  double quotes, as `feelers` does (`JSON.stringify`).
+- Built-ins follow `feelin` where 3.6 is silent: a call with more arguments than the function takes
+  is null; `append(list)` alone adds a null; `list contains` and `index of` compare lists and maps by
+  value (`feelin` by identity); `median` sorts as numbers (`feelin` sorts as text); `sort` is a
+  stable merge sort with the comparison `feelin` uses.
+- Durations multiply and divide by numbers (`P10D / 2`), as the FEEL standard and dsntk do.
+- The parameter names of the FEEL standard are accepted besides `feelin`'s for `before`, `after`,
+  `includes`, `sublist` and `list contains` (`before(point1: 1, point2: 2)`).
+- `a ? b : c` is refused at the `?` (lexer); its message is 3.8's.
+
+**Files (4).**
+
+- The schema's problems are placed on the map's own line (its first key), as scripted-yaml places
+  them; problems of a formula are placed on the key that holds it.
+- A marked value read by a formula: a number 1 or 0 reads as true or false, as its text "1" and
+  "0" do in scripted-yaml (`toString()`); any other number reads as its text.
+- A computed marker's function gets, at load, the value as written; scripted-yaml passes its
+  `Text` and `Formula` objects, which have no counterpart in Rust. At resolve it gets the computed
+  value, as in scripted-yaml.
+- "Did you mean" (4.3) suggests a name at Damerau-Levenshtein distance up to a third of its length,
+  at least 1 and at most 2, as scripted-yaml's limit, capped by 4.3.
+- A rule of a schema that calls a one-word text function hands the function in place of a field of
+  the same name, as scripted-yaml hands it to `feelin` (the clash is a validation error anyway).
+
+**API (5, 6).**
+
+- `Document::resolve` takes `&Vars` or `&Map`; `vars!` builds `Vars`. Values go in through a serde
+  `Serializer` of this crate: `rust_decimal` and `chrono` values arrive as the text their own
+  `Serialize` gives (a `Decimal` as text, a date as `"2026-11-25"`). Use `Value::from` or
+  `#[serde(with = "rust_decimal::serde::float")]` for numbers.
+- A host function passed to `resolve` that the file does not declare is an error (5.8).
+- The shape gate (6.2) reads the fields of `T` with `serde-reflection`; a field is required when `T`
+  does not deserialize without it, which also covers `#[serde(default)]`. A type that cannot be
+  traced (one whose `Deserialize` uses `deserialize_any`, such as `Decimal`) skips the static check;
+  the `$tests` and samples of the gate still apply.
+- A live set is every `.yml` and `.yaml` file `Files::list` gives. Every change loads the whole set
+  again (gate 4 for every dependent, without a dependency graph). A rollback pins the file's
+  previous good text until the file changes in the source.
+- `scrusted-yaml types` writes untyped fields as `scrusted_yaml::Value` (a `key!` field computes any
+  value), `x*` fields as `Many<T>` (a list or a map by name) and `x+` fields as `OneOrMany<T>`.
+- The crates are not published to crates.io from this repository yet (milestone 7).

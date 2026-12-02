@@ -117,9 +117,14 @@ pub const BUILTINS: &[(&str, &[&str])] = &[
 pub const UNIMPLEMENTED: &[&str] =
     &["overlaps before", "overlaps after", "finishes", "finished by", "during", "starts", "started by", "coincides"];
 
+fn table() -> &'static rustc_hash::FxHashMap<&'static str, &'static [&'static str]> {
+    static TABLE: std::sync::OnceLock<rustc_hash::FxHashMap<&'static str, &'static [&'static str]>> = std::sync::OnceLock::new();
+    TABLE.get_or_init(|| BUILTINS.iter().copied().collect())
+}
+
 /// True when a name is a built-in function.
 pub fn is_builtin(name: &str) -> bool {
-    BUILTINS.iter().any(|(n, _)| *n == name)
+    table().contains_key(name)
 }
 
 /// True for the range functions that are named by FEEL but not built in.
@@ -129,7 +134,7 @@ pub fn is_unimplemented(name: &str) -> bool {
 
 /// The static name of a built-in.
 pub fn canonical(name: &str) -> &'static str {
-    BUILTINS.iter().find(|(n, _)| *n == name).map(|(n, _)| *n).unwrap_or("")
+    table().get_key_value(name).map(|(n, _)| *n).unwrap_or("")
 }
 
 struct Args<'e, 'a> {
@@ -233,7 +238,7 @@ fn feel_slice(len: usize, start: Decimal, length: Option<Decimal>) -> (usize, us
 
 /// Calls a built-in.
 pub(crate) fn call(ev: &Evaluator<'_>, name: &'static str, args: CallArgs, locals: &mut Locals) -> EvalResult {
-    let params = BUILTINS.iter().find(|(n, _)| *n == name).map(|(_, p)| *p).unwrap_or(&[]);
+    let params = table().get(name).copied().unwrap_or(&[]);
     let values: Vec<Option<Value>> = match args {
         CallArgs::Positional(list) => list.into_iter().map(Some).collect(),
         CallArgs::Named(named) => {
@@ -1016,8 +1021,28 @@ fn date_time_fn(a: &Args<'_, '_>) -> EvalResult {
     }
 }
 
-/// Builds a regular expression with JavaScript's flags `s`, `m`, `i`.
-pub fn regex_of(pattern: &str, flags: &str) -> Result<regex::Regex, String> {
+thread_local! {
+    static PATTERNS: std::cell::RefCell<rustc_hash::FxHashMap<(String, String), Arc<regex::Regex>>> = std::cell::RefCell::new(Default::default());
+}
+
+/// Builds a regular expression with JavaScript's flags `s`, `m`, `i`; compiled once per thread.
+pub fn regex_of(pattern: &str, flags: &str) -> Result<Arc<regex::Regex>, String> {
+    let key = (pattern.to_string(), flags.to_string());
+    if let Some(re) = PATTERNS.with(|p| p.borrow().get(&key).cloned()) {
+        return Ok(re);
+    }
+    let re = Arc::new(compile_regex(pattern, flags)?);
+    PATTERNS.with(|p| {
+        let mut p = p.borrow_mut();
+        if p.len() > 256 {
+            p.clear();
+        }
+        p.insert(key, re.clone());
+    });
+    Ok(re)
+}
+
+fn compile_regex(pattern: &str, flags: &str) -> Result<regex::Regex, String> {
     let mut prefix = String::new();
     for f in flags.chars() {
         match f {

@@ -2,10 +2,10 @@
 //! read, once (SPEC 4.4).
 
 use indexmap::IndexMap;
+use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 use scrusted_feel::{Budget, Env, EvalError, EvalOptions, EvalResult, Function, Map, Reference, Template, TemplatePart, Value};
 use std::any::Any;
 use std::cell::RefCell;
-use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -19,6 +19,9 @@ pub type Fail = Box<Problem>;
 
 type R<T> = Result<T, Fail>;
 
+/// What a name means at a reader: the reader, the name, whether it is called, whether at the top.
+type TargetKey = (NodeId, Arc<str>, bool, bool);
+
 /// The items of a list as they are in the result, each with the frame it is computed in.
 type Items = Rc<Vec<(NodeId, usize)>>;
 
@@ -31,6 +34,7 @@ struct Frame {
     open: RefCell<HashSet<NodeId>>,
     lists: RefCell<HashMap<NodeId, Items>>,
     maps: RefCell<HashMap<NodeId, Rc<Vec<EntryId>>>>,
+    views: RefCell<HashMap<NodeId, Value>>,
 }
 
 impl Frame {
@@ -43,6 +47,7 @@ impl Frame {
             open: Default::default(),
             lists: Default::default(),
             maps: Default::default(),
+            views: Default::default(),
         }
     }
 }
@@ -64,6 +69,8 @@ pub struct Resolution<'d> {
     documents: RefCell<HashMap<String, Value>>,
     broken: RefCell<Vec<Problem>>,
     check_rules: std::cell::Cell<bool>,
+    data: Rc<Vec<EntryId>>,
+    targets: RefCell<HashMap<TargetKey, Target>>,
 }
 
 fn problem(at: Place, message: impl Into<String>) -> Fail {
@@ -134,6 +141,8 @@ impl<'d> Resolution<'d> {
             documents: Default::default(),
             broken: Default::default(),
             check_rules: std::cell::Cell::new(true),
+            data: Rc::new(doc.model.data()),
+            targets: Default::default(),
         })
     }
 
@@ -249,6 +258,21 @@ impl<'d> Resolution<'d> {
         if self.doc.checked.expressions.contains_key(&node) {
             return self.compute(node, frame);
         }
+        if let NodeKind::Scalar(s) = &tree.node(node).kind {
+            return Ok(s.value.clone());
+        }
+        // a map or a list is built once per resolve (and per `$each!` value)
+        let own = self.frame_for(node, frame);
+        if let Some(v) = self.frame(own).views.borrow().get(&node) {
+            return Ok(v.clone());
+        }
+        let value = self.build_view(node, own)?;
+        self.frame(own).views.borrow_mut().insert(node, value.clone());
+        Ok(value)
+    }
+
+    fn build_view(&self, node: NodeId, frame: usize) -> R<Value> {
+        let tree = self.tree();
         match &tree.node(node).kind {
             NodeKind::Scalar(s) => Ok(s.value.clone()),
             NodeKind::List(_) => {
@@ -438,7 +462,16 @@ impl<'d> Resolution<'d> {
         let tree = self.tree();
         let top = map == self.doc.model.root;
         if tree.get(map, "$when").is_none() {
-            return Ok(Rc::new(if top { self.doc.model.data() } else { tree.entries_of(map).to_vec() }));
+            if top {
+                return Ok(self.data.clone());
+            }
+            let frame = self.frame_for(map, from);
+            if let Some(entries) = self.frame(frame).maps.borrow().get(&map) {
+                return Ok(entries.clone());
+            }
+            let entries = Rc::new(tree.entries_of(map).to_vec());
+            self.frame(frame).maps.borrow_mut().insert(map, entries.clone());
+            return Ok(entries);
         }
         let frame = self.frame_for(map, from);
         if let Some(entries) = self.frame(frame).maps.borrow().get(&map) {
@@ -603,9 +636,19 @@ impl<'d> Resolution<'d> {
 
     /// What a name means for a formula at `reader`, computed.
     fn read_name(&self, reader: NodeId, frame: usize, top: bool, head: &str, path: &[Arc<str>], call: bool) -> R<Option<(Value, usize)>> {
-        let r = Reference { head: head.into(), path: path.to_vec(), call, in_filter: false, span: Default::default() };
         let tree = self.tree();
-        let target = if top { self.scope.resolve_root(&r) } else { self.scope.resolve(reader, &r) };
+        let key = (reader, Arc::<str>::from(head), call, top);
+        let cached = self.targets.borrow().get(&key).cloned();
+        let target = match cached {
+            Some(t) => t,
+            None => {
+                // what a name means depends on the place only, not on the path after it
+                let r = Reference { head: key.1.clone(), path: Vec::new(), call, in_filter: false, span: Default::default() };
+                let t = if top { self.scope.resolve_root(&r) } else { self.scope.resolve(reader, &r) };
+                self.targets.borrow_mut().insert(key, t.clone());
+                t
+            }
+        };
         Ok(match target {
             Target::Vars => match path.first() {
                 Some(name) => Some((self.vars.get(&**name).cloned().unwrap_or(Value::Null), 1)),

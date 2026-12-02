@@ -1,8 +1,8 @@
 //! Validation of one file (SPEC 5.3): keywords, markers, formula syntax, names, schema, cycles.
 //! It runs no marker function and computes no formula but schema rules on items written out.
 
+use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 use scrusted_feel::{EvalOptions, Formula, Reference, Template, builtins};
-use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
 use crate::node::{EntryId, KeyKind, NodeId, NodeKind, Tree};
@@ -77,7 +77,7 @@ pub fn taken(what: &str, name: &str) -> String {
 pub struct Checker<'a> {
     model: &'a mut Model,
     markers: &'a [String],
-    computed_markers: &'a HashSet<String>,
+    computed_markers: &'a std::collections::HashSet<String>,
     problems: &'a mut Problems,
     checked: Checked,
     undeclared: HashSet<String>,
@@ -86,14 +86,19 @@ pub struct Checker<'a> {
 
 impl<'a> Checker<'a> {
     /// A checker for a model, with the marker names the application registered.
-    pub fn new(model: &'a mut Model, markers: &'a [String], computed_markers: &'a HashSet<String>, problems: &'a mut Problems) -> Self {
+    pub fn new(
+        model: &'a mut Model,
+        markers: &'a [String],
+        computed_markers: &'a std::collections::HashSet<String>,
+        problems: &'a mut Problems,
+    ) -> Self {
         Checker {
             model,
             markers,
             computed_markers,
             problems,
             checked: Checked::default(),
-            undeclared: HashSet::new(),
+            undeclared: HashSet::default(),
             options: EvalOptions::default(),
         }
     }
@@ -112,7 +117,7 @@ impl<'a> Checker<'a> {
                 let expressions = &self.checked.expressions;
                 let is_formula = |n: NodeId| matches!(expressions.get(&n), Some(Expression::Formula(_)));
                 let has_expression = |n: NodeId| expressions.contains_key(&n);
-                let mut shapes = HashMap::new();
+                let mut shapes = HashMap::default();
                 Fitter {
                     schema,
                     tree: &mut self.model.tree,
@@ -141,7 +146,7 @@ impl<'a> Checker<'a> {
     // ── keys, keywords, markers, syntax ──
 
     fn check_map(&mut self, map: NodeId, root: bool) {
-        let mut seen: HashMap<String, EntryId> = HashMap::new();
+        let mut seen: HashMap<String, EntryId> = HashMap::default();
         for e in self.tree().entries_of(map).to_vec() {
             let key = self.tree().entry(e).key.clone();
             if let Some(first) = seen.get(&*key.name) {
@@ -347,8 +352,8 @@ impl<'a> Checker<'a> {
         let mut reads: Vec<String> = Vec::new();
         let mut reaches: Vec<(Reference, Reach)> = Vec::new();
         for formula in expression.formulas() {
-            let mut called = HashSet::new();
-            let mut keys = HashSet::new();
+            let mut called = HashSet::default();
+            let mut keys = HashSet::default();
             for r in formula.references() {
                 let Some(reach) = self.check_ref(node, r) else { continue };
                 if !r.call && !reads.contains(&r.name()) {
@@ -510,8 +515,8 @@ impl<'a> Checker<'a> {
             Open,
             Done,
         }
-        let mut state: HashMap<NodeId, State> = HashMap::new();
-        let mut reported: HashSet<NodeId> = HashSet::new();
+        let mut state: HashMap<NodeId, State> = HashMap::default();
+        let mut reported: HashSet<NodeId> = HashSet::default();
         let mut errors = Vec::new();
         fn visit(
             c: &Checker<'_>,

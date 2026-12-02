@@ -276,3 +276,13 @@ pub fn read_value(tree: &mut Tree, value: &Value, file: &str) -> NodeId {
         }
     }
 }
+
+/// Reads YAML text as plain data (for variables from a file): keys as written, nothing computed.
+pub fn parse_data(text: &str, file: &str) -> Result<Value, Vec<crate::problem::Problem>> {
+    let mut tree = Tree::default();
+    let mut problems = Problems::default();
+    match read_text(&mut tree, text, file, &mut problems) {
+        Some(root) if !problems.failed() => Ok(tree.to_data(root)),
+        _ => Err(problems.list),
+    }
+}

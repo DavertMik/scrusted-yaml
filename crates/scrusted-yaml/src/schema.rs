@@ -1,8 +1,8 @@
 //! `$schema` and `$dsl`: which keys a file has (SPEC 4.10).
 
 use indexmap::IndexMap;
+use rustc_hash::FxHashMap as HashMap;
 use scrusted_feel::{Budget, EvalOptions, Formula, MapEnv, Value, builtins};
-use std::collections::HashMap;
 use std::sync::Arc;
 
 use crate::node::{KeyKind, NodeId, NodeKind, Tree, js_string};
@@ -127,7 +127,7 @@ impl Shape {
             Some(Value::String(s)) => s.to_string(),
             _ => "id".to_string(),
         };
-        let mut with = HashMap::new();
+        let mut with = HashMap::default();
         if let Some(Value::Map(m)) = get("with") {
             for (k, v) in m.iter() {
                 with.insert(k.to_string(), words(Some(v)));
@@ -195,8 +195,8 @@ impl Schema {
         }
         let data = if is_map { tree.to_data(node) } else { Value::from(scrusted_feel::Map::new()) };
         let root = Arc::new(Shape::new("", &data, &at, problems));
-        let mut shapes = HashMap::new();
-        let mut word_sets = HashMap::new();
+        let mut shapes = HashMap::default();
+        let mut word_sets = HashMap::default();
         if let Some(map) = data.as_map() {
             for (name, value) in map.iter() {
                 let first = name.chars().next().unwrap_or('a');
