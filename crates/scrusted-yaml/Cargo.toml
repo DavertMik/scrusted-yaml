@@ -1,0 +1,18 @@
+[package]
+name = "scrusted-yaml"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = "0.4.45"
+indexmap = "2.14.2"
+regex = "1.13.2"
+rust_decimal = "1.43.0"
+saphyr-parser = "0.4.1"
+scrusted-feel = { version = "0.1.0", path = "../scrusted-feel" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+
+[dev-dependencies]
+regex = "1.13.2"
+rust_decimal = "1.43.0"

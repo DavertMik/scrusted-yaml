@@ -90,6 +90,17 @@ const QUIET_EXAMPLES: Record<string, { feel: string; result: unknown; why: strin
   },
 };
 
+/**
+ * Inputs whose resolve fails in scripted-yaml with a warning of feelin that SPEC 3.4 lists as
+ * "null, not reported": they go to differs/ with Scrusted-yaml's result, by the id of the case.
+ */
+const QUIET_RESOLVES: Record<string, { why: string; result: unknown }> = {
+  'scripted-yaml/resolve/a-feel-warning-is-an-error-that-names-the-key': {
+    why: 'SPEC 3.4 row "A missing map key: {a: 1}.b": null, not reported; `strict_nulls` makes it an error',
+    result: { big: null },
+  },
+};
+
 /** Answers that depend on binary floating point, beyond the long fractions found by `floaty`. */
 const FLOAT: Record<string, string> = {
   'round half down(2.345, 2)': 'feelin computes 2.345 as the double 2.34500000000000019984, which rounds down to 2.35; in decimal 2.345 is exact and rounds half down to 2.34 (SPEC 11)',
@@ -734,6 +745,14 @@ async function emit(input: Input, sets: VarSet[], naming: { file: string; proble
   }
   let index = 0;
   for (const [n, one] of answer.results.entries()) {
+    const quiet = QUIET_RESOLVES[naming.problem];
+    if (one.resolveError && quiet) {
+      differs.push({
+        name: naming.file,
+        body: { id: naming.problem, why: quiet.why, ...common, vars: tag(one.vars), scriptedYaml: { resolveError: one.resolveError }, scrusted: { result: tag(quiet.result) } },
+      });
+      continue;
+    }
     if (one.resolveError && resolveFailures === 'problems') {
       writeProblemCase(naming.problem, { ...common, stage: 'resolve', vars: tag(one.vars), functions: [], problems: one.resolveError });
       continue;

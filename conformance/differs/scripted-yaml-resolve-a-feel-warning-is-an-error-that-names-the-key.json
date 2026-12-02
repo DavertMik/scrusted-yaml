@@ -1,5 +1,6 @@
 {
   "id": "scripted-yaml/resolve/a-feel-warning-is-an-error-that-names-the-key",
+  "why": "SPEC 3.4 row \"A missing map key: {a: 1}.b\": null, not reported; `strict_nulls` makes it an error",
   "test": "test/scripted-yaml.test.ts: resolve > a FEEL warning is an error that names the key",
   "file": "x.yml",
   "files": {
@@ -10,20 +11,25 @@
   ],
   "computed": [],
   "strict": false,
-  "stage": "resolve",
   "vars": {
     "cart": {
       "subtotal": 120
     }
   },
-  "functions": [],
-  "problems": [
-    {
-      "file": "x.yml",
-      "line": 3,
-      "key": "big!",
-      "severity": "error",
-      "message": "Key 'subtotl' not found in '{...}'"
+  "scriptedYaml": {
+    "resolveError": [
+      {
+        "file": "x.yml",
+        "line": 3,
+        "key": "big!",
+        "severity": "error",
+        "message": "Key 'subtotl' not found in '{...}'"
+      }
+    ]
+  },
+  "scrusted": {
+    "result": {
+      "big": null
     }
-  ]
+  }
 }

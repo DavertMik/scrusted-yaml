@@ -419,25 +419,20 @@ impl<'a> Evaluator<'a> {
                 self.arith(*op, left, right)
             }
             And(a, b) => {
+                // both sides are read, as FEEL defines `and`; only `if` is lazy (SPEC 2.3)
                 let left = self.eval(a, locals)?;
-                if matches!(left, Value::Bool(false)) {
-                    return Ok(Value::Bool(false));
-                }
                 let right = self.eval(b, locals)?;
                 match (left.as_bool(), right.as_bool()) {
-                    (_, Some(false)) => Ok(Value::Bool(false)),
+                    (Some(false), _) | (_, Some(false)) => Ok(Value::Bool(false)),
                     (Some(true), Some(true)) => Ok(Value::Bool(true)),
                     _ => self.soft(|| "`and` of a value that is not true or false".into()),
                 }
             }
             Or(a, b) => {
                 let left = self.eval(a, locals)?;
-                if matches!(left, Value::Bool(true)) {
-                    return Ok(Value::Bool(true));
-                }
                 let right = self.eval(b, locals)?;
                 match (left.as_bool(), right.as_bool()) {
-                    (_, Some(true)) => Ok(Value::Bool(true)),
+                    (Some(true), _) | (_, Some(true)) => Ok(Value::Bool(true)),
                     (Some(false), Some(false)) => Ok(Value::Bool(false)),
                     _ => self.soft(|| "`or` of a value that is not true or false".into()),
                 }
@@ -617,7 +612,8 @@ impl<'a> Evaluator<'a> {
             }
             other => match property(&other, name) {
                 Some(v) => Ok(v),
-                None => self.soft(|| format!("a {} has no property \"{name}\"", type_name(&other))),
+                // as scripted-yaml reports it: a field of text, a number or a boolean is a mistake
+                None => Err(EvalError::new(format!("property \"{name}\" not found in {} {}", type_name(&other), shown(&other)))),
             },
         }
     }

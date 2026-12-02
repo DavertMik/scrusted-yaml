@@ -13,8 +13,8 @@ copied from a test or a document by hand.
 | `feel/functions.json` | 592 |
 | `feel/dsntk.json` | 3300 |
 | `files/` | 271 |
-| `problems/` | 142 |
-| `differs/` | 21 |
+| `problems/` | 141 |
+| `differs/` | 22 |
 
 ## Regenerating
 

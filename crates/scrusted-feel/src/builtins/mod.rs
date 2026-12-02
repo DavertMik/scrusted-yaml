@@ -844,11 +844,10 @@ fn js_number(text: &str) -> Option<Decimal> {
     None
 }
 
+/// `feelin` compares with JavaScript's `===`: a value of another type is not equal, and a list or
+/// map is equal when it is the same one; here, when it holds the same items.
 fn strict_eq(a: &Value, b: &Value) -> bool {
-    match (a, b) {
-        (Value::List(_) | Value::Map(_), _) | (_, Value::List(_) | Value::Map(_)) => false,
-        _ => a.same(b),
-    }
+    a.same(b)
 }
 
 fn flatten_into(items: &[Value], out: &mut Vec<Value>) {
