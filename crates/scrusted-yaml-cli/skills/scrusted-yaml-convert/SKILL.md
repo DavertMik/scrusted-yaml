@@ -57,7 +57,7 @@ Each only as far as the code needs:
 1. **`$vars`**: only the inputs the rules read. Pass the struct the code already has (`account`),
    not one variable per field. A constant is a key, not a variable.
 2. **Tables**: a `match` that gives values per case becomes one map of rows and one lookup:
-   `plan!: get value(plans, vars.account.plan)`.
+   `plan!: dig(plans, vars.account.plan)`.
 3. **Keys**: one key per value the code computes, named as the code names it, in `snake_case`. A
    `let mut` overwritten step by step becomes one key per step, the last reading the others.
 4. **Repeated parts**: the same expression three times becomes one `$functions` entry. Twice is
@@ -168,7 +168,7 @@ plans:
     per_seat: 20
     included: 10
 
-plan!: get value(plans, vars.account.plan)
+plan!: dig(plans, vars.account.plan)
 paid_seats!: max(0, vars.account.seats - plan.included)
 months!: if vars.account.yearly then 12 else 1
 

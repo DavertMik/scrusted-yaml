@@ -137,10 +137,17 @@ fn cancelling_refunds_only_what_was_paid() {
 }
 
 #[test]
-fn validation_catches_a_target_that_is_no_state_and_an_undeclared_function() {
+fn validation_catches_an_undeclared_function() {
     let library = ScrustedYaml::builder().build().unwrap();
-    let problems = |text: &str| library.validate_text(text, "order-states.yml").iter().map(|p| p.message.clone()).collect::<Vec<_>>();
-    assert_eq!(problems(&FILE.replace("deliver: delivered", "deliver: delivred")), ["An event leads to a state that is not under states"]);
-    let unknown = problems(&FILE.replace("paid!: SendReceipt", "paid!: SendReciept"));
-    assert!(unknown[0].contains("unknown function \"SendReciept\""), "{unknown:?}");
+    let problems = library.validate_text(&FILE.replace("paid!: SendReceipt", "paid!: SendReciept"), "order-states.yml");
+    assert!(problems[0].message.contains("unknown function \"SendReciept\""), "{problems:?}");
+}
+
+#[test]
+fn resolving_refuses_a_target_that_is_no_state() {
+    let library = ScrustedYaml::builder().build().unwrap();
+    let document = library.load_text(&FILE.replace("deliver: delivered", "deliver: delivred"), "order-states.yml").unwrap();
+    let options = ResolveOptions::default().functions(functions());
+    let error = document.resolve(&vars! { order: STOCKED }, &options).unwrap_err();
+    assert!(error.to_string().contains("An event leads to a state that is not under states"), "{error}");
 }

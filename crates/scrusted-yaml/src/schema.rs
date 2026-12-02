@@ -46,8 +46,6 @@ pub struct Rule {
     pub formula: Result<Formula, String>,
     /// Shown when the rule does not hold.
     pub message: String,
-    /// `early: true`: validation checks the rule also on fields with formulas inside, seen as null.
-    pub early: bool,
 }
 
 impl Rule {
@@ -66,11 +64,11 @@ impl Rule {
             Ok(f) => f,
             Err(e) => return Some(self.broken(e)),
         };
-        // as scripted-yaml hands a rule to feelin: a one-word text function that is called takes the
-        // place of a field of its name
+        // as scripted-yaml hands a rule to feelin: a one-word function of its own that is called takes
+        // the place of a field of its name
         let mut fields = fields;
         for r in formula.references() {
-            if r.call && builtins::TEXT_FUNCTIONS.contains(&&*r.head) {
+            if r.call && builtins::is_own(&r.head) {
                 fields.insert(
                     r.head.clone(),
                     Value::Function(std::sync::Arc::new(scrusted_feel::Function::Builtin(builtins::canonical(&r.head)))),
@@ -165,8 +163,7 @@ impl Shape {
                 }
             }
         }
-        let early = get("early").is_some_and(|v| v == Value::Bool(true));
-        self.rules.push(Rule { source, formula, message, early });
+        self.rules.push(Rule { source, formula, message });
     }
 }
 
@@ -332,10 +329,8 @@ impl Fitter<'_> {
                     }
                     Some(e) => {
                         let entry = self.tree.entry(e);
-                        fields.insert(name.into(), self.written(entry.value));
-                        let early = rule.early && !(self.is_formula)(entry.value);
-                        let plain = entry.key.kind() == KeyKind::Plain && (self.settled(entry.value) || early);
-                        let ok = entry.key.kind() == KeyKind::Marked || plain;
+                        fields.insert(name.into(), self.tree.to_data(entry.value));
+                        let ok = entry.key.kind() == KeyKind::Marked || (entry.key.kind() == KeyKind::Plain && self.settled(entry.value));
                         settled &= ok;
                     }
                 }
@@ -346,34 +341,6 @@ impl Fitter<'_> {
             if let Some(failure) = rule.failure(fields, &self.options) {
                 let at = self.tree.place(map);
                 self.problems.error(&at, failure);
-            }
-        }
-    }
-
-    /// A value as a rule sees it when the file is written: a formula inside it is not known yet, so it is
-    /// null, under its name without the `!`. Resolving checks the rule again with every value computed.
-    fn written(&self, node: NodeId) -> Value {
-        if (self.is_formula)(node) {
-            return Value::Null;
-        }
-        match &self.tree.node(node).kind {
-            NodeKind::Scalar(s) => s.value.clone(),
-            NodeKind::List(items) => Value::List(items.iter().map(|i| self.written(*i)).collect::<Vec<_>>().into()),
-            NodeKind::Map(entries) => {
-                let mut map = scrusted_feel::Map::new();
-                for e in entries {
-                    let entry = self.tree.entry(*e);
-                    if entry.key.keyword() {
-                        continue;
-                    }
-                    let value = match entry.key.kind() {
-                        KeyKind::Formula => Value::Null,
-                        KeyKind::Marked => self.tree.to_data(entry.value),
-                        KeyKind::Plain => self.written(entry.value),
-                    };
-                    map.insert(entry.key.name.clone(), value);
-                }
-                Value::from(map)
             }
         }
     }

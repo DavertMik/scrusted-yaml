@@ -1,6 +1,6 @@
 {
-  "id": "templates/a-patch-of-a-template/an-empty-field-deeper-in-the-base-is-filled-plainly-too-a/2",
-  "test": "test/templates.test.ts: a patch of a template > an empty field deeper in the base is filled plainly too; a field with a value is not",
+  "id": "templates/a-patch-of-a-template/in-any-base-a-nested-empty-field-is-written-as-it-is-one/2",
+  "test": "test/templates.test.ts: a patch of a template > in any base, a nested empty field is written as it is; one with a value is not",
   "file": "mine.yml",
   "files": {
     "mine.yml": "$extends: base.yml\nsite:\n  title: Store\n",

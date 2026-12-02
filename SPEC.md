@@ -292,7 +292,7 @@ results written there; every row is a conformance case (section 11). In short:
 | Text, FEEL | `string`, `string length`, `substring`, `substring before`, `substring after`, `contains`, `starts with`, `ends with`, `split`, `string join`, `replace`, `matches`, `upper case`, `lower case` |
 | Numbers | `number`, `decimal`, `floor`, `ceiling`, `abs`, `round up`, `round down`, `round half up`, `round half down`, `modulo`, `sqrt`, `exp`, `log`, `odd`, `even` |
 | Lists | `count`, `sum`, `min`, `max`, `mean`, `median`, `mode`, `stddev`, `product`, `all`, `any`, `list contains`, `index of`, `sublist`, `append`, `concatenate`, `insert before`, `remove`, `list replace`, `reverse`, `union`, `distinct values`, `flatten`, `sort` |
-| Maps | `get value`, `get entries`, `context`, `context put`, `context merge` |
+| Maps | `dig` (added by scripted-yaml: `get value` in one word), `get value`, `get entries`, `context`, `context put`, `context merge` |
 | Logic | `not`, `is` |
 | Dates and times | `date`, `time`, `date and time`, `duration`, `years and months duration`, `now`, `today`, `day of week`, `day of year`, `month of year`, `week of year`, `@"…"` literals, and the properties `year`, `month`, `day`, `weekday`, `hour`, `minute`, `second` |
 | Ranges | `before`, `after`, `meets`, `met by`, `overlaps`, `includes` |
@@ -493,9 +493,6 @@ $tests:
 - `$each!` with `$as` repeats a list item per value of a list; `$if!` on the
   same item is checked per value. `$each!` must give a list.
 - They are applied by `resolve`, never by `load`.
-- `$any` is not a keyword but data: the entry of a map that stands for every
-  key. It stays in the result under `$any`; a formula reads it with
-  `get value(map, "$any")`. The reader of the map says what "every key" means.
 
 ### 4.10 `$schema` and `$dsl` [5]
 
@@ -522,15 +519,13 @@ $schema:
 | `launch:Look` | a field of a named shape |
 | `Target: [issue, pr]` | a set of allowed words |
 | `key: name` | the field that identifies an item |
-| `rules:` | checks across the fields of one item; `early: true` checks it at validation even where a field holds formulas inside |
+| `rules:` | checks across the fields of one item |
 | `markers: { decide: Decide }` | the shape of what is written under `key!decide:` |
 
 - A missing required field, a word outside its set, or one value where many
   are marked: error. A key not listed: warning.
 - A `rules` entry is computed at validation on items whose fields hold no
-  formula and no `$when`; on the others, at resolve. With `early: true` it is
-  computed at validation also where a field holds formulas deeper inside,
-  which it sees as null, and again at resolve.
+  formula and no `$when`; on the others, at resolve.
 - `$dsl: ./x.dsl.yml` names a file holding the `$schema`, and variables every
   file of the kind may read. It only checks.
 
@@ -550,8 +545,8 @@ A file that starts with `$extends: ./base.yml` is a patch.
 
 - A key that matches nothing in the base is an error, never a new item. A
   plain field directly under an item is an error with a hint.
-- A plain key the base leaves empty (`states:`, `[]`, `{}`) is a slot: the
-  patch writes it as it is, with no `$replace`, plain, as a formula or marked.
+- A plain key the base leaves empty (`states:`, `[]`, `{}`) is written in the
+  patch as it is, with no `$replace`, plain, as a formula or marked.
 - `$vars`, `$functions`, `$import`, `$tests`, `$schema` merge entry by entry;
   `required` and `optional` lists are added; `$dsl` replaces.
 - **Merged form**: `document.merged()` gives one file with the base applied;
@@ -559,7 +554,7 @@ A file that starts with `$extends: ./base.yml` is a patch.
   Reading a merged file puts each `$base` back.
 - **Templates**: `$extends: scripted-yaml/state-machine` (also `navigation-ui`,
   `forms`) names a bundled template. The crate embeds the template files of
-  scripted-yaml (commit `cf4084a`) byte for byte (`include_str!`). The prefix stays
+  scripted-yaml (commit `a28edfd`) byte for byte (`include_str!`). The prefix stays
   `scripted-yaml/`, so files keep working in both libraries.
 
 ### 4.12 YAML
@@ -896,7 +891,7 @@ header comment of the file, and `NOTICE` names it.
 ## 11. Conformance
 
 One suite, shared by both libraries, generated from scripted-yaml and kept
-under `conformance/`. scripted-yaml 0.3.0 (commit `cf4084a`) is fetched into
+under `conformance/`. scripted-yaml 0.3.0 (commit `a28edfd`) is fetched into
 `.scripted-yaml/` by `tools/fetch-reference.sh`: the generator scripts run it with
 `bun` to record its answers. Paths in the tables below are relative to it.
 

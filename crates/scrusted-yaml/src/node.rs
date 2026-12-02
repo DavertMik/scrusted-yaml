@@ -22,9 +22,6 @@ pub struct Pos {
     pub column: u32,
 }
 
-/// `$any`: a `$` key that is data, not a keyword. A formula reads it with `get value(map, "$any")`.
-pub const ANY: &str = "$any";
-
 /// A key as written, split at its last `!` into a name and a marker (SPEC 4.1).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Key {
@@ -65,9 +62,9 @@ impl Key {
         }
     }
 
-    /// True for `$` keys, but `$any`: that one is data, the entry of a map that stands for every key.
+    /// True for `$` keys.
     pub fn keyword(&self) -> bool {
-        self.name.starts_with('$') && &*self.name != ANY
+        self.name.starts_with('$')
     }
 
     /// The marker name of a marked key.

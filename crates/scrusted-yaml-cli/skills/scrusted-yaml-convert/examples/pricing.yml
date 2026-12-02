@@ -14,7 +14,7 @@ plans:
     per_seat: 20
     included: 10
 
-plan!: get value(plans, vars.account.plan)
+plan!: dig(plans, vars.account.plan)
 paid_seats!: max(0, vars.account.seats - plan.included)
 months!: if vars.account.yearly then 12 else 1
 

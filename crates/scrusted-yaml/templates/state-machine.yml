@@ -1,17 +1,17 @@
 # A state machine: states, guarded events, effects. The application keeps the state and runs the effects.
 #
 # Your file, after `$extends: scripted-yaml/state-machine`:
+#   $functions:                                the jobs, passed by the application
+#     sendReceipt(order):
 #   states:                                    each state, the events it takes and where they lead
 #     draft:                                   the first state is where the machine starts
 #       pay!: if vars.order.total > 0 then "paid" else null
 #                                              a guard: a formula, null while the event is not allowed
 #       cancel: cancelled
 #     paid:                                    a state without events is final
-#   $functions:                                the jobs, passed by the application
-#     sendReceipt(order):
 #   on:                                        the job for entering a state
 #     paid!: sendReceipt(vars.order)
-#     $any!: audit(vars.order, vars.event)     the job for every move
+#     _!: audit(vars.order, vars.event)        `_`: the job for every move
 
 $schema:
   required: [states]
@@ -22,8 +22,6 @@ $schema:
           if state.value = null then [] else get entries(state.value))
         satisfies event.value = null or list contains((get entries(states)).key, event.value)
       message: An event leads to a state that is not under states
-      # Checked by validate too: a guard is null there, its target is checked by resolve.
-      early: true
 
 $vars:
   state: { optional: true, about: The state now. Without it the machine is in its first state. }
@@ -34,13 +32,13 @@ on:
 
 # The state now, and the events it takes: a guarded event is null while its guard is false.
 current!: if vars.state = null then (get entries(states))[1].key else vars.state
-here!: get value(states, current)
+here!: dig(states, current)
 allowed!: if here = null then [] else (get entries(here))[value != null].key
 # Whether the event moves the machine, and where to.
 changed!: vars.event != null and list contains(allowed, vars.event)
-next!: if changed then get value(here, vars.event) else current
+next!: if changed then dig(here, vars.event) else current
 # No event leaves the next state.
-final!: get value(states, next) = null
+final!: dig(states, next) = null
 # The jobs to dispatch: the one for entering the next state, then the one for every move.
-effects!: if changed and on != null then [get value(on, next), get value(on, "$any")][item != null] else []
+effects!: if changed then [dig(on, next), dig(on, "_")][item != null] else []
 error!: if vars.event != null and not(changed) then "Cannot " + vars.event + " from " + current else null

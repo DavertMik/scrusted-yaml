@@ -24,7 +24,7 @@ plans:
   team:
     per_minute: 3000
 
-per_minute!: get value(plans, vars.plan).per_minute
+per_minute!: dig(plans, vars.plan).per_minute
 burst!: per_minute / 10
 
 $tests:

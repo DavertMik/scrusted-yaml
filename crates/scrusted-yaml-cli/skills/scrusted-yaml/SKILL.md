@@ -31,7 +31,7 @@ plans:
     per_minute: 600
     per_day: 50000
 
-limit!: get value(plans, vars.plan)
+limit!: dig(plans, vars.plan)
 per_minute!: if vars.route = "uploads" then floor(limit.per_minute / 6) else limit.per_minute
 per_day!: limit.per_day
 bucket: api-{{ vars.plan }}
@@ -67,7 +67,7 @@ some item in list satisfies item.price > 5  yes or no over a list (also: every)
 ```
 
 Text functions: `starts with(a, b)`, `string join(list, ", ")`, `string(number)`, `trim(a)`, `lowercase(a)`,
-`uppercase(a)`, `capitalize(a)`, `slug(a)`, `snakecase(a)`, `kebabcase(a)`, `camelcase(a)`, `pascalcase(a)`, `titlecase(a)`.
+`uppercase(a)`, `capitalize(a)`, `slug(a)`, `snakecase(a)`, `kebabcase(a)`, `camelcase(a)`, `pascalcase(a)`, `titlecase(a)`. A key known at run time: `dig(states, current)`.
 
 ## Mistakes
 
@@ -269,7 +269,7 @@ The result has the checks `gdpr, auth, quota, vat`. Every change says what it do
 overwrites fields that exist; `$before` / `$after` add items to a list, beside one item, or text to
 a text field; `$add` adds entries to a map; `$remove` drops entries; `base` is the inherited value.
 A plain field in a patch is an error, and so is a key the base does not have, except a field the
-base leaves empty (`states:`, `[]`, `{}`): the patch writes that one plainly.
+base leaves empty (`states:`, `[]`, `{}`): the patch writes that one as it is.
 `$extends: scripted-yaml/state-machine` (also `navigation-ui`, `forms`) builds on a bundled
 template: run `scrusted-yaml templates`, and read the comment at the top of the template first.
 `scrusted-yaml merged patch.yml` prints the patch with its base applied.
