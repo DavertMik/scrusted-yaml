@@ -15,7 +15,7 @@
   --bg:light-dark(#ffffff,#0e0d0c);--ground:light-dark(#f6f6f5,#151413);--ink:light-dark(#17171a,#efeeec);--muted:light-dark(#5f5e63,#a8a6a0);
   --edge:light-dark(#e5e4e1,#2e2c29);--red:light-dark(#F53003,#ff5a3c);--tint:light-dark(#fff1ec,#2a0f07);
   --code-bg:#1c1917;--code-ink:#ece8e3;--code-edge:#33302c;--ok:light-dark(#0f7a3a,#4ade80);--bad:light-dark(#c81e0c,#ff7a6b);
-  --code:15px;--w1:1fr;--w2:1fr;--w3:1fr}
+  --code:17px;--w1:1fr;--w2:1fr;--w3:1fr}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px}
@@ -104,7 +104,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .case{padding:clamp(40px,4vw,64px) 0 8px}
 .case+.case{border-top:1px solid var(--edge)}
 .chead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.chead h2 .num{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;margin-right:12px;border-radius:9px;background:var(--red);color:#fff;font-size:.62em;vertical-align:.18em}
+.case h2{font-weight:800;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:.12em;text-underline-offset:.18em}
 .live{font-size:18px;color:var(--muted);margin:8px 0 22px;max-width:80ch}
 .seam{margin:10px 0 18px;font-size:16px;color:var(--muted)}
 .seam summary{cursor:pointer;color:var(--ink);font-weight:600;width:fit-content;list-style:none;display:flex;gap:8px;align-items:center}
@@ -131,7 +131,7 @@ body.resizing{cursor:col-resize;user-select:none}
 .pane[data-col=yaml] header .lbl{color:#ff8a70}
 .pane header .file{color:#9a958e;font:13px "Fira Code",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pane header button{margin-left:auto;min-height:30px;padding:3px 11px;font-size:13px;background:#2a2623;color:var(--code-ink);border-color:#3d3935;flex:none;align-self:center}
-.pane pre{margin:0;padding:16px 18px 22px;color:var(--code-ink);font-size:var(--code);line-height:1.62;white-space:pre;overflow-x:auto;tab-size:2;flex:1;scrollbar-width:thin;scrollbar-color:#4a4540 transparent}
+.pane pre{margin:0;padding:16px 18px 22px;color:var(--code-ink);font-size:var(--code);line-height:1.9;white-space:pre;overflow-x:auto;tab-size:2;flex:1;scrollbar-width:thin;scrollbar-color:#4a4540 transparent}
 .pane pre .ln{display:block;width:max-content;min-width:100%;padding-left:calc(var(--i) + 4ch);text-indent:-4ch}
 .k{color:#ff7a6b}.s{color:#b9e37f}.c{color:#8a857d;font-style:italic}.n{color:#f8b75e}.t{color:#7fcfff}.a{color:#c99bf0}.m{color:#ff7a6b;font-weight:600}.f{color:#ffe2a0}
 .yk{color:#7fcfff}.yd{color:#c99bf0;font-weight:600}.yb{color:#ff5a3c;font-weight:700}.ym{color:#f8b75e;font-style:italic}
@@ -175,7 +175,7 @@ body.lock{overflow:hidden}
   <a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l8-3 8 3v12l-8 3-8-3z"/><path d="M4 6l8 3 8-3M12 9v12"/></svg>Scrusted-yaml</a>
   <nav class="scroll" id="toc" aria-label="Sections"></nav>
   <div class="tools">
-    <div class="size" role="group" aria-label="Code text size"><button id="fs-dn" aria-label="Smaller code">A−</button><output id="fs-v" aria-live="polite">15</output><button id="fs-up" aria-label="Larger code">A+</button></div>
+    <div class="size" role="group" aria-label="Code text size"><button id="fs-dn" aria-label="Smaller code">A−</button><output id="fs-v" aria-live="polite">17</output><button id="fs-up" aria-label="Larger code">A+</button></div>
     <button class="ghost" id="cols-reset" title="Drag the bars between columns to resize them">Equal columns</button>
   </div>
 </div></header>
@@ -982,7 +982,7 @@ const pane=(c,k,label)=>{
 const gut=i=>'<div class="gut" data-g="'+i+'" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize columns '+(i+1)+' and '+(i+2)+'" title="Drag to resize. Double-click for equal columns."></div>';
 document.getElementById('cases').innerHTML=cases.map((c,i)=>`
 <section class="case" id="${c.id}" aria-labelledby="${c.id}-h">
-  <div class="chead"><div><h2 id="${c.id}-h"><span class="num">${i+1}</span>${esc(c.title)}</h2><p class="live">${c.live}</p></div><button class="fsb" data-fs="${c.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button></div>
+  <div class="chead"><div><h2 id="${c.id}-h">${esc(c.title)}</h2><p class="live">${c.live}</p></div><button class="fsb" data-fs="${c.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button></div>
   <div class="cmp">${pane(c,'rust',COLS[0][1])}${gut(0)}${pane(c,'yaml',COLS[1][1])}${gut(1)}${pane(c,'after',COLS[2][1])}</div>
   ${c.demo?'<div class="demo">'+demoHtml()+'</div>':''}
 </section>`).join('');
@@ -1026,8 +1026,8 @@ function selectPane(p){const cmp=p.parentElement;cmp.querySelectorAll(':scope>.p
 document.addEventListener('click',e=>{const p=e.target.closest('.cmp>.pane');if(p&&!p.classList.contains('sel'))selectPane(p)});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.cmp>.pane')){e.preventDefault();selectPane(e.target)}});
 document.getElementById('cols-reset').onclick=()=>{W=[1,1,1];applyW()};
-let size=store.get('sy-code',15);
-function applySize(){size=Math.min(24,Math.max(12,size));rootStyle.setProperty('--code',size+'px');document.getElementById('fs-v').textContent=size;store.set('sy-code',size)}
+let size=store.get('sy-code-v2',17);
+function applySize(){size=Math.min(24,Math.max(12,size));rootStyle.setProperty('--code',size+'px');document.getElementById('fs-v').textContent=size;store.set('sy-code-v2',size)}
 applySize();
 document.getElementById('fs-dn').onclick=()=>{size--;applySize()};
 document.getElementById('fs-up').onclick=()=>{size++;applySize()};
