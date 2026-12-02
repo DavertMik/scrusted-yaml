@@ -15,12 +15,12 @@ use crate::source::{HostFunctionDecl, Model, Variable};
 
 /// One marked key of a loaded file: what is written under it, and the value its marker gave.
 #[derive(Clone)]
-pub struct Marked {
+pub struct MarkedKey {
     inner: Arc<DocInner>,
     entry: EntryId,
 }
 
-impl Marked {
+impl MarkedKey {
     /// The path of the key, as problems name it: `stages.build.check.$value!sh`.
     pub fn path(&self) -> String {
         self.inner.model.tree.entry_path(self.entry)
@@ -70,7 +70,7 @@ impl TestResult {
 #[derive(Clone, Default)]
 pub struct ResolveOptions {
     /// Declared `$functions`, by name.
-    pub functions: HostFunctions,
+    pub functions: crate::api::Functions,
     /// `now()` and `today()`; the system clock when None.
     pub clock: Option<scrusted_feel::Clock>,
     /// Every "null, not reported" case of SPEC 3.4 is an error.
@@ -82,7 +82,13 @@ pub struct ResolveOptions {
 impl ResolveOptions {
     /// Adds a host function taking and giving values.
     pub fn function(mut self, name: &str, f: impl Fn(&[Value]) -> Result<Value, scrusted_feel::HostError> + Send + Sync + 'static) -> Self {
-        self.functions.insert(name.to_string(), Arc::new(f));
+        self.functions = self.functions.add_raw(name, f);
+        self
+    }
+
+    /// Sets the functions.
+    pub fn functions(mut self, functions: crate::api::Functions) -> Self {
+        self.functions = functions;
         self
     }
 
@@ -93,10 +99,7 @@ impl ResolveOptions {
 
 impl std::fmt::Debug for ResolveOptions {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("ResolveOptions")
-            .field("functions", &self.functions.keys().collect::<Vec<_>>())
-            .field("strict_nulls", &self.strict_nulls)
-            .finish()
+        f.debug_struct("ResolveOptions").field("functions", &self.functions).field("strict_nulls", &self.strict_nulls).finish()
     }
 }
 
@@ -273,8 +276,8 @@ impl Document {
     }
 
     /// Every marked key, in file order.
-    pub fn marked(&self) -> Vec<Marked> {
-        self.inner.marked_order.iter().map(|e| Marked { inner: self.inner.clone(), entry: *e }).collect()
+    pub fn marked(&self) -> Vec<MarkedKey> {
+        self.inner.marked_order.iter().map(|e| MarkedKey { inner: self.inner.clone(), entry: *e }).collect()
     }
 
     /// The file as a tree: formulas as formulas, markers removed from key names.
@@ -313,10 +316,30 @@ impl Document {
     }
 
     /// All variables in, all values out (SPEC 5.5).
-    pub fn resolve(&self, vars: &Map, options: &ResolveOptions) -> Result<Value, ResolveError> {
-        let resolution = Resolution::new(&self.inner, vars, &options.functions, options.eval_options())
+    pub fn resolve(&self, vars: &(impl crate::api::AsVars + ?Sized), options: &ResolveOptions) -> Result<Value, ResolveError> {
+        let vars = vars.as_vars();
+        let resolution = Resolution::new(&self.inner, vars, &options.functions.0, options.eval_options())
             .map_err(|p| ResolveError { problems: vec![*p] })?;
         resolution.run().map_err(|p| ResolveError { problems: vec![*p] })
+    }
+
+    /// Resolves into any `Deserialize` type: `$value` maps with `#[serde(rename = "$value")]`.
+    pub fn resolve_as<T: serde::de::DeserializeOwned>(
+        &self,
+        vars: &(impl crate::api::AsVars + ?Sized),
+        options: &ResolveOptions,
+    ) -> Result<T, ResolveError> {
+        let value = self.resolve(vars, options)?;
+        scrusted_feel::serde_value::from_value(value).map_err(|e| ResolveError {
+            problems: vec![Problem {
+                file: self.file().to_string(),
+                line: 0,
+                column: 0,
+                key: String::new(),
+                message: format!("the result does not fit the type {}: {}", std::any::type_name::<T>(), e.0),
+                severity: crate::problem::Severity::Error,
+            }],
+        })
     }
 
     /// The file as a formula of another file reads it.
@@ -337,7 +360,7 @@ impl Document {
                 let vars = get("vars").as_map().cloned().unwrap_or_default();
                 let expect = get("expect").as_map().cloned().unwrap_or_default();
                 let mut failures = Vec::new();
-                match Resolution::new(&self.inner, &vars, &options.functions, options.eval_options()) {
+                match Resolution::new(&self.inner, &vars, &options.functions.0, options.eval_options()) {
                     Err(p) => failures.push(p.to_string()),
                     Ok(resolution) => match resolution.run() {
                         Err(p) => failures.push(p.to_string()),

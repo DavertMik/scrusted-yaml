@@ -17,6 +17,7 @@ pub mod json;
 pub mod lexer;
 pub mod parser;
 pub mod refs;
+pub mod serde_value;
 pub mod template;
 pub mod temporal;
 pub mod value;

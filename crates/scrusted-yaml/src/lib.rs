@@ -12,6 +12,7 @@
 //! ```
 #![forbid(unsafe_code)]
 
+pub mod api;
 pub mod checker;
 pub mod document;
 pub mod files;
@@ -31,7 +32,8 @@ use indexmap::IndexMap;
 use std::collections::HashSet;
 use std::sync::Arc;
 
-pub use document::{Data, Document, Marked, ResolveError, ResolveOptions, TestResult};
+pub use api::{AsVars, FromValue, Functions, HostFunction, IntoValue, Marked, Typed, Vars};
+pub use document::{Data, Document, MarkedKey, ResolveError, ResolveOptions, TestResult};
 pub use files::{DiskFiles, Files, MemoryFiles, Source, Templates};
 pub use marker::{MarkerFn, MarkerOutput, Placeholder, placeholder};
 pub use problem::{Problem, Severity};
@@ -284,9 +286,9 @@ impl ScrustedYaml {
 /// ```
 #[macro_export]
 macro_rules! vars {
-    () => { $crate::Map::new() };
+    () => { $crate::Vars::new() };
     ($($name:ident : $value:expr),+ $(,)?) => {{
-        let mut map = $crate::Map::new();
+        let mut map = $crate::Vars::new();
         $( map.insert(stringify!($name).into(), $crate::to_value(&$value).expect("a variable that serializes")); )+
         map
     }};
@@ -294,6 +296,5 @@ macro_rules! vars {
 
 /// Any `serde::Serialize` as a value.
 pub fn to_value<T: serde::Serialize + ?Sized>(value: &T) -> Result<Value, String> {
-    let json = serde_json::to_value(value).map_err(|e| e.to_string())?;
-    Ok(feel::json::from_json(&json))
+    feel::serde_value::to_value(value).map_err(|e| e.0)
 }
