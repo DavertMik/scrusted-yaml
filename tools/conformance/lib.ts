@@ -2,15 +2,15 @@
 // against, the tagged JSON encoding of values, and the writer of the output files.
 import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, posix, resolve } from 'node:path';
-import { type FileText, Files, type Marker, ScriptedYaml, ScriptedYamlError } from '../../reference/scripted-yaml/src/core.ts';
+import { type FileText, Files, type Marker, ScriptedYaml, ScriptedYamlError } from '../../.scripted-yaml/src/core.ts';
 
-export { ResolveFailed, ScriptedYaml, ScriptedYamlError, ValidationFailed, type Document, type Problem } from '../../reference/scripted-yaml/src/core.ts';
-export { evaluate } from '../../reference/scripted-yaml/node_modules/feelin/dist/index.js';
-export { parse as parseYaml, stringify as stringifyYaml } from '../../reference/scripted-yaml/node_modules/yaml/dist/index.js';
+export { ResolveFailed, ScriptedYaml, ScriptedYamlError, ValidationFailed, type Document, type Problem } from '../../.scripted-yaml/src/core.ts';
+export { evaluate } from '../../.scripted-yaml/node_modules/feelin/dist/index.js';
+export { parse as parseYaml, stringify as stringifyYaml } from '../../.scripted-yaml/node_modules/yaml/dist/index.js';
 
 /** The repository root, and the read-only reference every case is generated from. */
 export const REPO = resolve(import.meta.dir, '../..');
-export const REF = join(REPO, 'reference/scripted-yaml');
+export const REF = join(REPO, '.scripted-yaml');
 export const OUT = join(REPO, 'conformance');
 export const GENERATOR = 'tools/conformance/generate.ts';
 

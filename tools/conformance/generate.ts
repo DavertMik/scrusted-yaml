@@ -1,4 +1,4 @@
-// Generates conformance/ from the read-only reference in reference/scripted-yaml (SPEC 11).
+// Generates conformance/ from scripted-yaml 0.3.0, fetched into .scripted-yaml by tools/fetch-reference.sh (SPEC 11).
 //
 //   bun tools/conformance/generate.ts        (from the repository root)
 //
@@ -7,9 +7,9 @@
 // is made by dsntk.ts from a download and is left as it is (see conformance/README.md).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { ListNode, MapNode, type Node, ScalarNode } from '../../reference/scripted-yaml/src/node.ts';
-import { Problems } from '../../reference/scripted-yaml/src/problem.ts';
-import { SourceReader } from '../../reference/scripted-yaml/src/reader.ts';
+import { ListNode, MapNode, type Node, ScalarNode } from '../../.scripted-yaml/src/node.ts';
+import { Problems } from '../../.scripted-yaml/src/problem.ts';
+import { SourceReader } from '../../.scripted-yaml/src/reader.ts';
 import {
   type CaseProblem,
   clean,

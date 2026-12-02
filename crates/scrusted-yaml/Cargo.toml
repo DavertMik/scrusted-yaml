@@ -6,6 +6,10 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
+readme = "../../README.md"
+keywords = ["yaml", "feel", "rules", "config", "hot-reload"]
+categories = ["config", "parser-implementations"]
+documentation = "https://docs.rs/scrusted-yaml"
 
 [lints]
 workspace = true

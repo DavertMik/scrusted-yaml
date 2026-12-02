@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const reference = join(import.meta.dir, '../../reference/scripted-yaml/node_modules/@sindresorhus/transliterate');
+const reference = join(import.meta.dir, '../../.scripted-yaml/node_modules/@sindresorhus/transliterate');
 const { default: transliterate } = await import(join(reference, 'index.js'));
 const { default: replacements } = await import(join(reference, 'replacements.js'));
 

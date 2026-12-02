@@ -1,3 +1,0 @@
-check!sh: ls chromium
-shout!: upper case(check)
-other!sh: npm test

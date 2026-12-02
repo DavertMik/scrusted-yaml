@@ -12,9 +12,8 @@ specification and wins over everything else in this repository.
 | `crates/scrusted-yaml` | the file language, Rust API, live reload behind feature `live` (SPEC 4–7) |
 | `crates/scrusted-yaml-cli` | the `scrusted-yaml` binary (SPEC 9) |
 | `conformance/` | the shared cases (SPEC 11), generated; never edited by hand |
-| `tools/conformance/` | the `bun` scripts that generate `conformance/` from `reference/scripted-yaml` |
-| `reference/scripted-yaml/` | scripted-yaml 0.3.0, commit `4bdd9de`, **read-only**: its `SPEC.md`, `src/`, `test/`, `docs/`, `examples/`, `templates/` |
-| `docs/dsntk-spike/` | why dsntk is not used, and what is taken from it (SPEC 3.1, 10.1) |
+| `tools/conformance/` | the `bun` scripts that generate `conformance/` from scripted-yaml |
+| `tools/fetch-reference.sh` | fetches scripted-yaml 0.3.0, commit `4bdd9de`, into `.scripted-yaml/` (git-ignored, **read-only**) |
 
 ## Decisions already made
 
@@ -29,7 +28,7 @@ specification and wins over everything else in this repository.
 - Go milestone by milestone (SPEC 13). Each ends green: `cargo test --workspace`,
   `cargo clippy --workspace --all-targets -- -D warnings`, `cargo fmt --check`.
 - Milestone 0 comes first: the conformance suite is how every later step is checked.
-  Generate it from `reference/scripted-yaml` with `bun` (`cd reference/scripted-yaml && bun install`).
+  Generate it from scripted-yaml with `bun` (`sh tools/fetch-reference.sh`, then `bun tools/conformance/generate.ts`).
   It must cover:
   - every formula of `docs/examples/*.yml` with `docs/examples/data.yml` and its host functions;
   - every row of `docs/functions.md`;
@@ -42,7 +41,7 @@ specification and wins over everything else in this repository.
   - the FEEL expressions of dsntk's evaluator tests, run through `feelin` (SPEC 10.1).
 - A case where Scrusted-yaml deliberately differs (SPEC 2.3, 3.8) goes to
   `conformance/differs/` with both answers, never silently into a skip list.
-- Port the relevant tests of `reference/scripted-yaml/test/*.test.ts` to Rust as well:
+- Port the relevant tests of `.scripted-yaml/test/*.test.ts` to Rust as well:
   they hold edge cases the examples do not.
 - Where the spec is silent, do what scripted-yaml does (read its `src/`) and add a line to
   a section "Implementation notes" at the end of `SPEC.md`, as scripted-yaml's SPEC 11 does.

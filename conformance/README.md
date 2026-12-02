@@ -1,6 +1,6 @@
 # Conformance cases
 
-Generated from scripted-yaml 0.3.0 (`reference/scripted-yaml`, commit `4bdd9de`) and
+Generated from scripted-yaml 0.3.0 (commit `4bdd9de`, fetched into `.scripted-yaml/` by `tools/fetch-reference.sh`) and
 `feelin` 8.2.2 by `tools/conformance/`. **Never edited by hand** (SPEC 11): change the
 generator and run it again. Every answer here is what the reference computed; nothing is
 copied from a test or a document by hand.
@@ -19,7 +19,7 @@ copied from a test or a document by hand.
 ## Regenerating
 
 ```sh
-cd reference/scripted-yaml && bun install && cd ../..   # once
+sh tools/fetch-reference.sh                             # once: clones and installs the reference
 bun tools/conformance/generate.ts                       # rewrites everything but feel/dsntk.json
 ```
 
@@ -52,7 +52,7 @@ The crate tarball holds the tests (`src/tests/**/*.rs`); the GitHub repository i
 | `problems/*.json` | one invalid input and the problems scripted-yaml reports |
 | `differs/*.json` | a case where Scrusted-yaml answers otherwise on purpose (SPEC 2.2, 2.3, 3.8), with both answers |
 
-Paths in cases (`file`, keys of `files`, problem files) are relative to `reference/scripted-yaml`;
+Paths in cases (`file`, keys of `files`, problem files) are relative to the root of scripted-yaml;
 inputs written inline by a test keep the name the test gave them (`x.yml`, `demo.yml`, `(text)`).
 
 ## Values: tagged JSON

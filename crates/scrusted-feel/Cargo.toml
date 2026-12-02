@@ -6,6 +6,10 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
+readme = "README.md"
+keywords = ["feel", "dmn", "expression", "rules", "evaluator"]
+categories = ["parser-implementations", "template-engine"]
+documentation = "https://docs.rs/scrusted-feel"
 
 [lints]
 workspace = true

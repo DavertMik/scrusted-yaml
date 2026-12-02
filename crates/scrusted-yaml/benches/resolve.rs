@@ -7,7 +7,7 @@ use std::hint::black_box;
 const RATE_LIMITS: &str = "$vars:\n  plan: { default: free }\n  route: { default: api }\nper_minute!: if vars.plan = \"pro\" then 600 else if vars.plan = \"team\" then 300 else 60\nper_day!: if vars.plan = \"free\" then 1000 else null\nbucket: \"{{ vars.route }}-{{ vars.plan }}\"\n";
 
 fn signup() -> String {
-    std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../reference/scripted-yaml/examples/signup.yml")).unwrap()
+    std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/signup.yml")).unwrap()
 }
 
 /// A file of 300 lines: 30 stages of ten lines, with formulas and text.

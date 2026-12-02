@@ -5,11 +5,11 @@
 import { afterAll } from 'bun:test';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
-import ts from '../../reference/scripted-yaml/node_modules/typescript/lib/typescript.js';
-import { Document } from '../../reference/scripted-yaml/src/document.ts';
-import { ScriptedYaml } from '../../reference/scripted-yaml/src/scripted-yaml.ts';
+import ts from '../../.scripted-yaml/node_modules/typescript/lib/typescript.js';
+import { Document } from '../../.scripted-yaml/src/document.ts';
+import { ScriptedYaml } from '../../.scripted-yaml/src/scripted-yaml.ts';
 
-const REF = resolve(import.meta.dir, '../../reference/scripted-yaml');
+const REF = resolve(import.meta.dir, '../../.scripted-yaml');
 Error.stackTraceLimit = 200;
 
 interface Span {

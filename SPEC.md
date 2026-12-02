@@ -127,7 +127,7 @@ hand-written Pratt parser on top (FEEL's multi-word names and its `in` rule
 need context a parser generator handles badly, and error messages need
 positions).
 
-**dsntk was spiked and is not used** (`docs/dsntk-spike/README.md`). It gives
+**dsntk was spiked and is not used** (a spike, kept in the history of this repository). It gives
 `feelin`'s answer on 213 of 230 cases, and on four traps it gives the right
 answer where `feelin` is wrong. Rust functions can be passed to it. Two
 findings rule it out:
@@ -889,8 +889,8 @@ header comment of the file, and `NOTICE` names it.
 ## 11. Conformance
 
 One suite, shared by both libraries, generated from scripted-yaml and kept
-under `conformance/`. scripted-yaml 0.3.0 (commit `4bdd9de`) is vendored,
-read-only, in `reference/scripted-yaml/`: the generator scripts run it with
+under `conformance/`. scripted-yaml 0.3.0 (commit `4bdd9de`) is fetched into
+`.scripted-yaml/` by `tools/fetch-reference.sh`: the generator scripts run it with
 `bun` to record its answers. Paths in the tables below are relative to it.
 
 | Folder | Source | What a case holds |
@@ -920,7 +920,7 @@ expect:
   (a `feelin` float artefact) and `2.34` with decimals.
 - Dates, times, durations and ranges are also checked against `dsntk` in
   property tests: the same formula through both, and a difference is a bug in
-  one of them (`docs/dsntk-spike/README.md`).
+  one of them.
 - A script in scripted-yaml regenerates `files/` expectations from the TS
   library; a change to them is reviewed like a change to the language.
 

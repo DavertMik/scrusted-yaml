@@ -1,3 +1,0 @@
-$import:
-  ./cycle-b.yml: b
-x!: b.y

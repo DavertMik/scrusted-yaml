@@ -10,7 +10,7 @@ use scrusted_yaml::{ResolveOptions, ScrustedYaml, files::DiskFiles, placeholder,
 fn library() -> ScrustedYaml {
     let f = placeholder("sh");
     ScrustedYaml::builder()
-        .files(DiskFiles::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../../reference/scripted-yaml/examples/pipelines")))
+        .files(DiskFiles::new(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/pipelines")))
         .marker("sh", move |v| f(v))
         .build()
         .unwrap()

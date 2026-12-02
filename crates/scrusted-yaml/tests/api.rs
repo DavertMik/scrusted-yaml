@@ -269,11 +269,19 @@ fn variables_are_listed_and_checked() {
 
 #[test]
 fn templates_are_bundled_byte_for_byte() {
-    for (name, text) in scrusted_yaml::Templates::ALL {
-        let reference =
-            std::fs::read_to_string(format!("{}/../../reference/scripted-yaml/templates/{name}.yml", env!("CARGO_MANIFEST_DIR"))).unwrap();
-        assert_eq!(*text, reference, "{name}");
+    // the conformance cases hold the template texts scripted-yaml 0.3.0 ships
+    let dir = format!("{}/../../conformance/files", env!("CARGO_MANIFEST_DIR"));
+    let mut seen = std::collections::HashSet::new();
+    for entry in std::fs::read_dir(dir).unwrap() {
+        let case: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(entry.unwrap().path()).unwrap()).unwrap();
+        for (name, text) in scrusted_yaml::Templates::ALL {
+            if let Some(reference) = case["files"].get(format!("scripted-yaml/{name}")) {
+                assert_eq!(Some(*text), reference.as_str(), "{name}");
+                seen.insert(*name);
+            }
+        }
     }
+    assert_eq!(seen.len(), scrusted_yaml::Templates::ALL.len());
     let lib = ScrustedYaml::builder().files(MemoryFiles::new()).build().unwrap();
     let problems = lib.validate_text("$extends: scripted-yaml/nope\n", "x.yml");
     assert!(problems[0].message.contains("scripted-yaml/state-machine"), "{problems:?}");
