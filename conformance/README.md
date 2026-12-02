@@ -199,9 +199,9 @@ Inputs of the reference's tests that are left out, and why:
 - 1: names a file that cannot be read
 - 4: passes `base` (FileOptions.base), which a case cannot hold
 - 15: passes data already parsed, not text
-- 5: resolves with host functions passed by the test
+- 27: resolves with host functions passed by the test
 - 7: uses a Files class that names files its own way
-- 10: validated without problems and does not resolve without variables
+- 11: validated without problems and does not resolve without variables
 
 Also left out: `test/cli.test.ts` runs the command in another process, so its fixtures
 (`test/fixtures/cli/`) are taken directly, with the markers and variables its tests use;

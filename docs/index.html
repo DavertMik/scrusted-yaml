@@ -101,6 +101,12 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .promo-links a{font-weight:700;text-decoration:none;padding:11px 18px;border-radius:10px}
 .btn-light{background:#fff;color:#A81E00}
 .btn-line{color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.promo li code{font:500 .88em "Fira Code",monospace;color:#fff;background:rgba(0,0,0,.22);padding:1px 6px;border-radius:5px}
+.pkg{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:9px 16px;border-radius:10px;background:rgba(0,0,0,.25);color:#fff;text-decoration:none;font:600 17px "Fira Code",monospace;border:1px solid rgba(255,255,255,.25)}
+.pkg:hover{background:rgba(0,0,0,.35)}
+.pkg-go{font-family:Figtree,sans-serif}
+.promo-code{margin:14px 0 0;padding:16px 18px;border-radius:12px;background:rgba(0,0,0,.28);color:#fff;font:500 15px/1.8 "Fira Code",monospace;white-space:pre;overflow-x:auto}
+.promo-code .c{color:rgba(255,255,255,.6)}
 .promo a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 
@@ -236,11 +242,17 @@ body.lock{overflow:hidden}
     <h2 id="laravel-h">Laravel Rust</h2>
     <p class="pill">Laravel Rust compiles your app. Scrusted-yaml keeps the rules editable.</p>
     <p class="promo-lead">In PHP you change a file on the server and the next request already runs it. In Rust every change means a rebuild, a restart and a deploy. Scrusted-yaml brings the PHP way back for the parts of your app that change most: edit the rule file, and the running server picks it up on the next request.</p>
+    <a class="pkg" href="https://github.com/DavertMik/scrusted-yaml/tree/main/crates/scrusted-yaml-laravel"><span class="pkg-name">scrusted-yaml-laravel</span><span class="pkg-go" aria-hidden="true">→</span></a>
+    <pre class="promo-code"><span class="c">// src/app.rs</span>
+providers.add(RulesProvider::new(compiled!("config")));
+
+<span class="c"># .env: live when APP_ENV=local, compiled otherwise</span>
+RULES_MODE=auto</pre>
   </div>
   <ul>
-    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg></span><div><b>Like config/ in PHP</b>Edit a file. The app follows.</div></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><div><b>Live in development</b>Save <code>config/*.yml</code>. The next request uses it.</div></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.5 12 12l8.7-4.5M12 22V12"/></svg></span><div><b>Compiled for production</b>Built into the binary. A broken rule fails <code>cargo build</code>.</div></li>
     <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>Not buried in agent code</b>The decisions stay in a file you own.</div></li>
-    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Checked before it goes live</b>Validated, tested, fits your struct.</div></li>
   </ul>
 </section>
 

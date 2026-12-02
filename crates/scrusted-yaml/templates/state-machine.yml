@@ -1,43 +1,46 @@
-# A state machine: states, guarded transitions, effects. The application keeps the state and runs the effects.
+# A state machine: states, guarded events, effects. The application keeps the state and runs the effects.
 #
 # Your file, after `$extends: scripted-yaml/state-machine`:
-#   $schema: { State: [draft, paid] }          the states; a transition to any other is an error
-#   $vars:   { state: { default: draft } }     the first state, and whatever your guards read
-#   $replace:
-#     transitions:                             one row per rule; `$if!` is its guard
-#       - from: draft
-#         on: pay
-#         to: paid
-#         $if!: vars.order.total > 0
-#     effects:                                 what to do on a transition, kept or dropped by `$if!`
-#       - name: receipt
-#         run!js: sendReceipt()
-#         $if!: changed and next = "paid"
+#   states:                                    each state, the events it takes and where they lead
+#     draft:                                   the first state is where the machine starts
+#       pay!: if vars.order.total > 0 then "paid" else null
+#                                              a guard: a formula, null while the event is not allowed
+#       cancel: cancelled
+#     paid:                                    a state without events is final
+#   $functions:                                the jobs, passed by the application
+#     sendReceipt(order):
+#   on:                                        the job for entering a state
+#     paid!: sendReceipt(vars.order)
+#     $any!: audit(vars.order, vars.event)     the job for every move
 
 $schema:
-  required: [transitions*:Transition]
-  optional: [effects*:Effect, allowed, match, changed, next, final, error]
-  Transition:
-    required: [from:State, on, to:State]
-  Effect:
-    key: name
-    required: [name]
-    optional: [run]
-  State: []
+  required: [states]
+  optional: [on, current, here, allowed, changed, next, final, effects, error]
+  rules:
+    - valid!: >-
+        states = null or every event in flatten(for state in get entries(states) return
+          if state.value = null then [] else get entries(state.value))
+        satisfies event.value = null or list contains((get entries(states)).key, event.value)
+      message: An event leads to a state that is not under states
+      # Checked by validate too: a guard is null there, its target is checked by resolve.
+      early: true
 
 $vars:
-  state: { about: The state now. }
+  state: { optional: true, about: The state now. Without it the machine is in its first state. }
   event: { optional: true, about: What happened. Without it the file only tells what may happen. }
 
-transitions: []
-effects: []
+states:
+on:
 
-# The events the state takes now.
-allowed!: transitions[from = vars.state].on
-match!: transitions[from = vars.state and on = vars.event]
+# The state now, and the events it takes: a guarded event is null while its guard is false.
+current!: if vars.state = null then (get entries(states))[1].key else vars.state
+here!: get value(states, current)
+allowed!: if here = null then [] else (get entries(here))[value != null].key
 # Whether the event moves the machine, and where to.
-changed!: count(match) > 0
-next!: if changed then match[1].to else vars.state
-# No transition leaves the next state.
-final!: count(transitions[from = next]) = 0
-error!: if vars.event != null and not(changed) then "Cannot " + vars.event + " from " + vars.state else null
+changed!: vars.event != null and list contains(allowed, vars.event)
+next!: if changed then get value(here, vars.event) else current
+# No event leaves the next state.
+final!: get value(states, next) = null
+# The jobs to dispatch: the one for entering the next state, then the one for every move.
+effects!: if changed and on != null then [get value(on, next), get value(on, "$any")][item != null] else []
+error!: if vars.event != null and not(changed) then "Cannot " + vars.event + " from " + current else null

@@ -1,6 +1,14 @@
 [workspace]
 resolver = "3"
-members = ["crates/scrusted-feel", "crates/scrusted-yaml", "crates/scrusted-yaml-cli"]
+members = [
+    "crates/scrusted-feel",
+    "crates/scrusted-yaml",
+    "crates/scrusted-yaml-cli",
+    "crates/scrusted-yaml-laravel",
+    "crates/scrusted-yaml-laravel-macros",
+]
+# scrusted-yaml-laravel needs Rust 1.99 (laravel-rust); a plain `cargo build` leaves it out.
+default-members = ["crates/scrusted-feel", "crates/scrusted-yaml", "crates/scrusted-yaml-cli", "crates/scrusted-yaml-laravel-macros"]
 
 [workspace.package]
 version = "0.1.1"

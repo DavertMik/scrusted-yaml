@@ -1,0 +1,32 @@
+{
+  "id": "templates/a-patch-of-a-template/an-empty-field-deeper-in-the-base-is-filled-plainly-too-a",
+  "about": "the variables of the test: an empty field deeper in the base is filled plainly too; a field with a value is not",
+  "test": "test/templates.test.ts: a patch of a template > an empty field deeper in the base is filled plainly too; a field with a value is not",
+  "file": "mine.yml",
+  "files": {
+    "mine.yml": "$extends: base.yml\nsite:\n  menu:\n    - Home\n",
+    "base.yml": "site:\n  menu: []\n  title: Shop\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "site": {
+      "menu": [
+        "Home"
+      ],
+      "title": "Shop"
+    }
+  },
+  "merged": {
+    "site": {
+      "menu": [
+        "Home"
+      ],
+      "title": "Shop"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+# rules/orders/order-states.yml
+$extends: scripted-yaml/state-machine
+
+$vars:
+  order:
+    about: total, in_stock
+
+# The application passes these; each returns the job to dispatch.
+$functions:
+  SendReceipt(order):
+  RefundPayment(order):
+  WriteAudit(order, event):
+
+# Each state lists the events it takes and where they lead.
+# A formula is a guard: null means "not now".
+states:
+  draft:
+    pay!: if vars.order.total > 0 then "paid" else null
+    cancel: cancelled
+  paid:
+    ship!: if vars.order.in_stock then "shipped" else null
+    cancel: refunded
+  shipped:
+    deliver: delivered
+    return: refunded
+  delivered:
+  cancelled:
+  refunded:
+
+# The job to dispatch on entering a state; `$any` on every move.
+on:
+  paid!: SendReceipt(vars.order)
+  refunded!: RefundPayment(vars.order)
+  $any!: WriteAudit(vars.order, vars.event)

@@ -15,7 +15,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - run: cargo test --workspace --all-features
-      - run: cargo test --workspace
+      # without the live feature; the Laravel crates would switch it on for the whole workspace
+      - run: cargo test -p scrusted-feel -p scrusted-yaml -p scrusted-yaml-cli
 
   clippy:
     runs-on: ubuntu-latest
@@ -26,7 +27,7 @@ jobs:
           components: clippy
       - uses: Swatinem/rust-cache@v2
       - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
-      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo clippy -p scrusted-feel -p scrusted-yaml -p scrusted-yaml-cli --all-targets -- -D warnings
 
   fmt:
     runs-on: ubuntu-latest

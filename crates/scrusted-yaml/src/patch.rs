@@ -120,6 +120,13 @@ impl Patch<'_> {
             self.problems.error(&at, format!("\"{}\" cannot be used in a patch here", entry.key.raw));
             return;
         }
+        if self.tree.is_map(target)
+            && let Some(slot) = self.tree.get(target, &entry.key.name)
+            && self.empty(slot)
+        {
+            self.put(target, e, None);
+            return;
+        }
         let Some(child) = self.child(target, &entry.key.name) else {
             self.problems
                 .error(&at, format!("\"{}\" matches nothing in the base; a patch adds with $add, $before or $after", entry.key.name));
@@ -137,6 +144,19 @@ impl Patch<'_> {
         }
         let inner = self.tree.entries_of(entry.value).to_vec();
         self.change(&inner, child);
+    }
+
+    /// A slot of the base: a plain key left empty (`states:`, `[]`, `{}`) for the patch to fill by writing it.
+    fn empty(&self, slot: EntryId) -> bool {
+        let entry = self.tree.entry(slot);
+        if entry.key.kind() != KeyKind::Plain {
+            return false;
+        }
+        match &self.tree.node(entry.value).kind {
+            NodeKind::Scalar(s) => s.value.is_null(),
+            NodeKind::List(items) => items.is_empty(),
+            NodeKind::Map(entries) => entries.is_empty(),
+        }
     }
 
     fn replace(&mut self, e: EntryId, target: NodeId) {

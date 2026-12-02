@@ -1,123 +1,61 @@
 {
   "id": "examples/order-states/2",
-  "about": "$tests[2]: An empty order cannot be paid",
+  "about": "cancelling a paid order refunds it",
   "file": "examples/order-states.yml",
   "files": {
-    "examples/order-states.yml": "# State machine: the life of an order, on the bundled template. The application keeps the state and runs the effects.\n\n$extends: scripted-yaml/state-machine\n\n$schema:\n  State: [draft, paid, shipped, delivered, cancelled, refunded]\n\n$vars:\n  state: { default: draft }\n  order: { about: \"total, in_stock\" }\n\n$replace:\n  # One row per rule. `$if!` is the guard: a row whose guard fails is not there.\n  transitions:\n    - from: draft\n      on: pay\n      to: paid\n      $if!: vars.order.total > 0\n    - from: draft\n      on: cancel\n      to: cancelled\n    - from: paid\n      on: ship\n      to: shipped\n      $if!: vars.order.in_stock\n    - from: paid\n      on: cancel\n      to: refunded\n    - from: shipped\n      on: deliver\n      to: delivered\n    - from: shipped\n      on: return\n      to: refunded\n\n  # What the application does on a transition.\n  effects:\n    - name: receipt\n      run!js: sendReceipt(order)\n      $if!: changed and next = \"paid\"\n    - name: refund\n      run!js: refundPayment(order)\n      $if!: changed and next = \"refunded\"\n    - name: audit\n      run!js: audit(order, event)\n      $if!: changed\n\n$tests:\n  - { about: Paying a draft order, vars: { state: draft, event: pay, order: { total: 50, in_stock: true } }, expect: { next: paid, error: null, effects.name: [receipt, audit] } }\n  - { about: An empty order cannot be paid, vars: { state: draft, event: pay, order: { total: 0, in_stock: true } }, expect: { allowed: [cancel], next: draft, error: Cannot pay from draft, effects.name: [] } }\n  - { about: A delivered order is final, vars: { state: shipped, event: deliver, order: { total: 50, in_stock: true } }, expect: { next: delivered, final: true } }\n",
-    "scripted-yaml/state-machine": "# A state machine: states, guarded transitions, effects. The application keeps the state and runs the effects.\n#\n# Your file, after `$extends: scripted-yaml/state-machine`:\n#   $schema: { State: [draft, paid] }          the states; a transition to any other is an error\n#   $vars:   { state: { default: draft } }     the first state, and whatever your guards read\n#   $replace:\n#     transitions:                             one row per rule; `$if!` is its guard\n#       - from: draft\n#         on: pay\n#         to: paid\n#         $if!: vars.order.total > 0\n#     effects:                                 what to do on a transition, kept or dropped by `$if!`\n#       - name: receipt\n#         run!js: sendReceipt()\n#         $if!: changed and next = \"paid\"\n\n$schema:\n  required: [transitions*:Transition]\n  optional: [effects*:Effect, allowed, match, changed, next, final, error]\n  Transition:\n    required: [from:State, on, to:State]\n  Effect:\n    key: name\n    required: [name]\n    optional: [run]\n  State: []\n\n$vars:\n  state: { about: The state now. }\n  event: { optional: true, about: What happened. Without it the file only tells what may happen. }\n\ntransitions: []\neffects: []\n\n# The events the state takes now.\nallowed!: transitions[from = vars.state].on\nmatch!: transitions[from = vars.state and on = vars.event]\n# Whether the event moves the machine, and where to.\nchanged!: count(match) > 0\nnext!: if changed then match[1].to else vars.state\n# No transition leaves the next state.\nfinal!: count(transitions[from = next]) = 0\nerror!: if vars.event != null and not(changed) then \"Cannot \" + vars.event + \" from \" + vars.state else null\n"
+    "examples/order-states.yml": "# State machine: the life of an order, on the bundled template. The application keeps the state and runs the effects.\n\n$extends: scripted-yaml/state-machine\n\n$vars:\n  order:\n    about: total, in_stock\n\n# The application passes these; each returns the job to dispatch.\n$functions:\n  sendReceipt(order):\n  refundPayment(order):\n  audit(order, event):\n\n# Each state lists the events it takes and where they lead.\n# A formula is a guard: null means \"not now\".\nstates:\n  draft:\n    pay!: if vars.order.total > 0 then \"paid\" else null\n    cancel: cancelled\n  paid:\n    ship!: if vars.order.in_stock then \"shipped\" else null\n    cancel: refunded\n  shipped:\n    deliver: delivered\n    return: refunded\n  delivered:\n  cancelled:\n  refunded:\n\n# The job to dispatch on entering a state; `$any` on every move.\non:\n  paid!: sendReceipt(vars.order)\n  refunded!: refundPayment(vars.order)\n  $any!: audit(vars.order, vars.event)\n",
+    "scripted-yaml/state-machine": "# A state machine: states, guarded events, effects. The application keeps the state and runs the effects.\n#\n# Your file, after `$extends: scripted-yaml/state-machine`:\n#   states:                                    each state, the events it takes and where they lead\n#     draft:                                   the first state is where the machine starts\n#       pay!: if vars.order.total > 0 then \"paid\" else null\n#                                              a guard: a formula, null while the event is not allowed\n#       cancel: cancelled\n#     paid:                                    a state without events is final\n#   $functions:                                the jobs, passed by the application\n#     sendReceipt(order):\n#   on:                                        the job for entering a state\n#     paid!: sendReceipt(vars.order)\n#     $any!: audit(vars.order, vars.event)     the job for every move\n\n$schema:\n  required: [states]\n  optional: [on, current, here, allowed, changed, next, final, effects, error]\n  rules:\n    - valid!: >-\n        states = null or every event in flatten(for state in get entries(states) return\n          if state.value = null then [] else get entries(state.value))\n        satisfies event.value = null or list contains((get entries(states)).key, event.value)\n      message: An event leads to a state that is not under states\n      # Checked by validate too: a guard is null there, its target is checked by resolve.\n      early: true\n\n$vars:\n  state: { optional: true, about: The state now. Without it the machine is in its first state. }\n  event: { optional: true, about: What happened. Without it the file only tells what may happen. }\n\nstates:\non:\n\n# The state now, and the events it takes: a guarded event is null while its guard is false.\ncurrent!: if vars.state = null then (get entries(states))[1].key else vars.state\nhere!: get value(states, current)\nallowed!: if here = null then [] else (get entries(here))[value != null].key\n# Whether the event moves the machine, and where to.\nchanged!: vars.event != null and list contains(allowed, vars.event)\nnext!: if changed then get value(here, vars.event) else current\n# No event leaves the next state.\nfinal!: get value(states, next) = null\n# The jobs to dispatch: the one for entering the next state, then the one for every move.\neffects!: if changed and on != null then [get value(on, next), get value(on, \"$any\")][item != null] else []\nerror!: if vars.event != null and not(changed) then \"Cannot \" + vars.event + \" from \" + current else null\n"
   },
-  "markers": [
-    "js"
-  ],
+  "markers": [],
   "computed": [],
   "strict": false,
   "vars": {
-    "state": "draft",
-    "event": "pay",
+    "state": "paid",
+    "event": "cancel",
     "order": {
-      "total": 0,
+      "total": 20,
       "in_stock": true
     }
   },
   "functions": [],
   "problems": [],
-  "result": {
-    "transitions": [
-      {
-        "from": "draft",
-        "on": "cancel",
-        "to": "cancelled"
-      },
-      {
-        "from": "paid",
-        "on": "ship",
-        "to": "shipped"
-      },
-      {
-        "from": "paid",
-        "on": "cancel",
-        "to": "refunded"
-      },
-      {
-        "from": "shipped",
-        "on": "deliver",
-        "to": "delivered"
-      },
-      {
-        "from": "shipped",
-        "on": "return",
-        "to": "refunded"
-      }
-    ],
-    "effects": [],
-    "allowed": [
-      "cancel"
-    ],
-    "match": [],
-    "changed": false,
-    "next": "draft",
-    "final": false,
-    "error": "Cannot pay from draft"
-  },
-  "tests": [
+  "resolveError": [
     {
-      "about": "Paying a draft order",
-      "passed": true,
-      "failures": []
-    },
-    {
-      "about": "An empty order cannot be paid",
-      "passed": true,
-      "failures": []
-    },
-    {
-      "about": "A delivered order is final",
-      "passed": true,
-      "failures": []
+      "file": "examples/order-states.yml",
+      "line": 10,
+      "key": "$functions",
+      "severity": "error",
+      "message": "the function \"sendReceipt\" is declared in $functions for the application to pass; it was not passed; the function \"refundPayment\" is declared in $functions for the application to pass; it was not passed; the function \"audit\" is declared in $functions for the application to pass; it was not passed"
     }
   ],
   "merged": {
     "$schema": {
       "required": [
-        "transitions*:Transition"
+        "states"
       ],
       "optional": [
-        "effects*:Effect",
+        "on",
+        "current",
+        "here",
         "allowed",
-        "match",
         "changed",
         "next",
         "final",
+        "effects",
         "error"
       ],
-      "Transition": {
-        "required": [
-          "from:State",
-          "on",
-          "to:State"
-        ]
-      },
-      "Effect": {
-        "key": "name",
-        "required": [
-          "name"
-        ],
-        "optional": [
-          "run"
-        ]
-      },
-      "State": [
-        "draft",
-        "paid",
-        "shipped",
-        "delivered",
-        "cancelled",
-        "refunded"
+      "rules": [
+        {
+          "valid!": "states = null or every event in flatten(for state in get entries(states) return\n  if state.value = null then [] else get entries(state.value))\nsatisfies event.value = null or list contains((get entries(states)).key, event.value)",
+          "message": "An event leads to a state that is not under states",
+          "early": true
+        }
       ]
     },
     "$vars": {
       "state": {
-        "default": "draft"
+        "optional": true,
+        "about": "The state now. Without it the machine is in its first state."
       },
       "event": {
         "optional": true,
@@ -127,117 +65,40 @@
         "about": "total, in_stock"
       }
     },
-    "transitions": [
-      {
-        "from": "draft",
-        "on": "pay",
-        "to": "paid",
-        "$if!": "vars.order.total > 0"
+    "states": {
+      "draft": {
+        "pay!": "if vars.order.total > 0 then \"paid\" else null",
+        "cancel": "cancelled"
       },
-      {
-        "from": "draft",
-        "on": "cancel",
-        "to": "cancelled"
+      "paid": {
+        "ship!": "if vars.order.in_stock then \"shipped\" else null",
+        "cancel": "refunded"
       },
-      {
-        "from": "paid",
-        "on": "ship",
-        "to": "shipped",
-        "$if!": "vars.order.in_stock"
+      "shipped": {
+        "deliver": "delivered",
+        "return": "refunded"
       },
-      {
-        "from": "paid",
-        "on": "cancel",
-        "to": "refunded"
-      },
-      {
-        "from": "shipped",
-        "on": "deliver",
-        "to": "delivered"
-      },
-      {
-        "from": "shipped",
-        "on": "return",
-        "to": "refunded"
-      }
-    ],
-    "effects": [
-      {
-        "name": "receipt",
-        "run!js": "sendReceipt(order)",
-        "$if!": "changed and next = \"paid\""
-      },
-      {
-        "name": "refund",
-        "run!js": "refundPayment(order)",
-        "$if!": "changed and next = \"refunded\""
-      },
-      {
-        "name": "audit",
-        "run!js": "audit(order, event)",
-        "$if!": "changed"
-      }
-    ],
-    "allowed!": "transitions[from = vars.state].on",
-    "match!": "transitions[from = vars.state and on = vars.event]",
-    "changed!": "count(match) > 0",
-    "next!": "if changed then match[1].to else vars.state",
-    "final!": "count(transitions[from = next]) = 0",
-    "error!": "if vars.event != null and not(changed) then \"Cannot \" + vars.event + \" from \" + vars.state else null",
-    "$tests": [
-      {
-        "about": "Paying a draft order",
-        "vars": {
-          "state": "draft",
-          "event": "pay",
-          "order": {
-            "total": 50,
-            "in_stock": true
-          }
-        },
-        "expect": {
-          "next": "paid",
-          "error": null,
-          "effects.name": [
-            "receipt",
-            "audit"
-          ]
-        }
-      },
-      {
-        "about": "An empty order cannot be paid",
-        "vars": {
-          "state": "draft",
-          "event": "pay",
-          "order": {
-            "total": 0,
-            "in_stock": true
-          }
-        },
-        "expect": {
-          "allowed": [
-            "cancel"
-          ],
-          "next": "draft",
-          "error": "Cannot pay from draft",
-          "effects.name": []
-        }
-      },
-      {
-        "about": "A delivered order is final",
-        "vars": {
-          "state": "shipped",
-          "event": "deliver",
-          "order": {
-            "total": 50,
-            "in_stock": true
-          }
-        },
-        "expect": {
-          "next": "delivered",
-          "final": true
-        }
-      }
-    ]
+      "delivered": null,
+      "cancelled": null,
+      "refunded": null
+    },
+    "on": {
+      "paid!": "sendReceipt(vars.order)",
+      "refunded!": "refundPayment(vars.order)",
+      "$any!": "audit(vars.order, vars.event)"
+    },
+    "current!": "if vars.state = null then (get entries(states))[1].key else vars.state",
+    "here!": "get value(states, current)",
+    "allowed!": "if here = null then [] else (get entries(here))[value != null].key",
+    "changed!": "vars.event != null and list contains(allowed, vars.event)",
+    "next!": "if changed then get value(here, vars.event) else current",
+    "final!": "get value(states, next) = null",
+    "effects!": "if changed and on != null then [get value(on, next), get value(on, \"$any\")][item != null] else []",
+    "error!": "if vars.event != null and not(changed) then \"Cannot \" + vars.event + \" from \" + current else null",
+    "$functions": {
+      "sendReceipt(order)": null,
+      "refundPayment(order)": null,
+      "audit(order, event)": null
+    }
   }
 }

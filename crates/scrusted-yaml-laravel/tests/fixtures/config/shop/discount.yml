@@ -1,0 +1,4 @@
+$vars:
+  total: { about: "order total" }
+
+percent!: if vars.total >= 100 then 10 else 0

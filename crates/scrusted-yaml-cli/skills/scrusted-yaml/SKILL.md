@@ -268,7 +268,8 @@ checks:
 The result has the checks `gdpr, auth, quota, vat`. Every change says what it does: `$replace`
 overwrites fields that exist; `$before` / `$after` add items to a list, beside one item, or text to
 a text field; `$add` adds entries to a map; `$remove` drops entries; `base` is the inherited value.
-A plain field in a patch is an error, and so is a key the base does not have.
+A plain field in a patch is an error, and so is a key the base does not have, except a field the
+base leaves empty (`states:`, `[]`, `{}`): the patch writes that one plainly.
 `$extends: scripted-yaml/state-machine` (also `navigation-ui`, `forms`) builds on a bundled
 template: run `scrusted-yaml templates`, and read the comment at the top of the template first.
 `scrusted-yaml merged patch.yml` prints the patch with its base applied.

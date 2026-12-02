@@ -15,6 +15,7 @@ files you can read and change, and let your Rust application run them.
 **[See the examples side by side →](https://davertmik.github.io/scrusted-yaml/)** Rust code today, the rule file, and the Rust code that reads it, with a live reload simulation.
 
 - **Live reload.** Edit a rule file on a running server. The change goes live only after it validates and its tests pass, in one atomic swap; a broken change is refused and the previous version keeps serving.
+- **Built for [Laravel Rust](https://laravel.com/rust).** [`scrusted-yaml-laravel`](crates/scrusted-yaml-laravel) reads `config/*.yml` live in development and compiles them into the binary for production, where a broken rule fails `cargo build`.
 - **Typed results.** A file resolves into your own `serde` structs. A change that no longer fits the struct is refused at reload, not discovered on a request.
 - **Fast.** Formulas are parsed once. Resolving is synchronous, `Send + Sync`, and takes microseconds, so it runs inside a request handler.
 - **Safe to edit.** The validator refuses the formula mistakes that silently give a wrong answer, and evaluation has limits on steps, depth and time.
@@ -130,6 +131,11 @@ The command line, to validate and test rule files in CI:
 cargo install scrusted-yaml-cli
 ```
 
+In a [Laravel Rust](https://laravel.com/rust) application, use
+[`scrusted-yaml-laravel`](crates/scrusted-yaml-laravel) instead: a service provider that reads
+`config/*.yml` live in development and compiles the files into the binary for production
+([below](#laravel-rust)).
+
 The FEEL evaluator alone is the crate `scrusted-feel`.
 
 ### When not to use it
@@ -218,6 +224,24 @@ SCRUSTED.on_reload(|event| match event {
 | an item added to a table or list (a plan, a menu item, a transition) | live, when Rust reads it through a field it already has |
 | a new field your Rust struct must read | deploy: the struct changes |
 | a new marker or host function | deploy: a file can only call what the app passes |
+
+## Laravel Rust
+
+[`scrusted-yaml-laravel`](crates/scrusted-yaml-laravel) wires all of this into a Laravel Rust
+application with one service provider and one switch:
+
+```rust,ignore
+providers.add(RulesProvider::new(compiled!("config")).shape::<Limits>("rate-limits.yml"));
+```
+
+| `RULES_MODE` | Rules come from |
+|---|---|
+| `auto` (default) | `live` when `APP_ENV=local`, `compiled` otherwise |
+| `live` | `config/*.yml` on disk, reloaded on save through the gates above |
+| `compiled` | built into the binary; `compiled!` runs the same checks and `$tests` during `cargo build`, so a broken rule fails the build |
+
+Handlers take `Inject<Rules>`, and `laravel rules:status` and `laravel rules:test` come with
+it. See [its README](crates/scrusted-yaml-laravel/README.md).
 
 ## Examples
 
@@ -481,55 +505,47 @@ pays 225, and is offered Express. Numbers are decimals: money adds up exactly.
 
 ### 5. Order processing as a state machine
 
-Built on the bundled template `scripted-yaml/state-machine`. The file lists the
-transitions and their guards; the template computes the next state, the events
-allowed now, and the effects to run. The marker `job` turns each `run!job:`
-into a job the application dispatches.
+Built on the bundled template `scripted-yaml/state-machine`. Each state lists the
+events it takes and where they lead; a guard is a formula that gives the next state,
+or null while the event is not allowed. `on` names the job to dispatch on entering a
+state, and `$any` the one for every move. The jobs come from functions the file
+declares and the application passes, so `validate` refuses a name nobody declared.
 
 ```yaml
 # rules/orders/order-states.yml
 $extends: scripted-yaml/state-machine
 
-$schema:
-  State: [draft, paid, shipped, delivered, cancelled, refunded]
-
 $vars:
-  state: { default: draft }
-  order: { about: "total, in_stock" }
+  order:
+    about: total, in_stock
 
-$replace:
-  transitions:
-    - from: draft
-      on: pay
-      to: paid
-      $if!: vars.order.total > 0
-    - from: draft
-      on: cancel
-      to: cancelled
-    - from: paid
-      on: ship
-      to: shipped
-      $if!: vars.order.in_stock
-    - from: paid
-      on: cancel
-      to: refunded
-    - from: shipped
-      on: deliver
-      to: delivered
-    - from: shipped
-      on: return
-      to: refunded
+# The application passes these; each returns the job to dispatch.
+$functions:
+  SendReceipt(order):
+  RefundPayment(order):
+  WriteAudit(order, event):
 
-  effects:
-    - name: receipt
-      run!job: SendReceipt
-      $if!: changed and next = "paid"
-    - name: refund
-      run!job: RefundPayment
-      $if!: changed and next = "refunded"
-    - name: audit
-      run!job: WriteAudit
-      $if!: changed
+# Each state lists the events it takes and where they lead.
+# A formula is a guard: null means "not now".
+states:
+  draft:
+    pay!: if vars.order.total > 0 then "paid" else null
+    cancel: cancelled
+  paid:
+    ship!: if vars.order.in_stock then "shipped" else null
+    cancel: refunded
+  shipped:
+    deliver: delivered
+    return: refunded
+  delivered:
+  cancelled:
+  refunded:
+
+# The job to dispatch on entering a state; `$any` on every move.
+on:
+  paid!: SendReceipt(vars.order)
+  refunded!: RefundPayment(vars.order)
+  $any!: WriteAudit(vars.order, vars.event)
 ```
 
 ```rust,ignore
@@ -538,13 +554,18 @@ struct Machine {
     next: State,
     allowed: Vec<Event>,
     error: Option<String>,
-    effects: Vec<Effect>,
+    effects: Vec<Marked<Job>>,   // the jobs the declared functions built
 }
 
 #[derive(Deserialize)]
-struct Effect {
-    name: String,
-    run: Marked<Job>,   // what the `job` marker returned
+struct OrderRef { id: u64 }
+
+// each declared function builds a job and does nothing else: resolving is synchronous
+fn jobs() -> Functions {
+    Functions::new()
+        .add("SendReceipt", |o: Typed<OrderRef>| Ok::<_, HostError>(Job::value(SendReceipt { order_id: o.0.id })))
+        .add("RefundPayment", |o: Typed<OrderRef>| Ok::<_, HostError>(Job::value(RefundPayment { order_id: o.0.id })))
+        .add("WriteAudit", |o: Typed<OrderRef>, event: String| Ok::<_, HostError>(Job::value(WriteAudit { order_id: o.0.id, event })))
 }
 
 pub async fn fire(order: &mut Order, event: Event) -> laravel::Result<()> {
@@ -552,27 +573,28 @@ pub async fn fire(order: &mut Order, event: Event) -> laravel::Result<()> {
         state: order.state,
         event: event,
         order: &*order,
-    }, &ResolveOptions::default())?;
+    }, &ResolveOptions::default().functions(jobs()))?;
     if let Some(error) = machine.error {
         return Err(Error::conflict(error));   // "Cannot ship from draft"
     }
     order.state = machine.next;
     order.save().await?;
-    for effect in machine.effects {
-        effect.run.get().dispatch_for(order).await?;
+    for job in machine.effects {
+        job.get().dispatch().await?;
     }
     Ok(())
 }
 
 // the buttons on the order page: the same file, without an event
 pub fn actions(order: &Order) -> Vec<Event> {
-    SCRUSTED.resolve_as::<Machine>("orders/order-states.yml", &vars! { state: order.state, order: order }, &ResolveOptions::default())
+    SCRUSTED.resolve_as::<Machine>("orders/order-states.yml", &vars! { state: order.state, order: order }, &ResolveOptions::default().functions(jobs()))
         .map(|machine| machine.allowed)
         .unwrap_or_default()
 }
 ```
 
-Shipping a paid order in stock moves it to `shipped` and runs only `audit`.
+`Job::value` wraps a job as a `Value::Host`, so it comes back in `effects` as itself.
+Shipping a paid order in stock moves it to `shipped` and dispatches only `WriteAudit`.
 A new state needs a variant in the Rust enum first: the shape gate refuses a
 file that names one Rust does not know.
 

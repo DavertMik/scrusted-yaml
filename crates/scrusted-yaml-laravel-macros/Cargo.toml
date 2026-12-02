@@ -1,0 +1,25 @@
+[package]
+name = "scrusted-yaml-laravel-macros"
+description = "The compiled! macro of scrusted-yaml-laravel: checks rule files and builds them into the binary."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+keywords = ["yaml", "laravel", "rules", "config"]
+categories = ["config"]
+
+[lib]
+proc-macro = true
+
+[lints]
+workspace = true
+
+[dependencies]
+proc-macro2 = "1"
+quote = "1"
+scrusted-yaml = { version = "0.1.1", path = "../scrusted-yaml", features = ["live"] }
+syn = { version = "2", features = ["full"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"

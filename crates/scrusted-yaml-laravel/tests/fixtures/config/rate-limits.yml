@@ -1,0 +1,26 @@
+$vars:
+  plan: { about: "free, pro or team" }
+
+plans:
+  free:
+    per_minute: 60
+  pro:
+    per_minute: 600
+  team:
+    per_minute: 3000
+
+per_minute!: get value(plans, vars.plan).per_minute
+burst!: per_minute / 10
+
+$tests:
+  - about: free gets 60 a minute
+    vars:
+      plan: free
+    expect:
+      per_minute: 60
+      burst: 6
+  - about: team gets 3000 a minute
+    vars:
+      plan: team
+    expect:
+      per_minute: 3000
