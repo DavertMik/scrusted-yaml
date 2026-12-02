@@ -105,7 +105,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .case+.case{border-top:1px solid var(--edge)}
 .chead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .chead h2 .num{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;margin-right:12px;border-radius:9px;background:var(--red);color:#fff;font-size:.62em;vertical-align:.18em}
-.live{font-size:18px;color:var(--muted);margin:8px 0 0;max-width:80ch}
+.live{font-size:18px;color:var(--muted);margin:8px 0 22px;max-width:80ch}
 .seam{margin:10px 0 18px;font-size:16px;color:var(--muted)}
 .seam summary{cursor:pointer;color:var(--ink);font-weight:600;width:fit-content;list-style:none;display:flex;gap:8px;align-items:center}
 .seam summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg);transition:transform .15s}
@@ -207,8 +207,7 @@ body.lock{overflow:hidden}
 <section class="promo" id="laravel" aria-labelledby="laravel-h">
   <div>
     <h2 id="laravel-h">Laravel Rust compiles your app. Scrusted-yaml keeps the rules editable.</h2>
-    <p class="promo-lead">In Laravel Rust, agents write the code and the compiler checks it. So a free-plan limit, a discount or who may publish a post ends up compiled too, and changing it takes a rebuild and a deploy. Keep those parts in YAML: your app reads them as typed structs and picks up an edit without a restart.</p>
-    <div class="promo-links"><a class="btn-light" href="https://github.com/DavertMik/scrusted-yaml#readme">Get started</a><a class="btn-line" href="https://laravel.com/rust">Laravel Rust</a></div>
+    <p class="promo-lead">In PHP you change a file on the server and the next request already runs it. In Rust every change means a rebuild, a restart and a deploy. Scrusted-yaml brings the PHP way back for the parts of your app that change most: edit the rule file, and the running server picks it up on the next request.</p>
   </div>
   <ul>
     <li><b>Like config/ in Laravel PHP</b>You edited a config file and refreshed the page. Rule files bring that back in Rust, for conditions and formulas as well as values.</li>
@@ -984,7 +983,6 @@ const gut=i=>'<div class="gut" data-g="'+i+'" role="separator" aria-orientation=
 document.getElementById('cases').innerHTML=cases.map((c,i)=>`
 <section class="case" id="${c.id}" aria-labelledby="${c.id}-h">
   <div class="chead"><div><h2 id="${c.id}-h"><span class="num">${i+1}</span>${esc(c.title)}</h2><p class="live">${c.live}</p></div><button class="fsb" data-fs="${c.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button></div>
-  <details class="seam"><summary>Where it plugs in</summary><p>${c.seam}</p></details>
   <div class="cmp">${pane(c,'rust',COLS[0][1])}${gut(0)}${pane(c,'yaml',COLS[1][1])}${gut(1)}${pane(c,'after',COLS[2][1])}</div>
   ${c.demo?'<div class="demo">'+demoHtml()+'</div>':''}
 </section>`).join('');
