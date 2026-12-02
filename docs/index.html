@@ -86,6 +86,20 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .log .v{color:#ff8a7a}.log .x{color:#ffb4a8}
 .cap{font-size:15px;color:var(--muted);margin:10px 0 0}
 
+
+/* Laravel for Rust panel */
+.promo{background:#F53003;color:#fff;border-radius:22px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin:clamp(16px,2vw,32px) 0}
+.promo h2{font-size:clamp(30px,3.4vw,46px);font-weight:800;letter-spacing:-.03em}
+.promo-lead{font-size:clamp(18px,1.4vw,21px);line-height:1.5;margin:16px 0 0;color:#fff;opacity:.95;max-width:46ch}
+.promo ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.promo li{font-size:18px;line-height:1.5;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.promo li b{display:block;font-size:19px;margin-bottom:2px}
+.promo-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.promo-links a{font-weight:700;text-decoration:none;padding:11px 18px;border-radius:10px}
+.btn-light{background:#fff;color:#c42500}
+.btn-line{color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.promo a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
 /* cases */
 .case{padding:clamp(40px,4vw,64px) 0 8px}
 .case+.case{border-top:1px solid var(--edge)}
@@ -148,7 +162,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px}
 
 body.lock{overflow:hidden}
 .case.fs{position:fixed;inset:0;z-index:50;margin:0;border:0;background:var(--bg);overflow:auto;padding:20px clamp(12px,2vw,28px) 32px}
-@media(max-width:1100px){.hero,.why,.reload{grid-template-columns:minmax(0,1fr)}.tools .ghost{display:none}}
+@media(max-width:1100px){.hero,.why,.reload,.promo{grid-template-columns:minmax(0,1fr)}.tools .ghost{display:none}}
 @media(max-width:900px){.cmp{grid-template-columns:minmax(0,1fr);gap:12px}.gut{display:none}.sm,.two{grid-template-columns:minmax(0,1fr)}.scroll{display:none}}
 @media(max-width:600px){body{font-size:16px}.steps{gap:3px}.step{font-size:12px;padding:8px 2px}.step small{display:none}table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);color:var(--muted);flex:none}}
 @media(prefers-reduced-motion:reduce){.cmp .pane,.step,.gut::before,.seam summary::before{transition:none}}
@@ -190,31 +204,18 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
-<section class="band" id="reload" aria-labelledby="reload-h"><div class="reload">
+<section class="promo" id="laravel" aria-labelledby="laravel-h">
   <div>
-    <h2 id="reload-h">Live reload</h2>
-    <p>Save a change to <code>rate-limits.yml</code> while requests keep running. It goes live only if it passes every check.</p>
-    <div class="served">Serving <span class="badge" id="ver">rate-limits.yml v1</span><span id="cfg">free 60/min · pro 600/min</span></div>
-    <div class="steps" id="steps">
-      <div class="step" data-s="0">Parsed<small>YAML, FEEL</small></div>
-      <div class="step" data-s="1">Validated<small>names, schema</small></div>
-      <div class="step" data-s="2">$tests<small>examples pass</small></div>
-      <div class="step" data-s="3">Rust shape<small>struct Limits</small></div>
-      <div class="step" data-s="4">Swapped<small>atomic</small></div>
-    </div>
-    <div class="btns">
-      <button class="primary" id="b-good">Save: free 60 → 90/min</button>
-      <button id="b-typo">Save a typo</button>
-      <button id="b-test">Save a wrong type</button>
-      <button id="b-reset">Reset</button>
-    </div>
-    <div class="verdict" id="verdict" role="status"></div>
+    <h2 id="laravel-h">Made for Laravel for Rust</h2>
+    <p class="promo-lead">Laravel for Rust gives you the routes, middleware, policies, notifications and workflows. Scrusted-yaml keeps the decisions inside them in files you can read and change.</p>
+    <div class="promo-links"><a class="btn-light" href="https://laravel.com/rust/docs">Laravel for Rust docs</a><a class="btn-line" href="https://github.com/DavertMik/scrusted-yaml#readme">Get started</a></div>
   </div>
-  <div>
-    <div class="log" id="log" aria-live="off"></div>
-    <p class="cap">Each line is a request: plan, route, and the limit it got.</p>
-  </div>
-</div></section>
+  <ul>
+    <li><b>Configurable.</b> Change a limit, a permission or a price in YAML. No rebuild, no deploy.</li>
+    <li><b>Visible.</b> Business logic is a file your team reads, not code an agent wrote and buried in a handler.</li>
+    <li><b>Safe.</b> A change goes live only after it validates, its tests pass and it still fits your Rust types.</li>
+  </ul>
+</section>
 
 <div id="cases"></div>
 
@@ -974,7 +975,7 @@ fn shared_props(request: &Request) -> laravel::Result<Navigation> {
 
 const NAV={'rate-limits':'Rate limits',throttling:'Throttling',validation:'Validation',notifications:'Notifications',authorization:'Authorization',workflows:'Workflows','order-states':'Order states',pricing:'Pricing',navigation:'Navigation UI'};
 const COLS=[['rust','Rust today'],['yaml','Rules'],['after','Rules applied in Rust with Scrusted-yaml']];
-document.getElementById('toc').innerHTML='<a href="#reload">Live reload</a>'+cases.map(c=>'<a href="#'+c.id+'">'+NAV[c.id]+'</a>').join('')+'<a href="#guarantees">Guarantees</a>';
+document.getElementById('toc').innerHTML='<a href="#laravel">Laravel</a>'+cases.map(c=>'<a href="#'+c.id+'">'+NAV[c.id]+'</a>').join('')+'<a href="#guarantees">Guarantees</a>';
 const pane=(c,k,label)=>{
   const file=k==='yaml'?(c.yaml.match(/^# (\S+)/)||[,''])[1]:'';
   return '<div class="pane'+(k==='yaml'?' sel':'')+'" data-col="'+k+'" tabindex="0" aria-current="'+(k==='yaml')+'"><header><span class="lbl">'+label+'</span>'+(file?'<span class="file">'+esc(file)+'</span>':'')+'<button data-copy="'+c.id+'" data-k="'+k+'">Copy</button></header><pre>'+lines(hl(k==='yaml'?'yaml':'rust',c[k]))+'</pre></div>';
@@ -1094,47 +1095,6 @@ if(smEl){
   smEl.addEventListener('change',()=>{sm.last=null;drawSm()});
   drawSm();
 }
-
-/* ---------- live reload simulation (mirrors rate-limits.yml) ---------- */
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let live={v:1,plans:{free:60,pro:600,enterprise:3000},routes:{uploads:6,search:2}},busy=false;
-const log=document.getElementById('log'),steps=[...document.querySelectorAll('.step')];
-function limitFor(cfg,plan,route){const pm=cfg.plans[plan],s=cfg.routes[route];return s?Math.floor(pm/s):pm}
-function addLine(html){const d=document.createElement('div');d.innerHTML=html;log.appendChild(d);while(log.children.length>9)log.firstChild.remove()}
-function tick(){
-  const plans=['free','pro','enterprise'],routes=['api','uploads','search'];
-  const p=plans[Math.random()*3|0],r=routes[Math.random()*3|0],t=new Date().toTimeString().slice(0,8);
-  addLine(esc(t)+'  '+p.padEnd(10)+' /'+r.padEnd(8)+' → <span class="v">'+limitFor(live,p,r)+'/min</span>  v'+live.v);
-}
-function served(){
-  document.getElementById('ver').textContent='rate-limits.yml v'+live.v;
-  document.getElementById('cfg').textContent='free '+live.plans.free+'/min · pro '+live.plans.pro+'/min';
-}
-const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
-async function save(change){
-  if(busy)return;busy=true;
-  const v=document.getElementById('verdict');v.className='verdict';v.textContent='';
-  steps.forEach(s=>s.className='step');
-  for(let i=0;i<5;i++){
-    steps[i].classList.add('run');await wait(420);steps[i].classList.remove('run');
-    if(change.failAt===i){
-      steps[i].classList.add('fail');
-      v.className='verdict bad';v.textContent=change.problem+' Still serving v'+live.v+'.';
-      addLine('<span class="x">reload refused: '+esc(change.short)+'</span>');
-      busy=false;return;
-    }
-    steps[i].classList.add('pass');
-  }
-  live={v:live.v+1,plans:{...live.plans,...change.plans},routes:{...live.routes,...change.routes}};
-  served();v.className='verdict ok';v.textContent='Swapped. The next request reads v'+live.v+'; requests already running finish on v'+(live.v-1)+'.';
-  addLine('<span class="v">reload: v'+live.v+' is live</span>');busy=false;
-}
-document.getElementById('b-good').onclick=()=>save({plans:{free:live.plans.free===60?90:live.plans.free+30}});
-document.getElementById('b-typo').onclick=()=>save({failAt:1,short:'unknown name vars.plna',problem:'rate-limits.yml:25  limit!  unknown name "vars.plna"; did you mean "vars.plan"?'});
-document.getElementById('b-test').onclick=()=>save({failAt:3,short:'per_minute is not a number',problem:'rate-limits.yml  plans.free.per_minute  Limits.per_minute is u32, the file gives "sixty".'});
-document.getElementById('b-reset').onclick=()=>{if(busy)return;live={v:1,plans:{free:60,pro:600,enterprise:3000},routes:{uploads:6,search:2}};served();steps.forEach(s=>s.className='step');document.getElementById('verdict').textContent='';log.innerHTML=''};
-for(let i=0;i<6;i++)tick();
-const timer=setInterval(tick,1300);
 
 /* ---------- guarantees ---------- */
 document.getElementById('setup').innerHTML=lines(hlRust(R`// Cargo.toml: scrusted-yaml = { version = "0.1", features = ["live"] }
