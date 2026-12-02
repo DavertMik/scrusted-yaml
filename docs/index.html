@@ -239,9 +239,9 @@ body.lock{overflow:hidden}
 
 <section class="promo" id="laravel" aria-labelledby="laravel-h">
   <div>
-    <h2 id="laravel-h">Laravel Rust</h2>
+    <h2 id="laravel-h">For Laravel Rust</h2>
     <p class="pill">Laravel Rust compiles your app. Scrusted-yaml keeps the rules editable.</p>
-    <p class="promo-lead">In PHP you change a file on the server and the next request already runs it. In Rust every change means a rebuild, a restart and a deploy. Scrusted-yaml brings the PHP way back for the parts of your app that change most: edit the rule file, and the running server picks it up on the next request.</p>
+    <p class="promo-lead">In PHP, the next request runs the file you just saved. In Rust, every change means a rebuild and a deploy. Scrusted-yaml brings the PHP way back for your rules.</p>
     <a class="pkg" href="https://github.com/DavertMik/scrusted-yaml/tree/main/crates/scrusted-yaml-laravel"><span class="pkg-name">scrusted-yaml-laravel</span><span class="pkg-go" aria-hidden="true">→</span></a>
     <pre class="promo-code"><span class="c">// src/app.rs</span>
 providers.add(RulesProvider::new(compiled!("config")));
@@ -751,7 +751,7 @@ impl OnboardUser {
 }`},
 
 {id:'order-states',title:'Order processing as a state machine',
-seam:'One call gives the next state, the events allowed now (for the buttons) and the effects to run. A marker turns <code>run!job:</code> into a job the app dispatches.',
+seam:'One call gives the next state, the events allowed now (for the buttons) and the jobs to dispatch. The jobs come from functions the file declares and the app passes.',
 live:'Transitions and their guards, which effects run on which transition. New states need the Rust enum to know them.',
 rust:R`pub async fn fire(order: &mut Order, event: Event) -> laravel::Result<()> {
     use {State::*, Event::*};
@@ -775,78 +775,77 @@ rust:R`pub async fn fire(order: &mut Order, event: Event) -> laravel::Result<()>
 yaml:R`# rules/orders/order-states.yml
 $extends: scripted-yaml/state-machine
 
-$schema:
-  State: [draft, paid, shipped, delivered, cancelled, refunded]
-
 $vars:
-  state: { default: draft }
-  order: { about: "total, in_stock" }
+  order:
+    about: total, in_stock
 
-$replace:
-  transitions:
-    - from: draft
-      on: pay
-      to: paid
-      $if!: vars.order.total > 0
-    - from: draft
-      on: cancel
-      to: cancelled
-    - from: paid
-      on: ship
-      to: shipped
-      $if!: vars.order.in_stock
-    - from: paid
-      on: cancel
-      to: refunded
-    - from: shipped
-      on: deliver
-      to: delivered
-    - from: shipped
-      on: return
-      to: refunded
+# The application passes these; each returns the job to dispatch.
+$functions:
+  SendReceipt(order):
+  RefundPayment(order):
+  WriteAudit(order, event):
 
-  effects:
-    - name: receipt
-      run!job: SendReceipt
-      $if!: changed and next = "paid"
-    - name: refund
-      run!job: RefundPayment
-      $if!: changed and next = "refunded"
-    - name: audit
-      run!job: WriteAudit
-      $if!: changed`,
+# Each state lists the events it takes and where they lead.
+# A formula is a guard: null means "not now".
+states:
+  draft:
+    pay!: if vars.order.total > 0 then "paid" else null
+    cancel: cancelled
+  paid:
+    ship!: if vars.order.in_stock then "shipped" else null
+    cancel: refunded
+  shipped:
+    deliver: delivered
+    return: refunded
+  delivered:
+  cancelled:
+  refunded:
+
+# The job to dispatch on entering a state; _ on every move.
+on:
+  paid!: SendReceipt(vars.order)
+  refunded!: RefundPayment(vars.order)
+  _!: WriteAudit(vars.order, vars.event)`,
 after:R`#[derive(Deserialize)]
 struct Machine {
     next: State,
     allowed: Vec<Event>,
     error: Option<String>,
-    effects: Vec<Effect>,
+    effects: Vec<Marked<Job>>,   // the jobs the declared functions built
 }
 
 #[derive(Deserialize)]
-struct Effect { name: String, run: Job }   // the "job" marker made it at load
+struct OrderRef { id: u64 }
+
+// each declared function builds a job and does nothing else: resolving is synchronous
+fn jobs() -> Functions {
+    Functions::new()
+        .add("SendReceipt", |o: Typed<OrderRef>| Ok::<_, HostError>(Job::value(SendReceipt { order_id: o.0.id })))
+        .add("RefundPayment", |o: Typed<OrderRef>| Ok::<_, HostError>(Job::value(RefundPayment { order_id: o.0.id })))
+        .add("WriteAudit", |o: Typed<OrderRef>, event: String| Ok::<_, HostError>(Job::value(WriteAudit { order_id: o.0.id, event })))
+}
 
 pub async fn fire(order: &mut Order, event: Event) -> laravel::Result<()> {
     let machine: Machine = SCRUSTED.resolve_as("orders/order-states.yml", &vars! {
         state: order.state,
         event: event,
         order: &*order,
-    }, &ResolveOptions::default())?;
+    }, &ResolveOptions::default().functions(jobs()))?;
     if let Some(error) = machine.error {
-        return Err(Error::conflict(error));
+        return Err(Error::conflict(error));   // "Cannot ship from draft"
     }
     order.state = machine.next;
     order.save().await?;
-    for effect in machine.effects {
-        effect.run.dispatch_for(order).await?;
+    for job in machine.effects {
+        job.get().dispatch().await?;
     }
     Ok(())
 }
 
-// the buttons on the order page: the same file, no event
+// the buttons on the order page: the same file, without an event
 pub fn actions(order: &Order) -> Vec<Event> {
-    SCRUSTED.resolve_as::<Machine>("orders/order-states.yml", &vars! { state: order.state, order: order }, &ResolveOptions::default())
-        .map(|m| m.allowed)
+    SCRUSTED.resolve_as::<Machine>("orders/order-states.yml", &vars! { state: order.state, order: order }, &ResolveOptions::default().functions(jobs()))
+        .map(|machine| machine.allowed)
         .unwrap_or_default()
 }`,demo:true},
 
@@ -1070,7 +1069,7 @@ function machine(state,event,o){
   const allowed=rows.filter(r=>r[0]===state).map(r=>r[1]);
   const match=rows.filter(r=>r[0]===state&&r[1]===event);
   const changed=match.length>0,next=changed?match[0][2]:state;
-  const effects=[changed&&next==='paid'&&'receipt',changed&&next==='refunded'&&'refund',changed&&'audit'].filter(Boolean);
+  const effects=[changed&&next==='paid'&&'SendReceipt',changed&&next==='refunded'&&'RefundPayment',changed&&'WriteAudit'].filter(Boolean);
   return{allowed,next,changed,final:rows.filter(r=>r[0]===next).length===0,error:event&&!changed?'Cannot '+event+' from '+state:null,effects};
 }
 function drawSm(){
