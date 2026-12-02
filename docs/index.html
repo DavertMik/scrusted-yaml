@@ -44,9 +44,6 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .scroll a{flex:none;color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;padding:6px 10px;border-radius:7px;white-space:nowrap}
 .scroll a:hover{color:var(--ink);background:var(--ground)}
 .tools{display:flex;align-items:center;gap:6px;flex:none}
-.size{display:flex;align-items:center;border:1px solid var(--edge);border-radius:9px;overflow:hidden}
-.size button{border:0;border-radius:0;min-height:36px;padding:4px 11px;font-size:14px}
-.size output{font:500 14px "Fira Code",monospace;min-width:4.2ch;text-align:center;color:var(--muted)}
 .tools .ghost{min-height:38px;font-size:14px;padding:6px 12px}
 
 /* hero */
@@ -208,8 +205,6 @@ body.lock{overflow:hidden}
   <nav class="scroll" id="toc" aria-label="Sections"></nav>
   <div class="tools">
     <a class="gh" href="https://github.com/DavertMik/scrusted-yaml" aria-label="Star Scrusted-yaml on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Star</span><span class="gh-count" id="gh-stars" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 01.67.42l1.88 3.81 4.2.61a.75.75 0 01.42 1.28l-3.04 2.96.72 4.19a.75.75 0 01-1.09.79L8 12.33l-3.76 1.98a.75.75 0 01-1.09-.79l.72-4.19L.83 6.37a.75.75 0 01.42-1.28l4.2-.61L7.33.67A.75.75 0 018 .25z"/></svg><b></b></span></a>
-      <div class="size" role="group" aria-label="Code text size"><button id="fs-dn" aria-label="Smaller code">A−</button><output id="fs-v" aria-live="polite">17</output><button id="fs-up" aria-label="Larger code">A+</button></div>
-    <button class="ghost" id="cols-reset" title="Drag the bars between columns to resize them">Equal columns</button>
   </div>
 </div></header>
 
@@ -1028,12 +1023,6 @@ document.addEventListener('keydown',e=>{
 function selectPane(p){const cmp=p.parentElement;cmp.querySelectorAll(':scope>.pane').forEach(x=>{const on=x===p;x.classList.toggle('sel',on);x.setAttribute('aria-current',on)})}
 document.addEventListener('click',e=>{const p=e.target.closest('.cmp>.pane');if(p&&!p.classList.contains('sel'))selectPane(p)});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.cmp>.pane')){e.preventDefault();selectPane(e.target)}});
-document.getElementById('cols-reset').onclick=()=>{W=[1,1,1];applyW()};
-let size=store.get('sy-code-v2',17);
-function applySize(){size=Math.min(24,Math.max(12,size));rootStyle.setProperty('--code',size+'px');document.getElementById('fs-v').textContent=size;store.set('sy-code-v2',size)}
-applySize();
-document.getElementById('fs-dn').onclick=()=>{size--;applySize()};
-document.getElementById('fs-up').onclick=()=>{size++;applySize()};
 
 let fsOn=null;
 function setFs(sec,on){
