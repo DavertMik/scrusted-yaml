@@ -174,7 +174,9 @@ fn disk_files_are_watched_and_a_save_under_load_never_breaks_a_request() {
         std::fs::write(&path, "per_minute!: 1 +\n").unwrap();
         std::thread::sleep(Duration::from_millis(15));
         let good = GOOD.replace("else 60", &format!("else {}", 100 + round));
-        let (first, second) = good.split_at(good.len() / 2);
+        // cut where the first half is not a valid file: a half that is valid on its own would
+        // rightly go live, and a request would see its value
+        let (first, second) = good.split_at(good.find(" then ").unwrap() + " then".len());
         std::fs::write(&path, first).unwrap();
         std::fs::write(&path, format!("{first}{second}")).unwrap();
         std::thread::sleep(Duration::from_millis(60));
