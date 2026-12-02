@@ -1,0 +1,463 @@
+# dsntk evaluator cases (conformance/feel/dsntk.json) outside the FEEL subset of SPEC 3,
+# or where feelin and dsntk disagree and Scrusted-yaml gives a third answer. One id and its reason per line.
+# Reviewed by hand; tests/conformance.rs runs every other case.
+dsntk/addition/0010	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/addition/0011	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/addition/0012	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/bifs/bif_abs/0009	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/bifs/bif_ceiling/0003	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_ceiling/0004	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_ceiling/0010	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_ceiling/0011	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_ceiling/0018	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/bifs/bif_coincides/0001	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0002	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0003	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0004	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0005	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0006	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0007	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0008	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0009	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0010	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0011	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0012	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0013	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0014	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0015	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0016	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0017	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0018	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0019	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0020	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0021	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0022	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0023	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0024	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0025	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0026	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0027	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0028	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0029	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0030	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0031	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0032	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0033	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0034	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0035	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0036	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0037	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0038	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0039	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0040	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0041	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_coincides/0042	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_date_time/0026	IANA time zone names are not in the subset
+dsntk/bifs/bif_date_time/0027	IANA time zone names are not in the subset
+dsntk/bifs/bif_date_time/0029	IANA time zone names are not in the subset
+dsntk/bifs/bif_during/0001	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0002	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0003	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0004	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0005	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0006	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0007	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0008	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0009	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0010	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0011	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0012	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0013	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0014	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0015	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0016	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0017	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0018	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0019	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0020	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0021	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0022	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0023	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0024	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0025	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0026	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0027	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0028	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0029	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0030	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0031	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0032	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0033	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0034	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_during/0035	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0001	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0002	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0003	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0004	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0005	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0006	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0007	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0008	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0009	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0010	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0011	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0012	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0013	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0014	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0015	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0016	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0017	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0018	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0019	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0020	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0021	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0022	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0023	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0024	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0025	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finished_by/0026	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0001	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0002	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0003	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0004	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0005	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0006	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0007	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0008	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0009	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0010	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0011	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0012	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0013	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0014	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0015	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0016	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0017	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0018	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0019	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0020	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0021	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0022	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0023	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0024	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0025	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0026	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0027	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0028	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0029	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0030	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0031	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0032	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0033	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0034	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0035	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0037	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0038	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_finishes/0045	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_floor/0008	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_floor/0009	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_floor/0011	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_floor/0012	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_includes/0047	a range of one type against a range of another: feelin gives true, dsntk an error, Scrusted-yaml false
+dsntk/bifs/bif_includes/0048	a range of one type against a range of another: feelin gives true, dsntk an error, Scrusted-yaml false
+dsntk/bifs/bif_includes/0049	a range of one type against a range of another: feelin gives true, dsntk an error, Scrusted-yaml false
+dsntk/bifs/bif_includes/0053	a range of one type against a range of another: feelin gives true, dsntk an error, Scrusted-yaml false
+dsntk/bifs/bif_is/0024	IANA time zone names are not in the subset
+dsntk/bifs/bif_is/0044	IANA time zone names are not in the subset
+dsntk/bifs/bif_is/0046	IANA time zone names are not in the subset
+dsntk/bifs/bif_is/0050	IANA time zone names are not in the subset
+dsntk/bifs/bif_is/0051	IANA time zone names are not in the subset
+dsntk/bifs/bif_is/0052	IANA time zone names are not in the subset
+dsntk/bifs/bif_list_replace/0005	XML Schema regular-expression syntax and flags; the subset uses the regex crate (SPEC 3.6)
+dsntk/bifs/bif_list_replace/0007	XML Schema regular-expression syntax and flags; the subset uses the regex crate (SPEC 3.6)
+dsntk/bifs/bif_list_replace/0008	XML Schema regular-expression syntax and flags; the subset uses the regex crate (SPEC 3.6)
+dsntk/bifs/bif_list_replace/0014	XML Schema regular-expression syntax and flags; the subset uses the regex crate (SPEC 3.6)
+dsntk/bifs/bif_matches/0025	XML Schema regular-expression syntax and flags; the subset uses the regex crate (SPEC 3.6)
+dsntk/bifs/bif_matches/0033	XML Schema regular-expression syntax and flags; the subset uses the regex crate (SPEC 3.6)
+dsntk/bifs/bif_matches/0036	XML Schema regular-expression syntax and flags; the subset uses the regex crate (SPEC 3.6)
+dsntk/bifs/bif_matches/0038	XML Schema regular-expression syntax and flags; the subset uses the regex crate (SPEC 3.6)
+dsntk/bifs/bif_matches/0046	XML Schema regular-expression syntax and flags; the subset uses the regex crate (SPEC 3.6)
+dsntk/bifs/bif_matches/0048	XML Schema regular-expression syntax and flags; the subset uses the regex crate (SPEC 3.6)
+dsntk/bifs/bif_meets/0025	a range of one type against a range of another: feelin gives true, dsntk an error, Scrusted-yaml false
+dsntk/bifs/bif_met_by/0026	a range of one type against a range of another: feelin gives true, dsntk an error, Scrusted-yaml false
+dsntk/bifs/bif_met_by/0027	a range of one type against a range of another: feelin gives true, dsntk an error, Scrusted-yaml false
+dsntk/bifs/bif_not/0005	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/bifs/bif_not/0006	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/bifs/bif_number/0002	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/bifs/bif_odd/0011	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/bifs/bif_odd/0012	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/bifs/bif_overlaps_after/0001	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_after/0002	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_after/0004	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_after/0005	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_after/0006	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_after/0008	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_after/0010	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_after/0012	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_after/0014	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_before/0001	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_before/0002	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_before/0004	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_before/0005	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_before/0006	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_before/0008	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_before/0010	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_before/0012	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_overlaps_before/0014	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_range/0001	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0002	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0003	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0004	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0005	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0006	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0007	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0008	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0009	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0011	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0012	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0017	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0018	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0019	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0020	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0021	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0022	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0023	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0024	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0025	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0027	the range() conversion is not in the subset
+dsntk/bifs/bif_range/0028	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0001	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0002	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0003	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0004	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0005	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0006	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0007	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0008	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0009	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0010	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0011	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0012	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0013	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0014	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0015	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0016	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0017	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0018	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0019	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0020	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0021	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0022	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0023	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0024	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0025	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0026	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0027	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0028	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0029	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0030	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0031	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0032	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0033	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0034	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0035	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0036	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0037	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0038	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0039	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0040	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0041	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0042	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0043	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0044	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0045	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0046	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0047	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0048	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0049	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0050	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0051	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0052	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0053	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0054	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0055	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0056	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0057	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0058	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0059	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0060	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0061	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0062	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0063	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0064	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0065	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0066	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0067	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0068	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0069	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0070	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0071	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0072	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0073	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0074	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0075	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0076	the range() conversion is not in the subset
+dsntk/bifs/bif_range_in/0077	the range() conversion is not in the subset
+dsntk/bifs/bif_replace/0029	XML Schema regular-expression syntax and flags; the subset uses the regex crate (SPEC 3.6)
+dsntk/bifs/bif_replace/0030	XML Schema regular-expression syntax and flags; the subset uses the regex crate (SPEC 3.6)
+dsntk/bifs/bif_replace/0031	XML Schema regular-expression syntax and flags; the subset uses the regex crate (SPEC 3.6)
+dsntk/bifs/bif_round_down/0047	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_round_down/0048	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_round_half_down/0047	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_round_half_down/0048	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_round_half_up/0047	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_round_half_up/0048	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_round_up/0047	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_round_up/0048	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_round_up/0049	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_round_up/0050	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/bifs/bif_sort/0010	a sort function with no parameters: feelin gives an order that depends on JavaScript's sort
+dsntk/bifs/bif_started_by/0001	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_started_by/0002	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_started_by/0003	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_started_by/0004	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_started_by/0005	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_started_by/0008	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_started_by/0009	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_started_by/0012	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_started_by/0013	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_started_by/0016	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_started_by/0017	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_started_by/0020	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_started_by/0021	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_started_by/0024	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_started_by/0025	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0001	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0003	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0004	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0005	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0006	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0007	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0008	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0009	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0010	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0011	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0012	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0013	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0014	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0015	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0016	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_starts/0017	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
+dsntk/bifs/bif_sublist/0005	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/bifs/bif_sublist/0006	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/bifs/bif_sublist/0007	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/bifs/bif_substring/0003	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/bifs/bif_substring/0005	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/comparison_eq/0033	IANA time zone names are not in the subset
+dsntk/comparison_eq/0047	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/comparison_eq/0049	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/comparison_eq/0050	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/comparison_eq/0052	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/comparison_eq/0053	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/comparison_eq/0055	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/comparison_eq/0056	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/comparison_eq/0057	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/comparison_eq/0058	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/comparison_eq/0060	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/comparison_ge/0030	a zoned and a local date-time: feelin and dsntk disagree; Scrusted-yaml gives null (not comparable)
+dsntk/comparison_in/0144	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/comparison_in/0145	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/comparison_in/0146	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/comparison_in/0147	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/exponentiation/test_0015	a number beyond the 28 digits of decimals (SPEC 2.3)
+dsntk/external_functions/0001	a name the test defines outside the expression (external functions, DMN models)
+dsntk/external_functions/0003	a name the test defines outside the expression (external functions, DMN models)
+dsntk/external_functions/0007	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/external_functions/0012	a name the test defines outside the expression (external functions, DMN models)
+dsntk/external_functions/0015	a name the test defines outside the expression (external functions, DMN models)
+dsntk/external_functions/0017	a name the test defines outside the expression (external functions, DMN models)
+dsntk/external_functions/0025	a name the test defines outside the expression (external functions, DMN models)
+dsntk/filter/0060	a filter that is only a call is refused (SPEC 3.8)
+dsntk/filter/0060.2	a filter that is only a call is refused (SPEC 3.8)
+dsntk/filter/0060.3	a filter that is only a call is refused (SPEC 3.8)
+dsntk/filter/0060.4	a filter that is only a call is refused (SPEC 3.8)
+dsntk/filter/0061	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/filter/0062	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/filter/0062.2	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/filter/0063	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/filter/0064	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/function_invocation/0001	a name the test defines outside the expression (external functions, DMN models)
+dsntk/function_invocation/0002	a name the test defines outside the expression (external functions, DMN models)
+dsntk/function_invocation/0004	a name the test defines outside the expression (external functions, DMN models)
+dsntk/function_invocation/0005	a name the test defines outside the expression (external functions, DMN models)
+dsntk/function_invocation/0006	a name the test defines outside the expression (external functions, DMN models)
+dsntk/function_invocation/0007	a name the test defines outside the expression (external functions, DMN models)
+dsntk/instance_of/0007	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0008	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0009	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0019	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0020	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0021	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0022	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0023	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0024	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0025	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0026	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0027	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0028	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0029	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0030	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0031	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0032	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0033	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0034	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0035	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0036	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0037	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/instance_of/0063	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/multiplication/0012	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/name/test_name.2	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/name/test_name.4	a name the test defines outside the expression (external functions, DMN models)
+dsntk/name/test_name.6	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/name/test_name.10	a name the test defines outside the expression (external functions, DMN models)
+dsntk/name/test_name.11	a name the test defines outside the expression (external functions, DMN models)
+dsntk/name/test_name.12	a name the test defines outside the expression (external functions, DMN models)
+dsntk/name/test_name.13	a name the test defines outside the expression (external functions, DMN models)
+dsntk/name/test_name.14	a name the test defines outside the expression (external functions, DMN models)
+dsntk/name/test_name.15	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/name/test_name.16	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/name/test_name.17	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/name/test_name.18	a name the test defines outside the expression (external functions, DMN models)
+dsntk/name/test_name.19	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/name/test_name.20	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/name/test_name.21	a name the test defines outside the expression (external functions, DMN models)
+dsntk/name/test_name.22	a name the test defines outside the expression (external functions, DMN models)
+dsntk/properties/0016	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/properties/0018	IANA time zone names are not in the subset
+dsntk/properties/0023	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/properties/0025	IANA time zone names are not in the subset
+dsntk/properties/0060	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/properties/0061	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/properties/0063	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/properties/0064	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/properties/0066	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/properties/0067	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/properties/0068	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/properties/0070	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/properties/0071	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/properties/0072	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/properties/0074	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/properties/0075	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/properties/0077	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/properties/0078	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/properties/0079	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/properties/0081	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/properties/0082	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/properties/0083	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/properties/0084	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/properties/0085	a unary test is not an expression in the subset (SPEC 3.2)
+dsntk/range/0015	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/range/0016	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/range/0017	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/range/0018	`x in [..] and y` is refused (SPEC 3.8)
+dsntk/range/0019	`x in [..] and y` is refused (SPEC 3.8)

@@ -9,12 +9,12 @@ copied from a test or a document by hand.
 
 | Where | Cases |
 |---|---|
-| `feel/examples.json` | 131 |
+| `feel/examples.json` | 128 |
 | `feel/functions.json` | 592 |
 | `feel/dsntk.json` | 3300 |
 | `files/` | 271 |
 | `problems/` | 142 |
-| `differs/` | 18 |
+| `differs/` | 21 |
 
 ## Regenerating
 

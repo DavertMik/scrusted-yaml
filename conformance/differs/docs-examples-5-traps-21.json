@@ -1,0 +1,44 @@
+{
+  "id": "examples/5-traps/21",
+  "why": "SPEC 3.4 row \"A missing map key: {a: 1}.b\": null, not reported",
+  "about": "WRONG: methods and .length do not exist.",
+  "feel": "cart.items.length",
+  "context": "the context of feel/examples.json (docs/examples/data.yml and the host functions)",
+  "scriptedYaml": {
+    "result": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "warns": true,
+    "error": false,
+    "warnings": [
+      {
+        "type": "NO_CONTEXT_ENTRY_FOUND",
+        "message": "Key 'length' not found in '{...}'"
+      },
+      {
+        "type": "NO_CONTEXT_ENTRY_FOUND",
+        "message": "Key 'length' not found in '{...}'"
+      },
+      {
+        "type": "NO_CONTEXT_ENTRY_FOUND",
+        "message": "Key 'length' not found in '{...}'"
+      },
+      {
+        "type": "NO_CONTEXT_ENTRY_FOUND",
+        "message": "Key 'length' not found in '{...}'"
+      }
+    ],
+    "reported": true
+  },
+  "scrusted": {
+    "result": [
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

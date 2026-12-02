@@ -1071,38 +1071,6 @@
       "reported": false
     },
     {
-      "id": "5-traps/21",
-      "about": "WRONG: methods and .length do not exist.",
-      "feel": "cart.items.length",
-      "result": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "warns": true,
-      "error": false,
-      "warnings": [
-        {
-          "type": "NO_CONTEXT_ENTRY_FOUND",
-          "message": "Key 'length' not found in '{...}'"
-        },
-        {
-          "type": "NO_CONTEXT_ENTRY_FOUND",
-          "message": "Key 'length' not found in '{...}'"
-        },
-        {
-          "type": "NO_CONTEXT_ENTRY_FOUND",
-          "message": "Key 'length' not found in '{...}'"
-        },
-        {
-          "type": "NO_CONTEXT_ENTRY_FOUND",
-          "message": "Key 'length' not found in '{...}'"
-        }
-      ],
-      "reported": true
-    },
-    {
       "id": "5-traps/22",
       "about": "RIGHT.",
       "feel": "count(cart.items)",
@@ -1223,21 +1191,6 @@
       "reported": false
     },
     {
-      "id": "5-traps/34",
-      "about": "WRONG: a misspelt field. Null with a warning.",
-      "feel": "cart.subtotl > 100",
-      "result": null,
-      "warns": true,
-      "error": false,
-      "warnings": [
-        {
-          "type": "NO_CONTEXT_ENTRY_FOUND",
-          "message": "Key 'subtotl' not found in '{...}'"
-        }
-      ],
-      "reported": true
-    },
-    {
       "id": "5-traps/35",
       "about": "WRONG: a misspelt name. Null with a warning.",
       "feel": "crt.subtotal > 100",
@@ -1264,29 +1217,6 @@
       "warns": false,
       "error": true,
       "message": "Unrecognized token in <Expression>"
-    },
-    {
-      "id": "5-traps/37",
-      "about": "CAREFUL: a field of something that is null warns, even behind a null check, because \"and\" looks at both sides. The answer is still right.",
-      "feel": "vars.missing_user != null and vars.missing_user.role = \"admin\"",
-      "result": false,
-      "warns": true,
-      "error": false,
-      "warnings": [
-        {
-          "type": "NO_CONTEXT_ENTRY_FOUND",
-          "message": "Key 'missing_user' not found in '{...}'"
-        },
-        {
-          "type": "NO_CONTEXT_ENTRY_FOUND",
-          "message": "Key 'missing_user' not found in '{...}'"
-        },
-        {
-          "type": "NO_PROPERTY_FOUND",
-          "message": "Property 'role' not found in 'null'"
-        }
-      ],
-      "reported": true
     },
     {
       "id": "5-traps/38",

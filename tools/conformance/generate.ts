@@ -75,6 +75,21 @@ const DIFFERING_EXAMPLES: Record<string, { feel: string; refused: string; why: s
   },
 };
 
+/**
+ * Examples where feelin warns and scripted-yaml turns the warning into a resolve error, but SPEC 3.4
+ * says the case is "null, not reported": a missing map key. Scrusted-yaml gives the value FEEL gives,
+ * with no error (an error only under `strict_nulls`).
+ */
+const QUIET_EXAMPLES: Record<string, { feel: string; result: unknown; why: string }> = {
+  '5-traps/21': { feel: 'cart.items.length', result: [null, null, null, null], why: 'SPEC 3.4 row "A missing map key: {a: 1}.b": null, not reported' },
+  '5-traps/34': { feel: 'cart.subtotl > 100', result: null, why: 'SPEC 3.4 row "A missing map key: {a: 1}.b": null, not reported (in a file, a misspelt key of the file is a validation error, 4.3)' },
+  '5-traps/37': {
+    feel: 'vars.missing_user != null and vars.missing_user.role = "admin"',
+    result: false,
+    why: 'SPEC 3.4 rows "A missing map key" and "A field of null": null, not reported; in a file, an undeclared variable is a validation warning (4.5)',
+  },
+};
+
 /** Answers that depend on binary floating point, beyond the long fractions found by `floaty`. */
 const FLOAT: Record<string, string> = {
   'round half down(2.345, 2)': 'feelin computes 2.345 as the double 2.34500000000000019984, which rounds down to 2.35; in decimal 2.345 is exact and rounds half down to 2.34 (SPEC 11)',
@@ -402,6 +417,26 @@ function feelExamples(): void {
       const answer = feel(example.feel, context);
       const differing = DIFFERING_EXAMPLES[id];
       const refused = refusedIn(example.feel);
+      const quiet = QUIET_EXAMPLES[id];
+      if (quiet) {
+        if (quiet.feel !== example.feel) throw new Error(`${id} is no longer "${quiet.feel}" but "${example.feel}": update QUIET_EXAMPLES`);
+        if (!answer.reported) throw new Error(`${id}: scripted-yaml no longer reports "${example.feel}": remove it from QUIET_EXAMPLES`);
+        seen.add(id);
+        differs.push({
+          name: `docs-examples-${stem}-${index + 1}`,
+          body: {
+            id: `examples/${id}`,
+            why: quiet.why,
+            about: example.about,
+            feel: example.feel,
+            ...(example.data ? { data: tag(example.data) } : {}),
+            context: 'the context of feel/examples.json (docs/examples/data.yml and the host functions)',
+            scriptedYaml: answer,
+            scrusted: { result: tag(quiet.result) },
+          },
+        });
+        return;
+      }
       if (differing) {
         if (differing.feel !== example.feel) throw new Error(`${id} is no longer "${differing.feel}" but "${example.feel}": update DIFFERING_EXAMPLES`);
         if (!refused.includes(differing.refused)) throw new Error(`${id}: the rules of RULES do not find "${differing.refused}" in ${example.feel}`);
@@ -433,7 +468,7 @@ function feelExamples(): void {
       });
     });
   }
-  for (const id of Object.keys(DIFFERING_EXAMPLES)) if (!seen.has(id)) throw new Error(`DIFFERING_EXAMPLES names ${id}, which is not an example`);
+  for (const id of [...Object.keys(DIFFERING_EXAMPLES), ...Object.keys(QUIET_EXAMPLES)]) if (!seen.has(id)) throw new Error(`DIFFERING_EXAMPLES names ${id}, which is not an example`);
   write('feel/examples.json', { generator: GENERATOR, source: 'docs/examples/[1-6]*.yml', context: tag(shared), cases });
   count('feel/examples.json', cases.length);
 }

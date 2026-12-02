@@ -1,0 +1,22 @@
+{
+  "id": "examples/5-traps/34",
+  "why": "SPEC 3.4 row \"A missing map key: {a: 1}.b\": null, not reported (in a file, a misspelt key of the file is a validation error, 4.3)",
+  "about": "WRONG: a misspelt field. Null with a warning.",
+  "feel": "cart.subtotl > 100",
+  "context": "the context of feel/examples.json (docs/examples/data.yml and the host functions)",
+  "scriptedYaml": {
+    "result": null,
+    "warns": true,
+    "error": false,
+    "warnings": [
+      {
+        "type": "NO_CONTEXT_ENTRY_FOUND",
+        "message": "Key 'subtotl' not found in '{...}'"
+      }
+    ],
+    "reported": true
+  },
+  "scrusted": {
+    "result": null
+  }
+}

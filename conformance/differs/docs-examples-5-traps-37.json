@@ -1,0 +1,30 @@
+{
+  "id": "examples/5-traps/37",
+  "why": "SPEC 3.4 rows \"A missing map key\" and \"A field of null\": null, not reported; in a file, an undeclared variable is a validation warning (4.5)",
+  "about": "CAREFUL: a field of something that is null warns, even behind a null check, because \"and\" looks at both sides. The answer is still right.",
+  "feel": "vars.missing_user != null and vars.missing_user.role = \"admin\"",
+  "context": "the context of feel/examples.json (docs/examples/data.yml and the host functions)",
+  "scriptedYaml": {
+    "result": false,
+    "warns": true,
+    "error": false,
+    "warnings": [
+      {
+        "type": "NO_CONTEXT_ENTRY_FOUND",
+        "message": "Key 'missing_user' not found in '{...}'"
+      },
+      {
+        "type": "NO_CONTEXT_ENTRY_FOUND",
+        "message": "Key 'missing_user' not found in '{...}'"
+      },
+      {
+        "type": "NO_PROPERTY_FOUND",
+        "message": "Property 'role' not found in 'null'"
+      }
+    ],
+    "reported": true
+  },
+  "scrusted": {
+    "result": false
+  }
+}
