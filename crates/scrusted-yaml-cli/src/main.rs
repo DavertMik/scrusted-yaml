@@ -1,6 +1,8 @@
 //! `scrusted-yaml`: validate, test, resolve, merge and type scripted-yaml files (SPEC 9). Output
 //! and exit codes follow scripted-yaml's command line, so editors and CI read both.
 
+mod skills;
+
 use clap::{Args, Parser, Subcommand};
 use scrusted_yaml::files::{Files, Source, join_relative};
 use scrusted_yaml::{Problem, ResolveOptions, ScrustedYaml, Severity, Value, placeholder};
@@ -79,6 +81,12 @@ enum Command {
     },
     /// Lists the bundled templates; a file builds on one with `$extends: scripted-yaml/<name>`.
     Templates,
+    /// Prints the skills for coding agents; `--install` copies them into this project or your home.
+    Skill {
+        /// Install instead of printing: `local` (this project) or `global` (your home).
+        #[arg(long, value_enum, num_args = 0..=1, default_missing_value = "local")]
+        install: Option<skills::Scope>,
+    },
 }
 
 /// Files on the disk, by path, beside the file that names them.
@@ -213,6 +221,19 @@ fn run(cli: Cli) -> Result<bool, String> {
                 }
                 None => Err(format!("{file} has no $schema and no $dsl with one")),
             }
+        }
+        Command::Skill { install } => {
+            let skills = skills::Skills::default();
+            match install {
+                None => print!("{}", skills.render()),
+                Some(scope) => {
+                    let root = skills::Skills::root(scope).map_err(|e| format!("cannot install the skills: {e}"))?;
+                    for folder in skills.install(&root).map_err(|e| format!("cannot install the skills: {e}"))? {
+                        println!("installed {}", folder.display());
+                    }
+                }
+            }
+            Ok(true)
         }
         Command::Templates => {
             for (name, _) in scrusted_yaml::Templates::ALL {

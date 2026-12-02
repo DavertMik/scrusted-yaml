@@ -20,6 +20,7 @@ files you can read and change, and let your Rust application run them.
 - **Safe to edit.** The validator refuses the formula mistakes that silently give a wrong answer, and evaluation has limits on steps, depth and time.
 - **Same files as [scripted-yaml](https://github.com/DavertMik/scripted-yaml)**, the TypeScript library. One conformance suite of more than 4,000 cases checks that both give the same results.
 - **Self-contained files**, with `$vars` for inputs, `$schema` for structure, `$tests` for examples, and `$extends` for patches and templates (state machines, menus, forms).
+- **Skills for coding agents**: `scrusted-yaml skill --install` teaches an agent to write rule files, move Rust logic into them and build an editor for them.
 
 ## Application code and business rules
 
@@ -1021,11 +1022,31 @@ scrusted-yaml resolve rules/rate-limits.yml --var plan=pro
 scrusted-yaml merged rules/smoke.yml                 # a patch with its base applied
 scrusted-yaml types rules/pipeline.yml > src/pipeline.rs   # Rust structs from $schema
 scrusted-yaml templates                              # the bundled templates
+scrusted-yaml skill --install                        # the skills for coding agents (below)
 ```
 
 `--markers` names the markers the files use; `--computed` the computed ones;
 `--strict` makes warnings errors. The output and exit codes are scripted-yaml's,
 so editors and CI read both.
+
+## Skills for coding agents
+
+The command line carries three skills that teach a coding agent (Claude Code, Codex, OpenCode)
+to work with rule files:
+
+| Skill | For |
+|---|---|
+| [`scrusted-yaml`](crates/scrusted-yaml-cli/skills/scrusted-yaml/SKILL.md) | writing and checking rule files: formulas, `$vars`, `$schema`, `$tests`, `$extends`, the mistakes the validator refuses, and reading a file into a Rust struct |
+| [`scrusted-yaml-convert`](crates/scrusted-yaml-cli/skills/scrusted-yaml-convert/SKILL.md) | moving a `match` or an `if` chain out of Rust into a rule file, typing the result, serving it live, and proving with a test that nothing changed |
+| [`scrusted-yaml-ui`](crates/scrusted-yaml-cli/skills/scrusted-yaml-ui/SKILL.md) | building an admin page that edits the rules on the running server: save through the live checks, show why a change was refused, roll back |
+
+```bash
+scrusted-yaml skill                    # print the skills
+scrusted-yaml skill --install          # install into .claude/skills and .agents/skills of this project
+scrusted-yaml skill --install global   # install into your home directory
+```
+
+Every example a skill quotes is a file beside it, validated and tested with the crate.
 
 ## Differences from scripted-yaml
 

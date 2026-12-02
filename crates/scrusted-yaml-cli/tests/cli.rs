@@ -84,3 +84,55 @@ fn merged_and_types_and_templates() {
     assert!(out.contains("scripted-yaml/state-machine"), "{out}");
     assert_eq!(run(&["nope"]).0, 2);
 }
+
+#[test]
+fn skill_prints_every_skill() {
+    let (code, out, _) = run(&["skill"]);
+    assert_eq!(code, 0, "{out}");
+    for name in ["scrusted-yaml", "scrusted-yaml-convert", "scrusted-yaml-ui"] {
+        assert!(out.contains(&format!("name: {name}\n")), "{name} missing");
+    }
+}
+
+#[test]
+fn skill_install_writes_both_agent_folders_with_examples() {
+    let dir = tempfile::tempdir().unwrap();
+    let out = Command::new(env!("CARGO_BIN_EXE_scrusted-yaml")).args(["skill", "--install"]).current_dir(dir.path()).output().unwrap();
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    assert_eq!(String::from_utf8_lossy(&out.stdout).lines().filter(|l| l.starts_with("installed ")).count(), 6);
+    for agents in [".claude/skills", ".agents/skills"] {
+        let skill = dir.path().join(agents).join("scrusted-yaml");
+        assert!(skill.join("SKILL.md").is_file());
+        assert!(skill.join("examples/shop.yml").is_file());
+    }
+    let (code, _, err) = run(&["skill", "--install", "elsewhere"]);
+    assert_eq!(code, 2, "an unknown scope is a usage error: {err}");
+}
+
+/// Every example a skill quotes is checked: the files that should be valid are, the tests pass,
+/// and the mistakes file gives the messages the skill prints.
+#[test]
+fn skill_examples_are_what_the_skills_say() {
+    let examples = |skill: &str, file: &str| format!("{}/skills/{skill}/examples/{file}", env!("CARGO_MANIFEST_DIR"));
+    for file in ["fixed.yml", "shop.yml", "plans.yml", "base.yml", "patch.yml"] {
+        let (code, out, _) = run(&["validate", "--strict", &examples("scrusted-yaml", file)]);
+        assert_eq!(code, 0, "{file}: {out}");
+    }
+    let (code, out, _) = run(&["validate", "--strict", &examples("scrusted-yaml-convert", "pricing.yml")]);
+    assert_eq!(code, 0, "{out}");
+    for (skill, file) in [("scrusted-yaml", "shop.yml"), ("scrusted-yaml-convert", "pricing.yml")] {
+        let (code, out, _) = run(&["test", &examples(skill, file)]);
+        assert_eq!(code, 0, "{out}");
+        assert!(!out.contains("FAIL"), "{out}");
+    }
+    let skill = std::fs::read_to_string(examples("scrusted-yaml", "../SKILL.md")).unwrap();
+    for (file, lines) in [("mistakes.yml", 8), ("plans-wrong.yml", 3)] {
+        let (code, out, _) = run(&["validate", &examples("scrusted-yaml", file)]);
+        assert_eq!(code, 1, "{file}");
+        assert_eq!(out.lines().count(), lines, "{out}");
+        for line in out.lines() {
+            let short = line.replace(&examples("scrusted-yaml", ""), "");
+            assert!(skill.contains(&short), "the skill does not show: {short}");
+        }
+    }
+}

@@ -1,0 +1,20 @@
+$extends: ./base.yml
+
+$vars:
+  REGION: { optional: true }
+
+$replace:
+  name: limits-eu
+  per_minute!: base * 2
+
+checks:
+  $before:
+    gdpr:
+      title: Consent on file
+  quota:
+    $replace:
+      when!: base and vars.REGION = "eu"
+    $after:
+      vat:
+        title: VAT number
+  $remove: [abuse]

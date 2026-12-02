@@ -1,0 +1,15 @@
+$schema:
+  required: [plans*:Plan]
+  Plan:
+    key: name
+    required: [name, per_minute, tier:Tier]
+    optional: [per_day]
+  Tier: [free, paid, enterprise]
+
+plans:
+  - name: free
+    tier: free
+    per_minut: 60
+  - name: pro
+    tier: premium
+    per_minute: 600

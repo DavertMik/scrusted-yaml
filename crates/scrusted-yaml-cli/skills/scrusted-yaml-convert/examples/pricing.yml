@@ -1,0 +1,57 @@
+# Pricing: what an account pays. Loading and saving stay in Rust.
+
+$vars:
+  account: { about: "plan, seats, yearly, nonprofit" }
+
+plans:
+  free:
+    per_seat: 0
+    included: 3
+  team:
+    per_seat: 12
+    included: 5
+  business:
+    per_seat: 20
+    included: 10
+
+plan!: get value(plans, vars.account.plan)
+paid_seats!: max(0, vars.account.seats - plan.included)
+months!: if vars.account.yearly then 12 else 1
+
+discount:
+  yearly!: if vars.account.yearly then 0.25 else 0
+  nonprofit!: if vars.account.nonprofit then 0.5 else 0
+  $value!: max(yearly, nonprofit)
+
+total!: paid_seats * plan.per_seat * months * (1 - discount)
+
+$tests:
+  - about: A team of 8, paid monthly
+    vars:
+      account:
+        plan: team
+        seats: 8
+        yearly: false
+        nonprofit: false
+    expect:
+      total: 36
+  - about: A nonprofit business of 14, paid yearly
+    vars:
+      account:
+        plan: business
+        seats: 14
+        yearly: true
+        nonprofit: true
+    expect:
+      discount: 0.5
+      total: 480
+  - about: A free account under its included seats
+    vars:
+      account:
+        plan: free
+        seats: 2
+        yearly: false
+        nonprofit: false
+    expect:
+      paid_seats: 0
+      total: 0

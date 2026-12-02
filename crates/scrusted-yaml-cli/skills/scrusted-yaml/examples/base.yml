@@ -1,0 +1,14 @@
+$vars:
+  plan: { about: The team's plan. }
+
+name: limits
+per_minute!: if vars.plan = "pro" then 600 else 60
+
+checks:
+  - id: auth
+    title: Signed-in user
+  - id: quota
+    title: Daily quota
+    when!: vars.plan != "enterprise"
+  - id: abuse
+    title: Abuse list

@@ -1,0 +1,18 @@
+$vars:
+  PLAN: { optional: true }
+
+role: admin
+ok: true
+items:
+  - a
+  - b
+price: 5
+test_command: cargo test
+
+same!: role = "admin"
+allowed!: (role in ["admin", "owner"]) and ok
+blocked!: not(ok)
+first!: items[1]
+label!: price * 2
+ready!: test_command != null
+plan!: vars.PLAN != null
