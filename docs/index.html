@@ -107,9 +107,9 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .gut:hover::before,.gut.drag::before,.gut:focus-visible::before{background:var(--red)}
 body.resizing{cursor:col-resize;user-select:none}
 .cmp .pane{cursor:pointer;transition:filter .2s,opacity .2s,border-color .2s}
-.cmp .pane:not(.sel){filter:grayscale(1) brightness(.8);opacity:.5}
-.cmp .pane:not(.sel):hover{opacity:.75}
-.cmp .pane.sel{cursor:auto;border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.cmp .pane:not(.sel){filter:grayscale(.3);opacity:.7}
+.cmp .pane:not(.sel):hover{opacity:.85}
+.cmp .pane.sel{cursor:auto}
 .cmp .pane:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .pane{display:flex;flex-direction:column;background:var(--code-bg);border-radius:14px;overflow:hidden;border:1px solid var(--code-edge)}
 .pane header{display:flex;align-items:baseline;gap:10px;padding:10px 10px 10px 18px;border-bottom:1px solid var(--code-edge);color:var(--code-ink)}
