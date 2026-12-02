@@ -15,8 +15,8 @@ workspace = true
 
 [dependencies]
 laravel-rust = { version = "0.1.4", default-features = false }
-scrusted-yaml = { version = "0.1.1", path = "../scrusted-yaml", features = ["live"] }
-scrusted-yaml-laravel-macros = { version = "0.1.1", path = "../scrusted-yaml-laravel-macros" }
+scrusted-yaml = { version = "0.2.0", path = "../scrusted-yaml", features = ["live"] }
+scrusted-yaml-laravel-macros = { version = "0.2.0", path = "../scrusted-yaml-laravel-macros" }
 serde = "1.0.229"
 tracing = "0.1.44"
 

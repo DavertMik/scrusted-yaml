@@ -96,7 +96,7 @@ pub struct Price {
 Add the crate and serve the folder live, once, at boot:
 
 ```toml
-scrusted-yaml = { version = "0.1", features = ["live"] }
+scrusted-yaml = { version = "0.2", features = ["live"] }
 ```
 
 ```rust

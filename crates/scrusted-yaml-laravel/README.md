@@ -38,10 +38,8 @@ $tests:
 
 ## Install
 
-Not on crates.io yet; until then, from git:
-
-```toml
-scrusted-yaml-laravel = { git = "https://github.com/DavertMik/scrusted-yaml" }
+```sh
+cargo add scrusted-yaml-laravel
 ```
 
 Add the provider in `src/app.rs`, with the folder to compile in:
