@@ -577,6 +577,20 @@ impl<'d> Resolution<'d> {
         Ok(Value::from(out))
     }
 
+    /// Keeps the values of secret variables out of a message (SPEC 4.5).
+    fn redact(&self, message: String) -> String {
+        let mut message = message;
+        for name in self.doc.model.variables.secrets() {
+            if let Some(value) = self.vars.get(name.as_str()) {
+                let text = value.to_text();
+                if text.chars().count() >= 3 {
+                    message = message.replace(&text, "***");
+                }
+            }
+        }
+        message
+    }
+
     fn eval_fail(&self, at: Place, error: EvalError) -> Fail {
         // An error raised deeper, at another key, is passed on as it is.
         if let Some(inner) = error.message.strip_prefix("\u{0}")
@@ -584,7 +598,7 @@ impl<'d> Resolution<'d> {
         {
             return Box::new(p);
         }
-        problem(at, error.message)
+        problem(at, self.redact(error.message))
     }
 
     /// A function of `$functions`, as a FEEL function value.

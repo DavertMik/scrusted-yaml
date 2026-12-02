@@ -310,3 +310,16 @@ fn a_patch_from_the_application_and_the_merged_form() {
         serde_json::json!({ "stages": [{ "id": "a", "when": true, "title": "A" }] })
     );
 }
+
+#[test]
+fn a_cycle_is_printed() {
+    let problems = library().validate_text("a!: b + 1\nb!: c\nc!: a\n", "x.yml");
+    assert!(problems.iter().any(|p| p.message.ends_with("a! → b! → c! → a!")), "{problems:?}");
+}
+
+#[test]
+fn a_secret_stays_out_of_problems() {
+    let doc = library().load_text("$vars:\n  TOKEN: { secret: true }\nx!: vars.TOKEN + 1\n", "x.yml").unwrap();
+    let error = doc.resolve(&vars! { TOKEN: "s3cr3t-value" }, &ResolveOptions::default()).unwrap_err();
+    assert!(!error.to_string().contains("s3cr3t"), "{error}");
+}

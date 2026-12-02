@@ -515,41 +515,50 @@ impl<'a> Checker<'a> {
             Open,
             Done,
         }
-        let mut state: HashMap<NodeId, State> = HashMap::default();
-        let mut reported: HashSet<NodeId> = HashSet::default();
-        let mut errors = Vec::new();
-        fn visit(
-            c: &Checker<'_>,
-            node: NodeId,
-            state: &mut HashMap<NodeId, State>,
-            reported: &mut HashSet<NodeId>,
-            errors: &mut Vec<NodeId>,
-        ) {
-            if !c.checked.expressions.contains_key(&node) {
-                return;
-            }
-            match state.get(&node) {
-                Some(State::Done) => return,
-                Some(State::Open) => {
-                    if reported.insert(node) {
-                        errors.push(node);
-                    }
+        struct Walk<'c, 'a> {
+            checker: &'c Checker<'a>,
+            state: HashMap<NodeId, State>,
+            reported: HashSet<NodeId>,
+            stack: Vec<NodeId>,
+            errors: Vec<(NodeId, Vec<NodeId>)>,
+        }
+        impl Walk<'_, '_> {
+            fn visit(&mut self, node: NodeId) {
+                if !self.checker.checked.expressions.contains_key(&node) {
                     return;
                 }
-                None => {}
+                match self.state.get(&node) {
+                    Some(State::Done) => return,
+                    Some(State::Open) => {
+                        if self.reported.insert(node) {
+                            let from = self.stack.iter().position(|n| *n == node).unwrap_or(0);
+                            let mut cycle = self.stack[from..].to_vec();
+                            cycle.push(node);
+                            self.errors.push((node, cycle));
+                        }
+                        return;
+                    }
+                    None => {}
+                }
+                self.state.insert(node, State::Open);
+                self.stack.push(node);
+                for next in self.checker.needs(node) {
+                    self.visit(next);
+                }
+                self.stack.pop();
+                self.state.insert(node, State::Done);
             }
-            state.insert(node, State::Open);
-            for next in c.needs(node) {
-                visit(c, next, state, reported, errors);
-            }
-            state.insert(node, State::Done);
         }
+        let mut walk =
+            Walk { checker: self, state: HashMap::default(), reported: HashSet::default(), stack: Vec::new(), errors: Vec::new() };
         for node in self.checked.computed.clone() {
-            visit(self, node, &mut state, &mut reported, &mut errors);
+            walk.visit(node);
         }
-        for node in errors {
+        let errors = walk.errors;
+        for (node, cycle) in errors {
             let at = self.at(node);
-            self.problems.error(&at, "reads itself, directly or through other keys");
+            let names: Vec<String> = cycle.iter().map(|n| self.tree().path(*n)).collect();
+            self.problems.error(&at, format!("reads itself, directly or through other keys: {}", names.join(" → ")));
         }
     }
 }
