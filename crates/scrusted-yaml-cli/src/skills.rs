@@ -39,11 +39,7 @@ impl Skills {
 
     /// The text of every skill, one after another.
     pub fn render(&self) -> String {
-        self.names()
-            .iter()
-            .filter_map(|name| self.dir.get_file(format!("{name}/SKILL.md"))?.contents_utf8())
-            .collect::<Vec<_>>()
-            .join("\n")
+        self.names().iter().filter_map(|name| self.dir.get_file(format!("{name}/SKILL.md"))?.contents_utf8()).collect::<Vec<_>>().join("\n")
     }
 
     /// The folder a scope installs under.
