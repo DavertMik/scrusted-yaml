@@ -112,8 +112,8 @@ body.resizing{cursor:col-resize;user-select:none}
 .pane[data-col=yaml] header .lbl{color:#ff8a70}
 .pane header .file{color:#9a958e;font:13px "Fira Code",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pane header button{margin-left:auto;min-height:30px;padding:3px 11px;font-size:13px;background:#2a2623;color:var(--code-ink);border-color:#3d3935;flex:none;align-self:center}
-.pane pre{margin:0;padding:16px 18px 22px;color:var(--code-ink);font-size:var(--code);line-height:1.62;white-space:pre-wrap;overflow-wrap:break-word;tab-size:2;flex:1}
-.pane pre .ln{display:block;padding-left:calc(var(--i) + 4ch);text-indent:-4ch}
+.pane pre{margin:0;padding:16px 18px 22px;color:var(--code-ink);font-size:var(--code);line-height:1.62;white-space:pre;overflow-x:auto;tab-size:2;flex:1;scrollbar-width:thin;scrollbar-color:#4a4540 transparent}
+.pane pre .ln{display:block;width:max-content;min-width:100%;padding-left:calc(var(--i) + 4ch);text-indent:-4ch}
 .k{color:#ff7a6b}.s{color:#b9e37f}.c{color:#8a857d;font-style:italic}.n{color:#f8b75e}.t{color:#7fcfff}.a{color:#c99bf0}.m{color:#ff7a6b;font-weight:600}.f{color:#ffe2a0}
 .yk{color:#7fcfff}.yd{color:#c99bf0;font-weight:600}.yb{color:#ff5a3c;font-weight:700}.ym{color:#f8b75e;font-style:italic}
 .nw{white-space:nowrap}.tp{background:rgba(245,48,3,.2);border-radius:3px}.v{color:#ff9e8f}
