@@ -33,6 +33,11 @@ pub trait Files: Send + Sync {
     fn key(&self, name: &str) -> String {
         name.to_string()
     }
+
+    /// The folder to watch for changes, for a source on disk (SPEC 6.4). None: poll.
+    fn watch_root(&self) -> Option<PathBuf> {
+        None
+    }
 }
 
 impl<T: Files + ?Sized> Files for Arc<T> {
@@ -47,6 +52,9 @@ impl<T: Files + ?Sized> Files for Arc<T> {
     }
     fn key(&self, name: &str) -> String {
         (**self).key(name)
+    }
+    fn watch_root(&self) -> Option<PathBuf> {
+        (**self).watch_root()
     }
 }
 
@@ -221,6 +229,10 @@ impl Files for DiskFiles {
         walk(&self.root, "", &mut out)?;
         Ok(out)
     }
+
+    fn watch_root(&self) -> Option<PathBuf> {
+        Some(self.root.clone())
+    }
 }
 
 /// The bundled templates of scripted-yaml 0.3.0, byte for byte (SPEC 4.11).
@@ -291,5 +303,8 @@ impl Files for WithTemplates {
     }
     fn key(&self, name: &str) -> String {
         self.0.key(name)
+    }
+    fn watch_root(&self) -> Option<PathBuf> {
+        self.0.watch_root()
     }
 }

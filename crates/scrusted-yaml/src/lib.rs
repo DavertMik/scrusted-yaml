@@ -16,6 +16,8 @@ pub mod api;
 pub mod checker;
 pub mod document;
 pub mod files;
+#[cfg(feature = "live")]
+pub mod live;
 pub mod marker;
 pub mod merged;
 pub mod node;
@@ -74,6 +76,33 @@ struct Library {
     files: Arc<dyn Files>,
     markers: Markers,
     strict: bool,
+    #[cfg_attr(not(feature = "live"), allow(dead_code))]
+    live: LiveConfig,
+}
+
+/// What a live set checks before a change goes live, and how it learns of changes (SPEC 6).
+#[derive(Clone)]
+pub(crate) struct LiveConfig {
+    pub(crate) run_tests: bool,
+    pub(crate) shapes: Vec<(String, Arc<ShapeCheck>)>,
+    pub(crate) samples: Vec<(String, Map)>,
+    pub(crate) debounce: std::time::Duration,
+    pub(crate) poll: Option<std::time::Duration>,
+}
+
+/// The shape gate of one file: checks a document against a Rust type.
+pub(crate) type ShapeCheck = dyn Fn(&Document, &[Map], &ResolveOptions) -> Vec<String> + Send + Sync;
+
+impl Default for LiveConfig {
+    fn default() -> Self {
+        LiveConfig {
+            run_tests: false,
+            shapes: Vec::new(),
+            samples: Vec::new(),
+            debounce: std::time::Duration::from_millis(150),
+            poll: None,
+        }
+    }
 }
 
 /// Validates and loads scripted-yaml files. `Send + Sync + Clone`.
@@ -87,6 +116,7 @@ pub struct Builder {
     files: Arc<dyn Files>,
     markers: Markers,
     strict: bool,
+    live: LiveConfig,
 }
 
 impl Builder {
@@ -139,10 +169,46 @@ impl Builder {
         self
     }
 
+    /// Runs each `$tests` entry of every file before a change goes live (SPEC 6.2, gate 5).
+    pub fn run_tests(mut self, run: bool) -> Self {
+        self.live.run_tests = run;
+        self
+    }
+
+    /// A file whose result must deserialize into `T` (SPEC 6.2, gate 6).
+    #[cfg(feature = "live")]
+    pub fn shape<T: serde::de::DeserializeOwned + 'static>(mut self, file: &str) -> Self {
+        self.live.shapes.push((file.to_string(), live::shape_check::<T>()));
+        self
+    }
+
+    /// Variables a file is resolved with before a change goes live; the result must fit its shape.
+    pub fn sample(mut self, file: &str, vars: impl Into<Map>) -> Self {
+        self.live.samples.push((file.to_string(), vars.into()));
+        self
+    }
+
+    /// How long a change on disk settles before it is read (default 150 ms).
+    pub fn debounce(mut self, wait: std::time::Duration) -> Self {
+        self.live.debounce = wait;
+        self
+    }
+
+    /// Asks the source for versions at this interval, for sources that are not a folder on disk.
+    pub fn poll(mut self, every: std::time::Duration) -> Self {
+        self.live.poll = Some(every);
+        self
+    }
+
     /// The library.
     pub fn build(self) -> Result<ScrustedYaml, LoadError> {
         Ok(ScrustedYaml {
-            inner: Arc::new(Library { files: Arc::new(WithTemplates(self.files)), markers: self.markers, strict: self.strict }),
+            inner: Arc::new(Library {
+                files: Arc::new(WithTemplates(self.files)),
+                markers: self.markers,
+                strict: self.strict,
+                live: self.live,
+            }),
         })
     }
 }
@@ -157,7 +223,7 @@ pub(crate) struct CheckedFile {
 impl ScrustedYaml {
     /// A builder.
     pub fn builder() -> Builder {
-        Builder { files: Arc::new(MemoryFiles::new()), markers: Markers::default(), strict: false }
+        Builder { files: Arc::new(MemoryFiles::new()), markers: Markers::default(), strict: false, live: LiveConfig::default() }
     }
 
     /// The files the library reads.

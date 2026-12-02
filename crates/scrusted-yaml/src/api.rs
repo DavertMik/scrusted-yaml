@@ -70,6 +70,12 @@ impl AsVars for Map {
     }
 }
 
+impl From<Vars> for Map {
+    fn from(v: Vars) -> Map {
+        v.0
+    }
+}
+
 impl From<Map> for Vars {
     fn from(map: Map) -> Self {
         Vars(map)
