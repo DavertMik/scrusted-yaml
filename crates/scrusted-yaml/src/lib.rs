@@ -82,6 +82,7 @@ struct Library {
 
 /// What a live set checks before a change goes live, and how it learns of changes (SPEC 6).
 #[derive(Clone)]
+#[cfg_attr(not(feature = "live"), allow(dead_code))]
 pub(crate) struct LiveConfig {
     pub(crate) run_tests: bool,
     pub(crate) shapes: Vec<(String, Arc<ShapeCheck>)>,
