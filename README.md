@@ -120,8 +120,8 @@ server, and the next request reads the new value:
 
 ```toml
 [dependencies]
-scrusted-yaml = { version = "0.2", features = ["live"] }   # with live reload
-# scrusted-yaml = "0.2"                                    # validate, load, resolve only
+scrusted-yaml = { version = "0.3", features = ["live"] }   # with live reload
+# scrusted-yaml = "0.3"                                    # validate, load, resolve only
 serde = { version = "1", features = ["derive"] }
 ```
 
