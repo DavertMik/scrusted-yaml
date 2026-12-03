@@ -554,8 +554,9 @@ A file that starts with `$extends: ./base.yml` is a patch.
   Reading a merged file puts each `$base` back.
 - **Templates**: `$extends: scripted-yaml/state-machine` (also `navigation-ui`,
   `forms`) names a bundled template. The crate embeds the template files of
-  scripted-yaml (commit `a28edfd`) byte for byte (`include_str!`). The prefix stays
-  `scripted-yaml/`, so files keep working in both libraries.
+  scripted-yaml (commit `5322356`) byte for byte (`include_str!`). The prefix stays
+  `scripted-yaml/`, so files keep working in both libraries. The comment at the
+  top of each template lists the rules the file and the application follow.
 
 ### 4.12 YAML
 
@@ -891,7 +892,7 @@ header comment of the file, and `NOTICE` names it.
 ## 11. Conformance
 
 One suite, shared by both libraries, generated from scripted-yaml and kept
-under `conformance/`. scripted-yaml 0.3.0 (commit `a28edfd`) is fetched into
+under `conformance/`. scripted-yaml 0.3.0 (commit `5322356`) is fetched into
 `.scripted-yaml/` by `tools/fetch-reference.sh`: the generator scripts run it with
 `bun` to record its answers. Paths in the tables below are relative to it.
 

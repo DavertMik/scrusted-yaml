@@ -1,0 +1,22 @@
+{
+  "id": "core/files-the-application-gives/in-memory-one-relative-path-in-two-folders-is-two-files/2",
+  "about": "the variables of the test: in memory, one relative path in two folders is two files",
+  "test": "test/core.test.ts: files the application gives > in memory, one relative path in two folders is two files",
+  "file": "b/x.yml",
+  "files": {
+    "b/x.yml": "$extends: base.yml\n",
+    "b/base.yml": "v: 2\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "v": 2
+  },
+  "merged": {
+    "v": 2
+  }
+}

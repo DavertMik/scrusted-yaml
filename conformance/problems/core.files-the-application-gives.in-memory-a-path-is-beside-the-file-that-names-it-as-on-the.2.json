@@ -1,0 +1,29 @@
+{
+  "id": "core/files-the-application-gives/in-memory-a-path-is-beside-the-file-that-names-it-as-on-the/2",
+  "test": "test/core.test.ts: files the application gives > in memory, a path is beside the file that names it, as on the disk",
+  "file": "rules/deep/b.yml",
+  "files": {
+    "rules/deep/b.yml": "$dsl: ../../config.dsl.yml\ncost: 1\n",
+    "config.dsl.yml": "$schema:\n  required: [price]\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "rules/deep/b.yml",
+      "line": 1,
+      "key": "",
+      "severity": "error",
+      "message": "missing required field \"price\""
+    },
+    {
+      "file": "rules/deep/b.yml",
+      "line": 2,
+      "key": "cost",
+      "severity": "warning",
+      "message": "\"cost\" is not a field of the schema"
+    }
+  ]
+}
