@@ -1,0 +1,22 @@
+{
+  "id": "core/files-the-application-gives/in-memory-a-and-a-are-one-file-a-loop-through-both-is-found",
+  "test": "test/core.test.ts: files the application gives > in memory, ./a and a are one file: a loop through both is found",
+  "file": "a.yml",
+  "files": {
+    "a.yml": "$extends: ./b.yml\n",
+    "b.yml": "$extends: a.yml\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "b.yml",
+      "line": 1,
+      "key": "$extends",
+      "severity": "error",
+      "message": "\"a.yml\" extends itself, directly or through other files"
+    }
+  ]
+}

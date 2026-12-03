@@ -12,8 +12,8 @@ copied from a test or a document by hand.
 | `feel/examples.json` | 128 |
 | `feel/functions.json` | 595 |
 | `feel/dsntk.json` | 3300 |
-| `files/` | 268 |
-| `problems/` | 138 |
+| `files/` | 279 |
+| `problems/` | 142 |
 | `differs/` | 22 |
 
 ## Regenerating
@@ -199,7 +199,7 @@ Inputs of the reference's tests that are left out, and why:
 - 1: names a file that cannot be read
 - 4: passes `base` (FileOptions.base), which a case cannot hold
 - 15: passes data already parsed, not text
-- 28: resolves with host functions passed by the test
+- 30: resolves with host functions passed by the test
 - 7: uses a Files class that names files its own way
 - 12: validated without problems and does not resolve without variables
 

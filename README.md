@@ -505,11 +505,13 @@ pays 225, and is offered Express. Numbers are decimals: money adds up exactly.
 
 ### 5. Order processing as a state machine
 
-Built on the bundled template `scripted-yaml/state-machine`. Each state lists the
-events it takes and where they lead; a guard is a formula that gives the next state,
-or null while the event is not allowed. `on` names the job to dispatch on entering a
-state, and `_` the one for every move. The jobs come from functions the file
-declares and the application passes, so `validate` refuses a name nobody declared.
+Built on the bundled template `scripted-yaml/state-machine`. Each event lists the
+states it starts from and where it leads, `from(draft): paid`; `when!` is its guard.
+`do!` under `_any` is the job of every event, and `enter` names the job for entering a
+state, whichever event led there. Formulas read `event`, `from` and `to`, not
+`vars.state`. The jobs come from functions the file declares and the application
+passes, so `validate` refuses a name nobody declared. The rules the file and the
+application follow are the comment at the top of the template.
 
 ```yaml
 # rules/orders/order-states.yml
@@ -525,33 +527,36 @@ $functions:
   RefundPayment(order):
   WriteAudit(order, event):
 
-# Each state lists the events it takes and where they lead.
-# A formula is a guard: null means "not now".
-states:
-  draft:
-    pay!: if vars.order.total > 0 then "paid" else null
-    cancel: cancelled
-  paid:
-    ship!: if vars.order.in_stock then "shipped" else null
-    cancel: refunded
-  shipped:
-    deliver: delivered
-    return: refunded
-  delivered:
-  cancelled:
-  refunded:
+states: [draft, paid, shipped, delivered, cancelled, refunded]
 
-# The job to dispatch on entering a state; `_` on every move.
-on:
+# Each event: the states it starts from, where it leads, and a guard when it needs one.
+events:
+  pay:
+    from(draft): paid
+    when!: vars.order.total > 0
+  ship:
+    from(paid): shipped
+    when!: vars.order.in_stock
+  deliver:
+    from(shipped): delivered
+  cancel:
+    from(draft): cancelled
+    from(paid): refunded
+  return:
+    from(shipped): refunded
+  _any:
+    do!: WriteAudit(vars.order, event)
+
+# The job for entering a state, whichever event led there.
+enter:
   paid!: SendReceipt(vars.order)
   refunded!: RefundPayment(vars.order)
-  _!: WriteAudit(vars.order, vars.event)
 ```
 
 ```rust,ignore
 #[derive(Deserialize)]
 struct Machine {
-    next: State,
+    to: State,                   // the state to save; the state now when the event is refused
     allowed: Vec<Event>,
     error: Option<String>,
     effects: Vec<Marked<Job>>,   // the jobs the declared functions built
@@ -577,7 +582,7 @@ pub async fn fire(order: &mut Order, event: Event) -> laravel::Result<()> {
     if let Some(error) = machine.error {
         return Err(Error::conflict(error));   // "Cannot ship from draft"
     }
-    order.state = machine.next;
+    order.state = machine.to;
     order.save().await?;
     for job in machine.effects {
         job.get().dispatch().await?;
@@ -594,7 +599,8 @@ pub fn actions(order: &Order) -> Vec<Event> {
 ```
 
 `Job::value` wraps a job as a `Value::Host`, so it comes back in `effects` as itself.
-Shipping a paid order in stock moves it to `shipped` and dispatches only `WriteAudit`.
+Shipping a paid order in stock moves it to `shipped` and dispatches only `WriteAudit`;
+paying a draft dispatches `WriteAudit`, then `SendReceipt` for entering `paid`.
 A new state needs a variant in the Rust enum first: the shape gate refuses a
 file that names one Rust does not know.
 

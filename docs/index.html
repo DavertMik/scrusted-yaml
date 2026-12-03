@@ -747,7 +747,7 @@ impl OnboardUser {
 
 {id:'order-states',title:'Order processing as a state machine',
 seam:'One call gives the next state, the events allowed now (for the buttons) and the jobs to dispatch. The jobs come from functions the file declares and the app passes.',
-live:'Transitions and their guards, which effects run on which transition. New states need the Rust enum to know them.',
+live:'Events, where they start and lead, their guards, and the jobs on events and on entering a state. New states need the Rust enum to know them.',
 rust:R`pub async fn fire(order: &mut Order, event: Event) -> laravel::Result<()> {
     use {State::*, Event::*};
     let next = match (order.state, event) {
@@ -780,30 +780,33 @@ $functions:
   RefundPayment(order):
   WriteAudit(order, event):
 
-# Each state lists the events it takes and where they lead.
-# A formula is a guard: null means "not now".
-states:
-  draft:
-    pay!: if vars.order.total > 0 then "paid" else null
-    cancel: cancelled
-  paid:
-    ship!: if vars.order.in_stock then "shipped" else null
-    cancel: refunded
-  shipped:
-    deliver: delivered
-    return: refunded
-  delivered:
-  cancelled:
-  refunded:
+states: [draft, paid, shipped, delivered, cancelled, refunded]
 
-# The job to dispatch on entering a state; _ on every move.
-on:
+# Each event: the states it starts from, where it leads, and a guard when it needs one.
+events:
+  pay:
+    from(draft): paid
+    when!: vars.order.total > 0
+  ship:
+    from(paid): shipped
+    when!: vars.order.in_stock
+  deliver:
+    from(shipped): delivered
+  cancel:
+    from(draft): cancelled
+    from(paid): refunded
+  return:
+    from(shipped): refunded
+  _any:
+    do!: WriteAudit(vars.order, event)
+
+# The job for entering a state, whichever event led there.
+enter:
   paid!: SendReceipt(vars.order)
-  refunded!: RefundPayment(vars.order)
-  _!: WriteAudit(vars.order, vars.event)`,
+  refunded!: RefundPayment(vars.order)`,
 after:R`#[derive(Deserialize)]
 struct Machine {
-    next: State,
+    to: State,                   // the state to save; the state now when the event is refused
     allowed: Vec<Event>,
     error: Option<String>,
     effects: Vec<Marked<Job>>,   // the jobs the declared functions built
@@ -829,7 +832,7 @@ pub async fn fire(order: &mut Order, event: Event) -> laravel::Result<()> {
     if let Some(error) = machine.error {
         return Err(Error::conflict(error));   // "Cannot ship from draft"
     }
-    order.state = machine.next;
+    order.state = machine.to;
     order.save().await?;
     for job in machine.effects {
         job.get().dispatch().await?;
@@ -1058,7 +1061,7 @@ function machine(state,event,o){
   const allowed=rows.filter(r=>r[0]===state).map(r=>r[1]);
   const match=rows.filter(r=>r[0]===state&&r[1]===event);
   const changed=match.length>0,next=changed?match[0][2]:state;
-  const effects=[changed&&next==='paid'&&'SendReceipt',changed&&next==='refunded'&&'RefundPayment',changed&&'WriteAudit'].filter(Boolean);
+  const effects=[changed&&'WriteAudit',changed&&next==='paid'&&'SendReceipt',changed&&next==='refunded'&&'RefundPayment'].filter(Boolean);
   return{allowed,next,changed,final:rows.filter(r=>r[0]===next).length===0,error:event&&!changed?'Cannot '+event+' from '+state:null,effects};
 }
 function drawSm(){

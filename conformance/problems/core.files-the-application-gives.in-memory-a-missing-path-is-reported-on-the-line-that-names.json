@@ -1,0 +1,21 @@
+{
+  "id": "core/files-the-application-gives/in-memory-a-missing-path-is-reported-on-the-line-that-names",
+  "test": "test/core.test.ts: files the application gives > in memory, a missing path is reported on the line that names it",
+  "file": "rules/a.yml",
+  "files": {
+    "rules/a.yml": "$dsl: config.dsl.yml\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "rules/a.yml",
+      "line": 1,
+      "key": "$dsl",
+      "severity": "error",
+      "message": "cannot read \"config.dsl.yml\": the file does not exist"
+    }
+  ]
+}

@@ -4,8 +4,8 @@
   "test": "test/templates.test.ts: a patch of a template > `optional` of the patch adds to the fields of the base: a key of your own is then known",
   "file": "mine.yml",
   "files": {
-    "mine.yml": "$extends: scripted-yaml/state-machine\nstates:\n  on:\n    flip: off\n  off:\n    flip: on\n$schema:\n  optional: [flips]\n$add:\n  flips!: count(get entries(states))\n",
-    "scripted-yaml/state-machine": "# A state machine: states, guarded events, effects. The application keeps the state and runs the effects.\n#\n# Your file, after `$extends: scripted-yaml/state-machine`:\n#   $functions:                                the jobs, passed by the application\n#     sendReceipt(order):\n#   states:                                    each state, the events it takes and where they lead\n#     draft:                                   the first state is where the machine starts\n#       pay!: if vars.order.total > 0 then \"paid\" else null\n#                                              a guard: a formula, null while the event is not allowed\n#       cancel: cancelled\n#     paid:                                    a state without events is final\n#   on:                                        the job for entering a state\n#     paid!: sendReceipt(vars.order)\n#     _!: audit(vars.order, vars.event)        `_`: the job for every move\n\n$schema:\n  required: [states]\n  optional: [on, current, here, allowed, changed, next, final, effects, error]\n  rules:\n    - valid!: >-\n        states = null or every event in flatten(for state in get entries(states) return\n          if state.value = null then [] else get entries(state.value))\n        satisfies event.value = null or list contains((get entries(states)).key, event.value)\n      message: An event leads to a state that is not under states\n\n$vars:\n  state: { optional: true, about: The state now. Without it the machine is in its first state. }\n  event: { optional: true, about: What happened. Without it the file only tells what may happen. }\n\nstates:\non:\n\n# The state now, and the events it takes: a guarded event is null while its guard is false.\ncurrent!: if vars.state = null then (get entries(states))[1].key else vars.state\nhere!: dig(states, current)\nallowed!: if here = null then [] else (get entries(here))[value != null].key\n# Whether the event moves the machine, and where to.\nchanged!: vars.event != null and list contains(allowed, vars.event)\nnext!: if changed then dig(here, vars.event) else current\n# No event leaves the next state.\nfinal!: dig(states, next) = null\n# The jobs to dispatch: the one for entering the next state, then the one for every move.\neffects!: if changed then [dig(on, next), dig(on, \"_\")][item != null] else []\nerror!: if vars.event != null and not(changed) then \"Cannot \" + vars.event + \" from \" + current else null\n"
+    "mine.yml": "$extends: scripted-yaml/state-machine\nstates: [on, off]\nevents:\n  flip:\n    from(on): off\n    from(off): on\n$schema:\n  optional: [flips]\n$add:\n  flips!: count(states)\n",
+    "scripted-yaml/state-machine": "# A state machine: states, events with guards, jobs. The application keeps the state and dispatches the jobs.\n#\n# Your file, after `$extends: scripted-yaml/state-machine`:\n#   $functions:                          the jobs, passed by the application\n#     sendReceipt(order):\n#   states: [draft, paid, cancelled]     every state; the first is where the machine starts\n#   events:\n#     pay:\n#       from(draft): paid                the states the event starts from, and where it leads\n#       when!: vars.order.total > 0      a guard: the event happens only when it is true\n#       do!: sendReceipt(vars.order)     the job of the event; a list for several\n#     cancel:\n#       from(*): cancelled               `*`: from every state that is not final, but cancelled\n#     _any:\n#       do!: audit(vars.order, event)    `_any`: the job of every event\n#   enter:\n#     cancelled!: refund(vars.order)     the job for entering a state; `_any!:` for every state\n#   exit:\n#     paid!: release(vars.order)         the job for leaving a state; `_any!:` for every state\n#\n# The application passes `state` (the state now) and `event` (what happened) as variables and reads back:\n#   to       the state after the event; the one to save. The state now when the event did not move.\n#   moved    whether the event happened\n#   effects  the jobs to dispatch after saving `to`, in order\n#   error    why the event cannot happen now, or null\n#   allowed  the events that can happen now\n#   final    whether no event leaves `to`\n#\n# Rules for the file:\n#   1. Formulas read `event`, `from` and `to`, never `vars.state` or `vars.event`. `from` is the state now.\n#   2. Formulas under `events` read `from`, `event` and vars, not `to`: they are what decides `to`.\n#      A job that needs the state reached goes under `enter`.\n#   3. A guard holds only when it is true: null, as from a variable passed as null, stops the event like false.\n#   4. One event may have several `from(...)` lines; the first that names the state now wins.\n#   5. A state is final when no `from(...)` names it. `from(*)` covers every state that is not final,\n#      except the one the event leads to.\n#   6. `effects` comes in this order: exit the old state, the event's `do`, `_any`'s `do`, enter the new state.\n#      `exit` and `enter` run only when the state changes: an event from a state to itself runs only its `do`.\n#   7. Every job is built on every resolve, so a job formula must not fail when its event did not happen.\n#      Declared functions only build jobs; the application runs those it finds in `effects`.\n#\n# Rules for the application:\n#   1. Pass `state` and `event` as variables; leave out `state` for a new machine, `event` to ask what may happen.\n#   2. If `error` is not null, change nothing. Otherwise save `to`, then dispatch `effects` in order.\n\n$schema:\n  required: [states, events]\n  optional: [enter, exit, event, from, to, moved, allowed, final, effects, error]\n  rules:\n    - valid!: >-\n        states = null or events = null or every line in flatten(for event in get entries(events) return\n          if event.value = null then [] else (get entries(event.value))[substring(key, 1, 5) = \"from(\"])\n        satisfies list contains(states, line.value)\n      message: An event leads to a state that is not under states\n    - valid!: >-\n        states = null or events = null or every name in flatten(for event in get entries(events) return\n          if event.value = null then [] else\n            for line in (get entries(event.value))[substring(key, 1, 5) = \"from(\"]\n            return for name in split(substring before(substring after(line.key, \"(\"), \")\"), \",\") return trim(name))\n        satisfies name = \"*\" or list contains(states, name)\n      message: An event starts from a state that is not under states\n    - valid!: >-\n        states = null or every key in flatten([if enter = null then [] else (get entries(enter)).key,\n          if exit = null then [] else (get entries(exit)).key])\n        satisfies key = \"_any\" or list contains(states, key)\n      message: enter and exit name a state that is not under states\n\n$vars:\n  state: { optional: true, about: The state now. Without it the machine is in its first state. }\n  event: { optional: true, about: What happened. Without it the file only tells what may happen. }\n\n$functions:\n  # The state names of a `from(a, b)` key.\n  sources(key)!: for name in split(substring before(substring after(key, \"(\"), \")\"), \",\") return trim(name)\n  # Where an event leads from a state, or null: the first `from(...)` line that names the state.\n  leads(block, state, named)!: >-\n    if block = null then null else (for line in (get entries(block))[substring(key, 1, 5) = \"from(\"]\n      return if list contains(sources(line.key), state) or list contains(sources(line.key), \"*\") and list contains(named, state) and state != line.value\n        then line.value else null)[item != null][1]\n  # Whether an event's guard lets it happen: true without a guard.\n  passes(block)!: not(list contains((get entries(block)).key, \"when\")) or dig(block, \"when\") = true\n  # The states some `from(...)` names: every state that is not final.\n  named()!: distinct values(flatten(for block in get entries(events) return\n    if block.value = null then [] else for line in (get entries(block.value))[substring(key, 1, 5) = \"from(\"] return sources(line.key)))[item != \"*\"]\n  # The event that happened, as written under events.\n  fired()!: if event = null or event = \"_any\" then null else dig(events, event)\n  # Where the event leads from the state now, guard aside.\n  target()!: leads(fired(), from, named())\n\nstates:\nevents:\nenter:\nexit:\n\nevent!: vars.event\nfrom!: if vars.state = null then states[1] else vars.state\nmoved!: target() != null and passes(fired())\nto!: if moved then target() else from\nallowed!: (for block in get entries(events) return\n  if block.key != \"_any\" and leads(block.value, from, named()) != null and passes(block.value) then block.key else null)[item != null]\nfinal!: not(list contains(named(), to))\neffects!: >-\n  if not(moved) then [] else flatten([\n    if to = from then [] else [dig(exit, from), dig(exit, \"_any\")],\n    dig(fired(), \"do\"), dig(dig(events, \"_any\"), \"do\"),\n    if to = from then [] else [dig(enter, to), dig(enter, \"_any\")]\n  ])[item != null]\nerror!: if event != null and not(moved) then \"Cannot \" + event + \" from \" + from else null\n"
   },
   "markers": [
     "js"
@@ -16,24 +16,25 @@
   "functions": [],
   "problems": [],
   "result": {
-    "states": {
-      "on": {
-        "flip": "off"
-      },
-      "off": {
-        "flip": "on"
+    "states": [
+      "on",
+      "off"
+    ],
+    "events": {
+      "flip": {
+        "from(on)": "off",
+        "from(off)": "on"
       }
     },
-    "on": null,
-    "current": "on",
-    "here": {
-      "flip": "off"
-    },
+    "enter": null,
+    "exit": null,
+    "event": null,
+    "from": "on",
+    "moved": false,
+    "to": "on",
     "allowed": [
       "flip"
     ],
-    "changed": false,
-    "next": "on",
     "final": false,
     "effects": [],
     "error": null,
@@ -42,15 +43,17 @@
   "merged": {
     "$schema": {
       "required": [
-        "states"
+        "states",
+        "events"
       ],
       "optional": [
-        "on",
-        "current",
-        "here",
+        "enter",
+        "exit",
+        "event",
+        "from",
+        "to",
+        "moved",
         "allowed",
-        "changed",
-        "next",
         "final",
         "effects",
         "error",
@@ -58,8 +61,16 @@
       ],
       "rules": [
         {
-          "valid!": "states = null or every event in flatten(for state in get entries(states) return\n  if state.value = null then [] else get entries(state.value))\nsatisfies event.value = null or list contains((get entries(states)).key, event.value)",
+          "valid!": "states = null or events = null or every line in flatten(for event in get entries(events) return\n  if event.value = null then [] else (get entries(event.value))[substring(key, 1, 5) = \"from(\"])\nsatisfies list contains(states, line.value)",
           "message": "An event leads to a state that is not under states"
+        },
+        {
+          "valid!": "states = null or events = null or every name in flatten(for event in get entries(events) return\n  if event.value = null then [] else\n    for line in (get entries(event.value))[substring(key, 1, 5) = \"from(\"]\n    return for name in split(substring before(substring after(line.key, \"(\"), \")\"), \",\") return trim(name))\nsatisfies name = \"*\" or list contains(states, name)",
+          "message": "An event starts from a state that is not under states"
+        },
+        {
+          "valid!": "states = null or every key in flatten([if enter = null then [] else (get entries(enter)).key,\n  if exit = null then [] else (get entries(exit)).key])\nsatisfies key = \"_any\" or list contains(states, key)",
+          "message": "enter and exit name a state that is not under states"
         }
       ]
     },
@@ -73,23 +84,34 @@
         "about": "What happened. Without it the file only tells what may happen."
       }
     },
-    "states": {
-      "on": {
-        "flip": "off"
-      },
-      "off": {
-        "flip": "on"
+    "$functions": {
+      "sources(key)!": "for name in split(substring before(substring after(key, \"(\"), \")\"), \",\") return trim(name)",
+      "leads(block, state, named)!": "if block = null then null else (for line in (get entries(block))[substring(key, 1, 5) = \"from(\"]\n  return if list contains(sources(line.key), state) or list contains(sources(line.key), \"*\") and list contains(named, state) and state != line.value\n    then line.value else null)[item != null][1]",
+      "passes(block)!": "not(list contains((get entries(block)).key, \"when\")) or dig(block, \"when\") = true",
+      "named()!": "distinct values(flatten(for block in get entries(events) return if block.value = null then [] else for line in (get entries(block.value))[substring(key, 1, 5) = \"from(\"] return sources(line.key)))[item != \"*\"]",
+      "fired()!": "if event = null or event = \"_any\" then null else dig(events, event)",
+      "target()!": "leads(fired(), from, named())"
+    },
+    "states": [
+      "on",
+      "off"
+    ],
+    "events": {
+      "flip": {
+        "from(on)": "off",
+        "from(off)": "on"
       }
     },
-    "on": null,
-    "current!": "if vars.state = null then (get entries(states))[1].key else vars.state",
-    "here!": "dig(states, current)",
-    "allowed!": "if here = null then [] else (get entries(here))[value != null].key",
-    "changed!": "vars.event != null and list contains(allowed, vars.event)",
-    "next!": "if changed then dig(here, vars.event) else current",
-    "final!": "dig(states, next) = null",
-    "effects!": "if changed then [dig(on, next), dig(on, \"_\")][item != null] else []",
-    "error!": "if vars.event != null and not(changed) then \"Cannot \" + vars.event + \" from \" + current else null",
-    "flips!": "count(get entries(states))"
+    "enter": null,
+    "exit": null,
+    "event!": "vars.event",
+    "from!": "if vars.state = null then states[1] else vars.state",
+    "moved!": "target() != null and passes(fired())",
+    "to!": "if moved then target() else from",
+    "allowed!": "(for block in get entries(events) return if block.key != \"_any\" and leads(block.value, from, named()) != null and passes(block.value) then block.key else null)[item != null]",
+    "final!": "not(list contains(named(), to))",
+    "effects!": "if not(moved) then [] else flatten([\n  if to = from then [] else [dig(exit, from), dig(exit, \"_any\")],\n  dig(fired(), \"do\"), dig(dig(events, \"_any\"), \"do\"),\n  if to = from then [] else [dig(enter, to), dig(enter, \"_any\")]\n])[item != null]",
+    "error!": "if event != null and not(moved) then \"Cannot \" + event + \" from \" + from else null",
+    "flips!": "count(states)"
   }
 }

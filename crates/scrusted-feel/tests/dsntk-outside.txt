@@ -353,6 +353,7 @@ dsntk/bifs/bif_sublist/0006	syntax outside SPEC 3.2: names with spaces or operat
 dsntk/bifs/bif_sublist/0007	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
 dsntk/bifs/bif_substring/0003	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
 dsntk/bifs/bif_substring/0005	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/bifs/bif_today/0001	the answer is the day the suite was captured, not the day it runs
 dsntk/comparison_eq/0033	IANA time zone names are not in the subset
 dsntk/comparison_eq/0047	a unary test is not an expression in the subset (SPEC 3.2)
 dsntk/comparison_eq/0049	a unary test is not an expression in the subset (SPEC 3.2)
