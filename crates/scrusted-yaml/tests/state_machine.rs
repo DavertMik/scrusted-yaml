@@ -221,5 +221,8 @@ fn refused(changed: &str, message: &str) {
 fn resolving_refuses_a_state_that_is_not_under_states() {
     refused(&FILE.replace("from(shipped): delivered", "from(shipped): delivred"), "An event leads to a state that is not under states");
     refused(&FILE.replace("from(paid): shipped", "from(payed): shipped"), "An event starts from a state that is not under states");
-    refused(&FILE.replace("  refunded!: RefundPayment", "  refundd!: RefundPayment"), "enter and exit name a state that is not under states");
+    refused(
+        &FILE.replace("  refunded!: RefundPayment", "  refundd!: RefundPayment"),
+        "enter and exit name a state that is not under states",
+    );
 }
