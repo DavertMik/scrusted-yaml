@@ -275,7 +275,7 @@ RULES_MODE=auto</pre>
   </div>
   <h3 style="margin:36px 0 12px">Live, or a deploy?</h3>
   <div class="tbl"><table class="stack"><thead><tr><th>Change</th><th>Takes effect</th><th>Why</th></tr></thead><tbody id="lt"></tbody></table></div>
-  <p class="note">Every YAML file on this page validates with scrusted-yaml 0.2 and scripted-yaml 0.3.0. Laravel for Rust calls come from its docs; signatures the docs do not show are marked as a sketch.</p>
+  <p class="note">Every YAML file on this page validates with scrusted-yaml 0.3 and with scripted-yaml at commit 5322356, the reference scrusted-yaml 0.3 is tested against. Laravel for Rust calls come from its docs; signatures the docs do not show are marked as a sketch.</p>
 </section>
 </main>
 <footer><div class="wrap"><span>Scrusted-yaml, MIT</span><a href="https://github.com/DavertMik/scrusted-yaml">GitHub</a><a href="https://crates.io/crates/scrusted-yaml">crates.io</a><a href="https://github.com/DavertMik/scripted-yaml">scripted-yaml for TypeScript</a></div></footer>
@@ -1097,7 +1097,7 @@ fetch('https://api.github.com/repos/DavertMik/scrusted-yaml').then(r=>r.ok?r.jso
 }).catch(()=>{});
 
 /* ---------- guarantees ---------- */
-document.getElementById('setup').innerHTML=lines(hlRust(R`// Cargo.toml: scrusted-yaml = { version = "0.2", features = ["live"] }
+document.getElementById('setup').innerHTML=lines(hlRust(R`// Cargo.toml: scrusted-yaml = { version = "0.3", features = ["live"] }
 use scrusted_yaml::{DiskFiles, MarkerOutput, ResolveOptions, ScrustedYaml, live::{Live, ReloadEvent}, vars};
 
 pub static SCRUSTED: LazyLock<Live> = LazyLock::new(|| {

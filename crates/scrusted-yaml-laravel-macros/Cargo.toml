@@ -18,7 +18,7 @@ workspace = true
 [dependencies]
 proc-macro2 = "1"
 quote = "1"
-scrusted-yaml = { version = "0.2.0", path = "../scrusted-yaml", features = ["live"] }
+scrusted-yaml = { version = "0.3.0", path = "../scrusted-yaml", features = ["live"] }
 syn = { version = "2", features = ["full"] }
 
 [dev-dependencies]
