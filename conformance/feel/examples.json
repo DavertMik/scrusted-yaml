@@ -26,7 +26,6 @@
       "testomatio": false,
       "local": true
     },
-    "title": "A very long product title that certainly goes past forty characters",
     "cart": {
       "subtotal": 103,
       "weight": 4,
@@ -533,16 +532,6 @@
     },
     {
       "id": "2-text/16",
-      "about": "Cutting text with a host function.",
-      "feel": "truncate(title, 40)",
-      "result": "A very long product title that certainly…",
-      "warns": false,
-      "error": false,
-      "warnings": [],
-      "reported": false
-    },
-    {
-      "id": "2-text/17",
       "about": "Is set and starts with. Check for null first when the variable may be unset.",
       "feel": "vars.GIT_BRANCH != null and starts with(vars.GIT_BRANCH, \"release/\")",
       "result": true,

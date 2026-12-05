@@ -69,6 +69,8 @@ pub fn taken(what: &str, name: &str) -> String {
         format!("remove it and call {name}(text), which is built in, or give it another name")
     } else if builtins::MAP_FUNCTIONS.contains(&name) {
         format!("remove it and call {name}(map, key), which is built in, or give it another name")
+    } else if let Some(params) = builtins::display_params(name) {
+        format!("remove it and call {name}({params}), which is built in, or give it another name")
     } else {
         "give it another name".to_string()
     };

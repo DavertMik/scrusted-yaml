@@ -67,7 +67,7 @@ some item in list satisfies item.price > 5  yes or no over a list (also: every)
 ```
 
 Text functions: `starts with(a, b)`, `string join(list, ", ")`, `string(number)`, `trim(a)`, `lowercase(a)`,
-`uppercase(a)`, `capitalize(a)`, `slug(a)`, `snakecase(a)`, `kebabcase(a)`, `camelcase(a)`, `pascalcase(a)`, `titlecase(a)`. A key known at run time: `dig(events, event)`.
+`uppercase(a)`, `capitalize(a)`, `slug(a)`, `snakecase(a)`, `kebabcase(a)`, `camelcase(a)`, `pascalcase(a)`, `titlecase(a)`. Display: `plural(n, "commit")` ("1 commit", "3 commits"; never `if n = 1 then …`), `sentence(list)` ("a, b and c"), `truncate(text, 20)`, `fixed(n, 2)` ("12.50"), `grouped(n, 2)` ("1,234.50"), `ordinal(n)` ("3rd"), `relative(date)` ("3 days ago"). A key known at run time: `dig(events, event)`.
 
 ## Mistakes
 

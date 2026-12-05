@@ -1,0 +1,29 @@
+{
+  "id": "functions/built-in-display-functions/a-value-of-the-wrong-type-gives-null",
+  "about": "the variables of the test: a value of the wrong type gives null",
+  "test": "test/functions.test.ts: built-in display functions > a value of the wrong type gives null",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a!: plural(\"3\", \"commit\")\nb!: plural(3, 5)\nc!: sentence(\"a\")\nd!: sentence([\"a\", null])\ne!: truncate(\"abc\", 0)\nf!: fixed(null, 2)\ng!: fixed(1, 1.5)\nh!: grouped(\"1000\")\ni!: ordinal(1.5)\nj!: relative(\"soon\")\nk!: relative(5)\nl!: relative(\"2026-02-30\")\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "a": null,
+    "b": null,
+    "c": null,
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null,
+    "h": null,
+    "i": null,
+    "j": null,
+    "k": null,
+    "l": null
+  }
+}

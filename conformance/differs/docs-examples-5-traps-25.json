@@ -8,7 +8,7 @@
     "result": null,
     "warns": false,
     "error": true,
-    "message": "str must be a string"
+    "message": "Glob.matchString: first argument is not a string"
   },
   "scrusted": {
     "refused": "compare it: `[not(x) = true]`"

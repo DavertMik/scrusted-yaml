@@ -1,0 +1,19 @@
+{
+  "id": "functions/built-in-display-functions/truncate-counts-characters-not-code-units-and-drops-the",
+  "about": "the variables of the test: truncate counts characters, not code units, and drops the space before the ellipsis",
+  "test": "test/functions.test.ts: built-in display functions > truncate counts characters, not code units, and drops the space before the ellipsis",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a!: truncate(\"😀😀😀😀\", 3)\nb!: truncate(\"one two three\", 5)\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "a": "😀😀…",
+    "b": "one…"
+  }
+}

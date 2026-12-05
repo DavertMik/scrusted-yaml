@@ -1,6 +1,6 @@
 # Conformance cases
 
-Generated from scripted-yaml 0.3.0 (commit `a28edfd`, fetched into `.scripted-yaml/` by `tools/fetch-reference.sh`) and
+Generated from scripted-yaml 0.3.0 (commit `858b593`, fetched into `.scripted-yaml/` by `tools/fetch-reference.sh`) and
 `feelin` 8.2.2 by `tools/conformance/`. **Never edited by hand** (SPEC 11): change the
 generator and run it again. Every answer here is what the reference computed; nothing is
 copied from a test or a document by hand.
@@ -9,11 +9,11 @@ copied from a test or a document by hand.
 
 | Where | Cases |
 |---|---|
-| `feel/examples.json` | 128 |
-| `feel/functions.json` | 595 |
+| `feel/examples.json` | 127 |
+| `feel/functions.json` | 619 |
 | `feel/dsntk.json` | 3300 |
-| `files/` | 279 |
-| `problems/` | 142 |
+| `files/` | 285 |
+| `problems/` | 143 |
 | `differs/` | 22 |
 
 ## Regenerating
@@ -200,8 +200,9 @@ Inputs of the reference's tests that are left out, and why:
 - 4: passes `base` (FileOptions.base), which a case cannot hold
 - 15: passes data already parsed, not text
 - 30: resolves with host functions passed by the test
+- 3: resolves with variables that are not plain data
 - 7: uses a Files class that names files its own way
-- 12: validated without problems and does not resolve without variables
+- 13: validated without problems and does not resolve without variables
 
 Also left out: `test/cli.test.ts` runs the command in another process, so its fixtures
 (`test/fixtures/cli/`) are taken directly, with the markers and variables its tests use;

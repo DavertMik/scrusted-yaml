@@ -96,6 +96,222 @@
     {
       "id": "functions/11",
       "about": "docs/functions.md, row 11",
+      "feel": "plural(1, \"commit\")",
+      "result": "1 commit",
+      "warns": false,
+      "error": false,
+      "doc": "\"1 commit\""
+    },
+    {
+      "id": "functions/12",
+      "about": "docs/functions.md, row 12",
+      "feel": "plural(3, \"commit\")",
+      "result": "3 commits",
+      "warns": false,
+      "error": false,
+      "doc": "\"3 commits\""
+    },
+    {
+      "id": "functions/13",
+      "about": "docs/functions.md, row 13",
+      "feel": "plural(0, \"commit\")",
+      "result": "0 commits",
+      "warns": false,
+      "error": false,
+      "doc": "\"0 commits\""
+    },
+    {
+      "id": "functions/14",
+      "about": "docs/functions.md, row 14",
+      "feel": "plural(2, \"category\")",
+      "result": "2 categories",
+      "warns": false,
+      "error": false,
+      "doc": "\"2 categories\""
+    },
+    {
+      "id": "functions/15",
+      "about": "docs/functions.md, row 15",
+      "feel": "plural(2, \"child\")",
+      "result": "2 children",
+      "warns": false,
+      "error": false,
+      "doc": "\"2 children\""
+    },
+    {
+      "id": "functions/16",
+      "about": "docs/functions.md, row 16",
+      "feel": "plural(2, \"Stück\", \"Stück\")",
+      "result": "2 Stück",
+      "warns": false,
+      "error": false,
+      "doc": "\"2 Stück\""
+    },
+    {
+      "id": "functions/17",
+      "about": "docs/functions.md, row 17",
+      "feel": "sentence([\"NL\", \"BE\", \"DE\"])",
+      "result": "NL, BE and DE",
+      "warns": false,
+      "error": false,
+      "doc": "\"NL, BE and DE\""
+    },
+    {
+      "id": "functions/18",
+      "about": "docs/functions.md, row 18",
+      "feel": "sentence([\"card\", \"paypal\"], \"or\")",
+      "result": "card or paypal",
+      "warns": false,
+      "error": false,
+      "doc": "\"card or paypal\""
+    },
+    {
+      "id": "functions/19",
+      "about": "docs/functions.md, row 19",
+      "feel": "sentence([\"NL\"])",
+      "result": "NL",
+      "warns": false,
+      "error": false,
+      "doc": "\"NL\""
+    },
+    {
+      "id": "functions/20",
+      "about": "docs/functions.md, row 20",
+      "feel": "truncate(\"Summer Sale: 50% off everything\", 12)",
+      "result": "Summer Sale…",
+      "warns": false,
+      "error": false,
+      "doc": "\"Summer Sale…\""
+    },
+    {
+      "id": "functions/21",
+      "about": "docs/functions.md, row 21",
+      "feel": "truncate(\"Summer Sale\", 12)",
+      "result": "Summer Sale",
+      "warns": false,
+      "error": false,
+      "doc": "\"Summer Sale\""
+    },
+    {
+      "id": "functions/22",
+      "about": "docs/functions.md, row 22",
+      "feel": "fixed(12.5, 2)",
+      "result": "12.50",
+      "warns": false,
+      "error": false,
+      "doc": "\"12.50\""
+    },
+    {
+      "id": "functions/23",
+      "about": "docs/functions.md, row 23",
+      "feel": "fixed(2.345, 0)",
+      "result": "2",
+      "warns": false,
+      "error": false,
+      "doc": "\"2\""
+    },
+    {
+      "id": "functions/24",
+      "about": "docs/functions.md, row 24",
+      "feel": "grouped(1234567.5, 2)",
+      "result": "1,234,567.50",
+      "warns": false,
+      "error": false,
+      "doc": "\"1,234,567.50\""
+    },
+    {
+      "id": "functions/25",
+      "about": "docs/functions.md, row 25",
+      "feel": "grouped(1234567)",
+      "result": "1,234,567",
+      "warns": false,
+      "error": false,
+      "doc": "\"1,234,567\""
+    },
+    {
+      "id": "functions/26",
+      "about": "docs/functions.md, row 26",
+      "feel": "ordinal(1)",
+      "result": "1st",
+      "warns": false,
+      "error": false,
+      "doc": "\"1st\""
+    },
+    {
+      "id": "functions/27",
+      "about": "docs/functions.md, row 27",
+      "feel": "ordinal(22)",
+      "result": "22nd",
+      "warns": false,
+      "error": false,
+      "doc": "\"22nd\""
+    },
+    {
+      "id": "functions/28",
+      "about": "docs/functions.md, row 28",
+      "feel": "ordinal(13)",
+      "result": "13th",
+      "warns": false,
+      "error": false,
+      "doc": "\"13th\""
+    },
+    {
+      "id": "functions/29",
+      "about": "docs/functions.md, row 29",
+      "feel": "relative(date(\"2026-11-22\"), date(\"2026-11-25\"))",
+      "result": "3 days ago",
+      "warns": false,
+      "error": false,
+      "doc": "\"3 days ago\""
+    },
+    {
+      "id": "functions/30",
+      "about": "docs/functions.md, row 30",
+      "feel": "relative(date(\"2026-11-24\"), date(\"2026-11-25\"))",
+      "result": "yesterday",
+      "warns": false,
+      "error": false,
+      "doc": "\"yesterday\""
+    },
+    {
+      "id": "functions/31",
+      "about": "docs/functions.md, row 31",
+      "feel": "relative(date(\"2026-12-28\"), date(\"2026-11-25\"))",
+      "result": "next month",
+      "warns": false,
+      "error": false,
+      "doc": "\"next month\""
+    },
+    {
+      "id": "functions/32",
+      "about": "docs/functions.md, row 32",
+      "feel": "relative(date and time(\"2026-11-25T14:25:00\"), date and time(\"2026-11-25T14:30:00\"))",
+      "result": "5 minutes ago",
+      "warns": false,
+      "error": false,
+      "doc": "\"5 minutes ago\""
+    },
+    {
+      "id": "functions/33",
+      "about": "docs/functions.md, row 33",
+      "feel": "relative(\"2026-11-27T14:30:00Z\", \"2026-11-25T14:30:00Z\")",
+      "result": "in 2 days",
+      "warns": false,
+      "error": false,
+      "doc": "\"in 2 days\""
+    },
+    {
+      "id": "functions/34",
+      "about": "docs/functions.md, row 34",
+      "feel": "relative(today())",
+      "result": "today",
+      "warns": false,
+      "error": false,
+      "doc": "\"today\""
+    },
+    {
+      "id": "functions/35",
+      "about": "docs/functions.md, row 35",
       "feel": "string(42)",
       "result": "42",
       "warns": false,
@@ -103,8 +319,8 @@
       "doc": "\"42\""
     },
     {
-      "id": "functions/12",
-      "about": "docs/functions.md, row 12",
+      "id": "functions/36",
+      "about": "docs/functions.md, row 36",
       "feel": "string length(\"checkout\")",
       "result": 8,
       "warns": false,
@@ -112,8 +328,8 @@
       "doc": "8"
     },
     {
-      "id": "functions/13",
-      "about": "docs/functions.md, row 13",
+      "id": "functions/37",
+      "about": "docs/functions.md, row 37",
       "feel": "substring(\"release/2.4\", 9)",
       "result": "2.4",
       "warns": false,
@@ -121,8 +337,8 @@
       "doc": "\"2.4\""
     },
     {
-      "id": "functions/14",
-      "about": "docs/functions.md, row 14",
+      "id": "functions/38",
+      "about": "docs/functions.md, row 38",
       "feel": "substring(\"release/2.4\", 1, 7)",
       "result": "release",
       "warns": false,
@@ -130,8 +346,8 @@
       "doc": "\"release\""
     },
     {
-      "id": "functions/15",
-      "about": "docs/functions.md, row 15",
+      "id": "functions/39",
+      "about": "docs/functions.md, row 39",
       "feel": "substring before(\"release/2.4\", \"/\")",
       "result": "release",
       "warns": false,
@@ -139,8 +355,8 @@
       "doc": "\"release\""
     },
     {
-      "id": "functions/16",
-      "about": "docs/functions.md, row 16",
+      "id": "functions/40",
+      "about": "docs/functions.md, row 40",
       "feel": "substring after(\"release/2.4\", \"/\")",
       "result": "2.4",
       "warns": false,
@@ -148,8 +364,8 @@
       "doc": "\"2.4\""
     },
     {
-      "id": "functions/17",
-      "about": "docs/functions.md, row 17",
+      "id": "functions/41",
+      "about": "docs/functions.md, row 41",
       "feel": "contains(\"staging.shop.io\", \"staging\")",
       "result": true,
       "warns": false,
@@ -157,8 +373,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/18",
-      "about": "docs/functions.md, row 18",
+      "id": "functions/42",
+      "about": "docs/functions.md, row 42",
       "feel": "starts with(\"release/2.4\", \"release/\")",
       "result": true,
       "warns": false,
@@ -166,8 +382,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/19",
-      "about": "docs/functions.md, row 19",
+      "id": "functions/43",
+      "about": "docs/functions.md, row 43",
       "feel": "ends with(\"README.md\", \".md\")",
       "result": true,
       "warns": false,
@@ -175,8 +391,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/20",
-      "about": "docs/functions.md, row 20",
+      "id": "functions/44",
+      "about": "docs/functions.md, row 44",
       "feel": "split(\"a,b,c\", \",\")",
       "result": [
         "a",
@@ -188,8 +404,8 @@
       "doc": "[\"a\",\"b\",\"c\"]"
     },
     {
-      "id": "functions/21",
-      "about": "docs/functions.md, row 21",
+      "id": "functions/45",
+      "about": "docs/functions.md, row 45",
       "feel": "string join([\"a\", \"b\", \"c\"], \", \")",
       "result": "a, b, c",
       "warns": false,
@@ -197,8 +413,8 @@
       "doc": "\"a, b, c\""
     },
     {
-      "id": "functions/22",
-      "about": "docs/functions.md, row 22",
+      "id": "functions/46",
+      "about": "docs/functions.md, row 46",
       "feel": "replace(\"2024-01-05\", \"-\", \"/\")",
       "result": "2024/01/05",
       "warns": false,
@@ -206,8 +422,8 @@
       "doc": "\"2024/01/05\""
     },
     {
-      "id": "functions/23",
-      "about": "docs/functions.md, row 23",
+      "id": "functions/47",
+      "about": "docs/functions.md, row 47",
       "feel": "matches(\"release/2.4\", \"^release/\")",
       "result": true,
       "warns": false,
@@ -215,8 +431,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/24",
-      "about": "docs/functions.md, row 24",
+      "id": "functions/48",
+      "about": "docs/functions.md, row 48",
       "feel": "upper case(\"checkout\")",
       "result": "CHECKOUT",
       "warns": false,
@@ -224,8 +440,8 @@
       "doc": "\"CHECKOUT\""
     },
     {
-      "id": "functions/25",
-      "about": "docs/functions.md, row 25",
+      "id": "functions/49",
+      "about": "docs/functions.md, row 49",
       "feel": "lower case(\"CHECKOUT\")",
       "result": "checkout",
       "warns": false,
@@ -233,8 +449,8 @@
       "doc": "\"checkout\""
     },
     {
-      "id": "functions/26",
-      "about": "docs/functions.md, row 26",
+      "id": "functions/50",
+      "about": "docs/functions.md, row 50",
       "feel": "number(\"42\") + 1",
       "result": 43,
       "warns": false,
@@ -242,8 +458,8 @@
       "doc": "43"
     },
     {
-      "id": "functions/27",
-      "about": "docs/functions.md, row 27",
+      "id": "functions/51",
+      "about": "docs/functions.md, row 51",
       "feel": "decimal(3.14159, 2)",
       "result": 3.14,
       "warns": false,
@@ -251,8 +467,8 @@
       "doc": "3.14"
     },
     {
-      "id": "functions/28",
-      "about": "docs/functions.md, row 28",
+      "id": "functions/52",
+      "about": "docs/functions.md, row 52",
       "feel": "floor(2.7)",
       "result": 2,
       "warns": false,
@@ -260,8 +476,8 @@
       "doc": "2"
     },
     {
-      "id": "functions/29",
-      "about": "docs/functions.md, row 29",
+      "id": "functions/53",
+      "about": "docs/functions.md, row 53",
       "feel": "ceiling(2.1)",
       "result": 3,
       "warns": false,
@@ -269,8 +485,8 @@
       "doc": "3"
     },
     {
-      "id": "functions/30",
-      "about": "docs/functions.md, row 30",
+      "id": "functions/54",
+      "about": "docs/functions.md, row 54",
       "feel": "abs(-5)",
       "result": 5,
       "warns": false,
@@ -278,8 +494,8 @@
       "doc": "5"
     },
     {
-      "id": "functions/31",
-      "about": "docs/functions.md, row 31",
+      "id": "functions/55",
+      "about": "docs/functions.md, row 55",
       "feel": "round up(2.341, 2)",
       "result": 2.35,
       "warns": false,
@@ -287,8 +503,8 @@
       "doc": "2.35"
     },
     {
-      "id": "functions/32",
-      "about": "docs/functions.md, row 32",
+      "id": "functions/56",
+      "about": "docs/functions.md, row 56",
       "feel": "round down(2.349, 2)",
       "result": 2.34,
       "warns": false,
@@ -296,8 +512,8 @@
       "doc": "2.34"
     },
     {
-      "id": "functions/33",
-      "about": "docs/functions.md, row 33",
+      "id": "functions/57",
+      "about": "docs/functions.md, row 57",
       "feel": "round half up(2.345, 2)",
       "result": 2.35,
       "warns": false,
@@ -305,8 +521,8 @@
       "doc": "2.35"
     },
     {
-      "id": "functions/34",
-      "about": "docs/functions.md, row 34",
+      "id": "functions/58",
+      "about": "docs/functions.md, row 58",
       "feel": "round half down(2.345, 2)",
       "result": 2.35,
       "warns": false,
@@ -316,8 +532,8 @@
       "doc": "2.35"
     },
     {
-      "id": "functions/35",
-      "about": "docs/functions.md, row 35",
+      "id": "functions/59",
+      "about": "docs/functions.md, row 59",
       "feel": "modulo(17, 5)",
       "result": 2,
       "warns": false,
@@ -325,8 +541,8 @@
       "doc": "2"
     },
     {
-      "id": "functions/36",
-      "about": "docs/functions.md, row 36",
+      "id": "functions/60",
+      "about": "docs/functions.md, row 60",
       "feel": "sqrt(16)",
       "result": 4,
       "warns": false,
@@ -334,8 +550,8 @@
       "doc": "4"
     },
     {
-      "id": "functions/37",
-      "about": "docs/functions.md, row 37",
+      "id": "functions/61",
+      "about": "docs/functions.md, row 61",
       "feel": "exp(0)",
       "result": 1,
       "warns": false,
@@ -343,8 +559,8 @@
       "doc": "1"
     },
     {
-      "id": "functions/38",
-      "about": "docs/functions.md, row 38",
+      "id": "functions/62",
+      "about": "docs/functions.md, row 62",
       "feel": "log(1)",
       "result": 0,
       "warns": false,
@@ -352,8 +568,8 @@
       "doc": "0"
     },
     {
-      "id": "functions/39",
-      "about": "docs/functions.md, row 39",
+      "id": "functions/63",
+      "about": "docs/functions.md, row 63",
       "feel": "odd(3)",
       "result": true,
       "warns": false,
@@ -361,8 +577,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/40",
-      "about": "docs/functions.md, row 40",
+      "id": "functions/64",
+      "about": "docs/functions.md, row 64",
       "feel": "even(3)",
       "result": false,
       "warns": false,
@@ -370,8 +586,8 @@
       "doc": "false"
     },
     {
-      "id": "functions/41",
-      "about": "docs/functions.md, row 41",
+      "id": "functions/65",
+      "about": "docs/functions.md, row 65",
       "feel": "count([10, 20, 30])",
       "result": 3,
       "warns": false,
@@ -379,8 +595,8 @@
       "doc": "3"
     },
     {
-      "id": "functions/42",
-      "about": "docs/functions.md, row 42",
+      "id": "functions/66",
+      "about": "docs/functions.md, row 66",
       "feel": "sum([10, 20, 30])",
       "result": 60,
       "warns": false,
@@ -388,8 +604,8 @@
       "doc": "60"
     },
     {
-      "id": "functions/43",
-      "about": "docs/functions.md, row 43",
+      "id": "functions/67",
+      "about": "docs/functions.md, row 67",
       "feel": "min([10, 20, 30])",
       "result": 10,
       "warns": false,
@@ -397,8 +613,8 @@
       "doc": "10"
     },
     {
-      "id": "functions/44",
-      "about": "docs/functions.md, row 44",
+      "id": "functions/68",
+      "about": "docs/functions.md, row 68",
       "feel": "max([10, 20, 30])",
       "result": 30,
       "warns": false,
@@ -406,8 +622,8 @@
       "doc": "30"
     },
     {
-      "id": "functions/45",
-      "about": "docs/functions.md, row 45",
+      "id": "functions/69",
+      "about": "docs/functions.md, row 69",
       "feel": "mean([10, 20, 30])",
       "result": 20,
       "warns": false,
@@ -415,8 +631,8 @@
       "doc": "20"
     },
     {
-      "id": "functions/46",
-      "about": "docs/functions.md, row 46",
+      "id": "functions/70",
+      "about": "docs/functions.md, row 70",
       "feel": "median([10, 20, 60])",
       "result": 20,
       "warns": false,
@@ -424,8 +640,8 @@
       "doc": "20"
     },
     {
-      "id": "functions/47",
-      "about": "docs/functions.md, row 47",
+      "id": "functions/71",
+      "about": "docs/functions.md, row 71",
       "feel": "mode([1, 2, 2, 3])",
       "result": [
         2
@@ -435,8 +651,8 @@
       "doc": "[2]"
     },
     {
-      "id": "functions/48",
-      "about": "docs/functions.md, row 48",
+      "id": "functions/72",
+      "about": "docs/functions.md, row 72",
       "feel": "stddev([2, 4, 4, 6])",
       "result": 1.632993161855452,
       "warns": false,
@@ -446,8 +662,8 @@
       "doc": "1.632993161855452"
     },
     {
-      "id": "functions/49",
-      "about": "docs/functions.md, row 49",
+      "id": "functions/73",
+      "about": "docs/functions.md, row 73",
       "feel": "product([2, 3, 4])",
       "result": 24,
       "warns": false,
@@ -455,8 +671,8 @@
       "doc": "24"
     },
     {
-      "id": "functions/50",
-      "about": "docs/functions.md, row 50",
+      "id": "functions/74",
+      "about": "docs/functions.md, row 74",
       "feel": "all([true, false])",
       "result": false,
       "warns": false,
@@ -464,8 +680,8 @@
       "doc": "false"
     },
     {
-      "id": "functions/51",
-      "about": "docs/functions.md, row 51",
+      "id": "functions/75",
+      "about": "docs/functions.md, row 75",
       "feel": "any([true, false])",
       "result": true,
       "warns": false,
@@ -473,8 +689,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/52",
-      "about": "docs/functions.md, row 52",
+      "id": "functions/76",
+      "about": "docs/functions.md, row 76",
       "feel": "list contains([\"a\", \"b\"], \"b\")",
       "result": true,
       "warns": false,
@@ -482,8 +698,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/53",
-      "about": "docs/functions.md, row 53",
+      "id": "functions/77",
+      "about": "docs/functions.md, row 77",
       "feel": "index of([\"a\", \"b\", \"a\"], \"a\")",
       "result": [
         1,
@@ -494,8 +710,8 @@
       "doc": "[1,3]"
     },
     {
-      "id": "functions/54",
-      "about": "docs/functions.md, row 54",
+      "id": "functions/78",
+      "about": "docs/functions.md, row 78",
       "feel": "sublist([\"a\", \"b\", \"c\", \"d\"], 2, 2)",
       "result": [
         "b",
@@ -506,8 +722,8 @@
       "doc": "[\"b\",\"c\"]"
     },
     {
-      "id": "functions/55",
-      "about": "docs/functions.md, row 55",
+      "id": "functions/79",
+      "about": "docs/functions.md, row 79",
       "feel": "append([\"a\"], \"b\", \"c\")",
       "result": [
         "a",
@@ -519,8 +735,8 @@
       "doc": "[\"a\",\"b\",\"c\"]"
     },
     {
-      "id": "functions/56",
-      "about": "docs/functions.md, row 56",
+      "id": "functions/80",
+      "about": "docs/functions.md, row 80",
       "feel": "concatenate([\"a\"], [\"b\", \"c\"])",
       "result": [
         "a",
@@ -532,8 +748,8 @@
       "doc": "[\"a\",\"b\",\"c\"]"
     },
     {
-      "id": "functions/57",
-      "about": "docs/functions.md, row 57",
+      "id": "functions/81",
+      "about": "docs/functions.md, row 81",
       "feel": "insert before([\"a\", \"c\"], 2, \"b\")",
       "result": [
         "a",
@@ -545,8 +761,8 @@
       "doc": "[\"a\",\"b\",\"c\"]"
     },
     {
-      "id": "functions/58",
-      "about": "docs/functions.md, row 58",
+      "id": "functions/82",
+      "about": "docs/functions.md, row 82",
       "feel": "remove([\"a\", \"b\", \"c\"], 2)",
       "result": [
         "a",
@@ -557,8 +773,8 @@
       "doc": "[\"a\",\"c\"]"
     },
     {
-      "id": "functions/59",
-      "about": "docs/functions.md, row 59",
+      "id": "functions/83",
+      "about": "docs/functions.md, row 83",
       "feel": "list replace([\"a\", \"b\", \"c\"], 2, \"x\")",
       "result": [
         "a",
@@ -570,8 +786,8 @@
       "doc": "[\"a\",\"x\",\"c\"]"
     },
     {
-      "id": "functions/60",
-      "about": "docs/functions.md, row 60",
+      "id": "functions/84",
+      "about": "docs/functions.md, row 84",
       "feel": "reverse([\"a\", \"b\", \"c\"])",
       "result": [
         "c",
@@ -583,8 +799,8 @@
       "doc": "[\"c\",\"b\",\"a\"]"
     },
     {
-      "id": "functions/61",
-      "about": "docs/functions.md, row 61",
+      "id": "functions/85",
+      "about": "docs/functions.md, row 85",
       "feel": "union([\"a\", \"b\"], [\"b\", \"c\"])",
       "result": [
         "a",
@@ -596,8 +812,8 @@
       "doc": "[\"a\",\"b\",\"c\"]"
     },
     {
-      "id": "functions/62",
-      "about": "docs/functions.md, row 62",
+      "id": "functions/86",
+      "about": "docs/functions.md, row 86",
       "feel": "distinct values([\"a\", \"b\", \"a\"])",
       "result": [
         "a",
@@ -608,8 +824,8 @@
       "doc": "[\"a\",\"b\"]"
     },
     {
-      "id": "functions/63",
-      "about": "docs/functions.md, row 63",
+      "id": "functions/87",
+      "about": "docs/functions.md, row 87",
       "feel": "flatten([[\"a\"], [\"b\", [\"c\"]]])",
       "result": [
         "a",
@@ -621,8 +837,8 @@
       "doc": "[\"a\",\"b\",\"c\"]"
     },
     {
-      "id": "functions/64",
-      "about": "docs/functions.md, row 64",
+      "id": "functions/88",
+      "about": "docs/functions.md, row 88",
       "feel": "sort([3, 1, 2], function(a, b) a < b)",
       "result": [
         1,
@@ -634,8 +850,8 @@
       "doc": "[1,2,3]"
     },
     {
-      "id": "functions/65",
-      "about": "docs/functions.md, row 65",
+      "id": "functions/89",
+      "about": "docs/functions.md, row 89",
       "feel": "dig({ free: 0, team: 12 }, \"team\")",
       "result": 12,
       "warns": false,
@@ -643,8 +859,8 @@
       "doc": "12"
     },
     {
-      "id": "functions/66",
-      "about": "docs/functions.md, row 66",
+      "id": "functions/90",
+      "about": "docs/functions.md, row 90",
       "feel": "dig({ free: 0, team: 12 }, \"gold\")",
       "result": null,
       "warns": false,
@@ -652,8 +868,8 @@
       "doc": "null"
     },
     {
-      "id": "functions/67",
-      "about": "docs/functions.md, row 67",
+      "id": "functions/91",
+      "about": "docs/functions.md, row 91",
       "feel": "dig(null, \"team\")",
       "result": null,
       "warns": false,
@@ -661,8 +877,8 @@
       "doc": "null"
     },
     {
-      "id": "functions/68",
-      "about": "docs/functions.md, row 68",
+      "id": "functions/92",
+      "about": "docs/functions.md, row 92",
       "feel": "get value({ free: 0, team: 12 }, \"team\")",
       "result": 12,
       "warns": false,
@@ -670,8 +886,8 @@
       "doc": "12"
     },
     {
-      "id": "functions/69",
-      "about": "docs/functions.md, row 69",
+      "id": "functions/93",
+      "about": "docs/functions.md, row 93",
       "feel": "get entries({ free: 0, team: 12 })",
       "result": [
         {
@@ -688,8 +904,8 @@
       "doc": "[{\"key\":\"free\",\"value\":0},{\"key\":\"team\",\"value\":12}]"
     },
     {
-      "id": "functions/70",
-      "about": "docs/functions.md, row 70",
+      "id": "functions/94",
+      "about": "docs/functions.md, row 94",
       "feel": "context([{ key: \"a\", value: 1 }, { key: \"b\", value: 2 }])",
       "result": {
         "a": 1,
@@ -700,8 +916,8 @@
       "doc": "{\"a\":1,\"b\":2}"
     },
     {
-      "id": "functions/71",
-      "about": "docs/functions.md, row 71",
+      "id": "functions/95",
+      "about": "docs/functions.md, row 95",
       "feel": "context put({ a: 1 }, \"b\", 2)",
       "result": {
         "a": 1,
@@ -712,8 +928,8 @@
       "doc": "{\"a\":1,\"b\":2}"
     },
     {
-      "id": "functions/72",
-      "about": "docs/functions.md, row 72",
+      "id": "functions/96",
+      "about": "docs/functions.md, row 96",
       "feel": "context merge([{ a: 1 }, { b: 2 }])",
       "result": {
         "a": 1,
@@ -724,8 +940,8 @@
       "doc": "{\"a\":1,\"b\":2}"
     },
     {
-      "id": "functions/73",
-      "about": "docs/functions.md, row 73",
+      "id": "functions/97",
+      "about": "docs/functions.md, row 97",
       "feel": "not(true)",
       "result": false,
       "warns": false,
@@ -733,8 +949,8 @@
       "doc": "false"
     },
     {
-      "id": "functions/74",
-      "about": "docs/functions.md, row 74",
+      "id": "functions/98",
+      "about": "docs/functions.md, row 98",
       "feel": "is(1, 1)",
       "result": true,
       "warns": false,
@@ -742,8 +958,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/75",
-      "about": "docs/functions.md, row 75",
+      "id": "functions/99",
+      "about": "docs/functions.md, row 99",
       "feel": "string(date(\"2026-11-25\"))",
       "result": "2026-11-25",
       "warns": false,
@@ -751,8 +967,8 @@
       "doc": "\"2026-11-25\""
     },
     {
-      "id": "functions/76",
-      "about": "docs/functions.md, row 76",
+      "id": "functions/100",
+      "about": "docs/functions.md, row 100",
       "feel": "string(date(2026, 11, 25))",
       "result": "2026-11-25",
       "warns": false,
@@ -760,8 +976,8 @@
       "doc": "\"2026-11-25\""
     },
     {
-      "id": "functions/77",
-      "about": "docs/functions.md, row 77",
+      "id": "functions/101",
+      "about": "docs/functions.md, row 101",
       "feel": "string(time(\"14:30:00\"))",
       "result": "14:30:00",
       "warns": false,
@@ -769,8 +985,8 @@
       "doc": "\"14:30:00\""
     },
     {
-      "id": "functions/78",
-      "about": "docs/functions.md, row 78",
+      "id": "functions/102",
+      "about": "docs/functions.md, row 102",
       "feel": "string(date and time(\"2026-11-25T14:30:00\"))",
       "result": "2026-11-25T14:30:00",
       "warns": false,
@@ -778,8 +994,8 @@
       "doc": "\"2026-11-25T14:30:00\""
     },
     {
-      "id": "functions/79",
-      "about": "docs/functions.md, row 79",
+      "id": "functions/103",
+      "about": "docs/functions.md, row 103",
       "feel": "string(date(\"2026-11-25\") + duration(\"P5D\"))",
       "result": "2026-11-30",
       "warns": false,
@@ -787,8 +1003,8 @@
       "doc": "\"2026-11-30\""
     },
     {
-      "id": "functions/80",
-      "about": "docs/functions.md, row 80",
+      "id": "functions/104",
+      "about": "docs/functions.md, row 104",
       "feel": "string(duration(\"P1DT12H\"))",
       "result": "P1DT12H",
       "warns": false,
@@ -796,8 +1012,8 @@
       "doc": "\"P1DT12H\""
     },
     {
-      "id": "functions/81",
-      "about": "docs/functions.md, row 81",
+      "id": "functions/105",
+      "about": "docs/functions.md, row 105",
       "feel": "string(years and months duration(date(\"2025-01-01\"), date(\"2026-03-01\")))",
       "result": "P1Y2M",
       "warns": false,
@@ -805,8 +1021,8 @@
       "doc": "\"P1Y2M\""
     },
     {
-      "id": "functions/82",
-      "about": "docs/functions.md, row 82",
+      "id": "functions/106",
+      "about": "docs/functions.md, row 106",
       "feel": "string(@\"2026-11-25\")",
       "result": "2026-11-25",
       "warns": false,
@@ -814,8 +1030,8 @@
       "doc": "\"2026-11-25\""
     },
     {
-      "id": "functions/83",
-      "about": "docs/functions.md, row 83",
+      "id": "functions/107",
+      "about": "docs/functions.md, row 107",
       "feel": "date(\"2026-11-25\").year",
       "result": 2026,
       "warns": false,
@@ -823,8 +1039,8 @@
       "doc": "2026"
     },
     {
-      "id": "functions/84",
-      "about": "docs/functions.md, row 84",
+      "id": "functions/108",
+      "about": "docs/functions.md, row 108",
       "feel": "day of week(date(\"2026-11-25\"))",
       "result": "Wednesday",
       "warns": false,
@@ -832,8 +1048,8 @@
       "doc": "\"Wednesday\""
     },
     {
-      "id": "functions/85",
-      "about": "docs/functions.md, row 85",
+      "id": "functions/109",
+      "about": "docs/functions.md, row 109",
       "feel": "day of year(date(\"2026-11-25\"))",
       "result": 329,
       "warns": false,
@@ -841,8 +1057,8 @@
       "doc": "329"
     },
     {
-      "id": "functions/86",
-      "about": "docs/functions.md, row 86",
+      "id": "functions/110",
+      "about": "docs/functions.md, row 110",
       "feel": "month of year(date(\"2026-11-25\"))",
       "result": "November",
       "warns": false,
@@ -850,8 +1066,8 @@
       "doc": "\"November\""
     },
     {
-      "id": "functions/87",
-      "about": "docs/functions.md, row 87",
+      "id": "functions/111",
+      "about": "docs/functions.md, row 111",
       "feel": "week of year(date(\"2026-11-25\"))",
       "result": 48,
       "warns": false,
@@ -859,8 +1075,8 @@
       "doc": "48"
     },
     {
-      "id": "functions/88",
-      "about": "docs/functions.md, row 88",
+      "id": "functions/112",
+      "about": "docs/functions.md, row 112",
       "feel": "today() >= date(\"2026-01-01\")",
       "result": true,
       "warns": false,
@@ -868,8 +1084,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/89",
-      "about": "docs/functions.md, row 89",
+      "id": "functions/113",
+      "about": "docs/functions.md, row 113",
       "feel": "now() != null",
       "result": true,
       "warns": false,
@@ -877,8 +1093,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/90",
-      "about": "docs/functions.md, row 90",
+      "id": "functions/114",
+      "about": "docs/functions.md, row 114",
       "feel": "before(1, [2..5])",
       "result": true,
       "warns": false,
@@ -886,8 +1102,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/91",
-      "about": "docs/functions.md, row 91",
+      "id": "functions/115",
+      "about": "docs/functions.md, row 115",
       "feel": "after(9, [2..5])",
       "result": true,
       "warns": false,
@@ -895,8 +1111,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/92",
-      "about": "docs/functions.md, row 92",
+      "id": "functions/116",
+      "about": "docs/functions.md, row 116",
       "feel": "meets([1..3], [3..5])",
       "result": true,
       "warns": false,
@@ -904,8 +1120,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/93",
-      "about": "docs/functions.md, row 93",
+      "id": "functions/117",
+      "about": "docs/functions.md, row 117",
       "feel": "met by([3..5], [1..3])",
       "result": true,
       "warns": false,
@@ -913,8 +1129,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/94",
-      "about": "docs/functions.md, row 94",
+      "id": "functions/118",
+      "about": "docs/functions.md, row 118",
       "feel": "overlaps([1..4], [3..6])",
       "result": true,
       "warns": false,
@@ -922,8 +1138,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/95",
-      "about": "docs/functions.md, row 95",
+      "id": "functions/119",
+      "about": "docs/functions.md, row 119",
       "feel": "includes([1..5], 3)",
       "result": true,
       "warns": false,

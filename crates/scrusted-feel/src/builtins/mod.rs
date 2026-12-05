@@ -4,6 +4,7 @@
 //! (SPEC 10.1).
 
 mod case;
+mod display;
 mod slug_table;
 
 use chrono::{Datelike, NaiveDate, NaiveTime};
@@ -17,6 +18,7 @@ use crate::temporal::{self, DateTime, ParsedDuration, Time};
 use crate::value::{Map, Value};
 
 pub use case::{camel_case, capital_case, kebab_case, pascal_case, slug, snake_case};
+pub use display::DISPLAY_FUNCTIONS;
 
 /// The one-word text functions scripted-yaml adds.
 pub const TEXT_FUNCTIONS: &[&str] =
@@ -25,9 +27,14 @@ pub const TEXT_FUNCTIONS: &[&str] =
 /// The one-word map functions scripted-yaml adds: `dig(map, key)` is `get value(map, key)`.
 pub const MAP_FUNCTIONS: &[&str] = &["dig"];
 
-/// True for a function scripted-yaml adds to FEEL's: a one-word text or map function.
+/// True for a function scripted-yaml adds to FEEL's: a one-word text, display or map function.
 pub fn is_own(name: &str) -> bool {
-    TEXT_FUNCTIONS.contains(&name) || MAP_FUNCTIONS.contains(&name)
+    TEXT_FUNCTIONS.contains(&name) || MAP_FUNCTIONS.contains(&name) || display_params(name).is_some()
+}
+
+/// The parameters of a display function, as an error message names them: `count, word` for `plural`.
+pub fn display_params(name: &str) -> Option<&'static str> {
+    DISPLAY_FUNCTIONS.iter().find(|(n, _)| *n == name).map(|(_, params)| *params)
 }
 
 /// Every built-in function with its parameter names (for named arguments).
@@ -43,6 +50,13 @@ pub const BUILTINS: &[(&str, &[&str])] = &[
     ("pascalcase", &["text"]),
     ("titlecase", &["text"]),
     ("dig", &["map", "key"]),
+    ("plural", &["count", "word", "plural"]),
+    ("sentence", &["list", "word"]),
+    ("truncate", &["text", "length"]),
+    ("fixed", &["number", "digits"]),
+    ("grouped", &["number", "digits"]),
+    ("ordinal", &["number"]),
+    ("relative", &["when", "from"]),
     ("number", &["from", "grouping separator", "decimal separator"]),
     ("string", &["from"]),
     ("date", &["year", "month", "day", "from"]),
@@ -326,6 +340,28 @@ fn dispatch(a: &Args<'_, '_>, locals: &mut Locals) -> EvalResult {
                 _ => capital_case(s),
             };
             Ok(Value::from(out))
+        }
+        // ── display, one word ──
+        "plural" | "sentence" | "truncate" | "fixed" | "grouped" | "ordinal" | "relative" => {
+            let out = match a.name {
+                "plural" => display::plural(a.get(0), a.get(1), a.get(2)),
+                "sentence" => display::sentence(a.get(0), a.get(1)),
+                "truncate" => display::truncate(a.get(0), a.get(1)),
+                "fixed" => display::fixed(a.get(0), a.get(1)),
+                "grouped" => display::grouped(a.get(0), a.get(1)),
+                "ordinal" => display::ordinal(a.get(0)),
+                _ => {
+                    let from = match a.get(1) {
+                        None | Some(Value::Null) => {
+                            let now = ev.budget.now();
+                            Value::DateTime(DateTime { date_time: now.naive_local(), offset: Some(*now.offset()) })
+                        }
+                        Some(v) => v.clone(),
+                    };
+                    display::relative(a.get(0), &from)
+                }
+            };
+            out.map_or_else(|| a.wrong(), |text| Ok(Value::from(text)))
         }
         // ── conversion ──
         "number" => {
