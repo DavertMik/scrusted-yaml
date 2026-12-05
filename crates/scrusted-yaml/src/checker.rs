@@ -71,6 +71,8 @@ pub fn taken(what: &str, name: &str) -> String {
         format!("remove it and call {name}(map, key), which is built in, or give it another name")
     } else if name == "presence" {
         format!("remove it and call {name}(a, b), which is built in, or give it another name")
+    } else if name == "positive" {
+        format!("remove it and call {name}(value, default), which is built in, or give it another name")
     } else if let Some(params) = builtins::display_params(name) {
         format!("remove it and call {name}({params}), which is built in, or give it another name")
     } else {

@@ -33,7 +33,7 @@ pub fn is_own(name: &str) -> bool {
 }
 
 /// The value functions scripted-yaml adds, or puts in place of FEEL's: `presence(a, b, …)` and a lenient `number`.
-pub const VALUE_FUNCTIONS: &[&str] = &["presence", "number"];
+pub const VALUE_FUNCTIONS: &[&str] = &["presence", "positive", "number"];
 
 /// The parameters of a display function, as an error message names them: `count, word` for `plural`.
 pub fn display_params(name: &str) -> Option<&'static str> {
@@ -61,6 +61,7 @@ pub const BUILTINS: &[(&str, &[&str])] = &[
     ("ordinal", &["number"]),
     ("relative", &["when", "from"]),
     ("presence", &["values"]),
+    ("positive", &["value", "default"]),
     ("number", &["from", "grouping separator", "decimal separator"]),
     ("string", &["from"]),
     ("date", &["year", "month", "day", "from"]),
@@ -369,43 +370,13 @@ fn dispatch(a: &Args<'_, '_>, locals: &mut Locals) -> EvalResult {
             out.map_or_else(|| a.wrong(), |text| Ok(Value::from(text)))
         }
         // ── conversion ──
-        "number" => {
-            // FEEL's number, made lenient by scripted-yaml: a number is itself, and text that is not a
-            // number as a whole gives the first number in it
-            let from = match a.one(0) {
-                Some(Value::Number(n)) => return Ok(dec(n)),
-                Some(Value::String(s)) => s,
-                _ => return a.wrong(),
-            };
-            if [1, 2].iter().any(|i| a.get(*i).is_some_and(|v| !v.is_null()) && a.text(*i).is_none()) {
-                return a.wrong();
-            }
-            if let (Some(g), Some(d)) = (a.text(1), a.text(2))
-                && !g.is_empty()
-                && g == d
-            {
-                return a.wrong();
-            }
-            let mut text = from.to_string();
-            if let Some(g) = a.text(1)
-                && !g.is_empty()
-            {
-                text = text.replace(&*g, "");
-            }
-            if let Some(d) = a.text(2)
-                && !d.is_empty()
-                && &*d != "."
-            {
-                text = text.replace('.', "#").replace(&*d, ".");
-            }
-            if js_trim(&text).is_empty() {
-                return a.wrong();
-            }
-            match js_number(&text).or_else(|| first_number(&text)) {
-                Some(n) => Ok(dec(n)),
-                None => a.wrong(),
-            }
-        }
+        // FEEL's number, made lenient by scripted-yaml
+        "number" => lenient_number(a, true).map_or_else(|| a.wrong(), |n| Ok(dec(n))),
+        // a count a person typed: the whole number in it, at least 1, or the default
+        "positive" => match lenient_number(a, false) {
+            Some(n) => Ok(dec(n.floor().max(Decimal::ONE))),
+            None => Ok(a.value(1)),
+        },
         "presence" => Ok(a.values.iter().flatten().find(|v| !blank(v)).cloned().unwrap_or(Value::Null)),
         "string" => match a.get(0) {
             None | Some(Value::Null) => Ok(Value::Null),
@@ -891,6 +862,43 @@ fn dispatch(a: &Args<'_, '_>, locals: &mut Locals) -> EvalResult {
 }
 
 /// JavaScript's `String.prototype.trim`: white space and line terminators at both ends.
+/// The lenient `number` of scripted-yaml: a number is itself, and text that is not a number as a
+/// whole gives the first number in it. `None` for anything else.
+/// `separators`: the second and third arguments are FEEL's grouping and decimal separators.
+fn lenient_number(a: &Args<'_, '_>, separators: bool) -> Option<Decimal> {
+    let from = match a.one(0) {
+        Some(Value::Number(n)) => return Some(n),
+        Some(Value::String(s)) => s,
+        _ => return None,
+    };
+    if separators && [1, 2].iter().any(|j| a.get(*j).is_some_and(|v| !v.is_null()) && a.text(*j).is_none()) {
+        return None;
+    }
+    let separators = if separators { (a.text(1), a.text(2)) } else { (None, None) };
+    if let (Some(g), Some(d)) = (&separators.0, &separators.1)
+        && !g.is_empty()
+        && g == d
+    {
+        return None;
+    }
+    let mut text = from.to_string();
+    if let Some(g) = &separators.0
+        && !g.is_empty()
+    {
+        text = text.replace(&**g, "");
+    }
+    if let Some(d) = &separators.1
+        && !d.is_empty()
+        && &**d != "."
+    {
+        text = text.replace('.', "#").replace(&**d, ".");
+    }
+    if js_trim(&text).is_empty() {
+        return None;
+    }
+    js_number(&text).or_else(|| first_number(&text))
+}
+
 /// The first run of digits in a text, with its decimals and a minus sign that starts a word:
 /// "12 tests" is 12, "issue-5" is 5, "-3 items" is -3.
 fn first_number(text: &str) -> Option<Decimal> {

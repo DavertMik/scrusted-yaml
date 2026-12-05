@@ -1097,15 +1097,87 @@
     {
       "id": "functions/114",
       "about": "docs/functions.md, row 114",
-      "feel": "max(1, floor(presence(number(\"12.7 issues\"), 200)))",
+      "feel": "positive(\"50 issues\", 200)",
+      "result": 50,
+      "warns": false,
+      "error": false,
+      "doc": "50"
+    },
+    {
+      "id": "functions/115",
+      "about": "docs/functions.md, row 115",
+      "feel": "positive(50, 200)",
+      "result": 50,
+      "warns": false,
+      "error": false,
+      "doc": "50"
+    },
+    {
+      "id": "functions/116",
+      "about": "docs/functions.md, row 116",
+      "feel": "positive(\"12.7\", 200)",
       "result": 12,
       "warns": false,
       "error": false,
       "doc": "12"
     },
     {
-      "id": "functions/115",
-      "about": "docs/functions.md, row 115",
+      "id": "functions/117",
+      "about": "docs/functions.md, row 117",
+      "feel": "positive(\"0\", 200)",
+      "result": 1,
+      "warns": false,
+      "error": false,
+      "doc": "1"
+    },
+    {
+      "id": "functions/118",
+      "about": "docs/functions.md, row 118",
+      "feel": "positive(\"-5\", 200)",
+      "result": 1,
+      "warns": false,
+      "error": false,
+      "doc": "1"
+    },
+    {
+      "id": "functions/119",
+      "about": "docs/functions.md, row 119",
+      "feel": "positive(\"5000\", 200)",
+      "result": 5000,
+      "warns": false,
+      "error": false,
+      "doc": "5000"
+    },
+    {
+      "id": "functions/120",
+      "about": "docs/functions.md, row 120",
+      "feel": "positive(null, 200)",
+      "result": 200,
+      "warns": false,
+      "error": false,
+      "doc": "200"
+    },
+    {
+      "id": "functions/121",
+      "about": "docs/functions.md, row 121",
+      "feel": "positive(\"none\", 200)",
+      "result": 200,
+      "warns": false,
+      "error": false,
+      "doc": "200"
+    },
+    {
+      "id": "functions/122",
+      "about": "docs/functions.md, row 122",
+      "feel": "positive(null)",
+      "result": null,
+      "warns": false,
+      "error": false,
+      "doc": "null"
+    },
+    {
+      "id": "functions/123",
+      "about": "docs/functions.md, row 123",
       "feel": "string(date(\"2026-11-25\"))",
       "result": "2026-11-25",
       "warns": false,
@@ -1113,8 +1185,8 @@
       "doc": "\"2026-11-25\""
     },
     {
-      "id": "functions/116",
-      "about": "docs/functions.md, row 116",
+      "id": "functions/124",
+      "about": "docs/functions.md, row 124",
       "feel": "string(date(2026, 11, 25))",
       "result": "2026-11-25",
       "warns": false,
@@ -1122,8 +1194,8 @@
       "doc": "\"2026-11-25\""
     },
     {
-      "id": "functions/117",
-      "about": "docs/functions.md, row 117",
+      "id": "functions/125",
+      "about": "docs/functions.md, row 125",
       "feel": "string(time(\"14:30:00\"))",
       "result": "14:30:00",
       "warns": false,
@@ -1131,8 +1203,8 @@
       "doc": "\"14:30:00\""
     },
     {
-      "id": "functions/118",
-      "about": "docs/functions.md, row 118",
+      "id": "functions/126",
+      "about": "docs/functions.md, row 126",
       "feel": "string(date and time(\"2026-11-25T14:30:00\"))",
       "result": "2026-11-25T14:30:00",
       "warns": false,
@@ -1140,8 +1212,8 @@
       "doc": "\"2026-11-25T14:30:00\""
     },
     {
-      "id": "functions/119",
-      "about": "docs/functions.md, row 119",
+      "id": "functions/127",
+      "about": "docs/functions.md, row 127",
       "feel": "string(date(\"2026-11-25\") + duration(\"P5D\"))",
       "result": "2026-11-30",
       "warns": false,
@@ -1149,8 +1221,8 @@
       "doc": "\"2026-11-30\""
     },
     {
-      "id": "functions/120",
-      "about": "docs/functions.md, row 120",
+      "id": "functions/128",
+      "about": "docs/functions.md, row 128",
       "feel": "string(duration(\"P1DT12H\"))",
       "result": "P1DT12H",
       "warns": false,
@@ -1158,8 +1230,8 @@
       "doc": "\"P1DT12H\""
     },
     {
-      "id": "functions/121",
-      "about": "docs/functions.md, row 121",
+      "id": "functions/129",
+      "about": "docs/functions.md, row 129",
       "feel": "string(years and months duration(date(\"2025-01-01\"), date(\"2026-03-01\")))",
       "result": "P1Y2M",
       "warns": false,
@@ -1167,8 +1239,8 @@
       "doc": "\"P1Y2M\""
     },
     {
-      "id": "functions/122",
-      "about": "docs/functions.md, row 122",
+      "id": "functions/130",
+      "about": "docs/functions.md, row 130",
       "feel": "string(@\"2026-11-25\")",
       "result": "2026-11-25",
       "warns": false,
@@ -1176,8 +1248,8 @@
       "doc": "\"2026-11-25\""
     },
     {
-      "id": "functions/123",
-      "about": "docs/functions.md, row 123",
+      "id": "functions/131",
+      "about": "docs/functions.md, row 131",
       "feel": "date(\"2026-11-25\").year",
       "result": 2026,
       "warns": false,
@@ -1185,8 +1257,8 @@
       "doc": "2026"
     },
     {
-      "id": "functions/124",
-      "about": "docs/functions.md, row 124",
+      "id": "functions/132",
+      "about": "docs/functions.md, row 132",
       "feel": "day of week(date(\"2026-11-25\"))",
       "result": "Wednesday",
       "warns": false,
@@ -1194,8 +1266,8 @@
       "doc": "\"Wednesday\""
     },
     {
-      "id": "functions/125",
-      "about": "docs/functions.md, row 125",
+      "id": "functions/133",
+      "about": "docs/functions.md, row 133",
       "feel": "day of year(date(\"2026-11-25\"))",
       "result": 329,
       "warns": false,
@@ -1203,8 +1275,8 @@
       "doc": "329"
     },
     {
-      "id": "functions/126",
-      "about": "docs/functions.md, row 126",
+      "id": "functions/134",
+      "about": "docs/functions.md, row 134",
       "feel": "month of year(date(\"2026-11-25\"))",
       "result": "November",
       "warns": false,
@@ -1212,8 +1284,8 @@
       "doc": "\"November\""
     },
     {
-      "id": "functions/127",
-      "about": "docs/functions.md, row 127",
+      "id": "functions/135",
+      "about": "docs/functions.md, row 135",
       "feel": "week of year(date(\"2026-11-25\"))",
       "result": 48,
       "warns": false,
@@ -1221,8 +1293,8 @@
       "doc": "48"
     },
     {
-      "id": "functions/128",
-      "about": "docs/functions.md, row 128",
+      "id": "functions/136",
+      "about": "docs/functions.md, row 136",
       "feel": "today() >= date(\"2026-01-01\")",
       "result": true,
       "warns": false,
@@ -1230,8 +1302,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/129",
-      "about": "docs/functions.md, row 129",
+      "id": "functions/137",
+      "about": "docs/functions.md, row 137",
       "feel": "now() != null",
       "result": true,
       "warns": false,
@@ -1239,8 +1311,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/130",
-      "about": "docs/functions.md, row 130",
+      "id": "functions/138",
+      "about": "docs/functions.md, row 138",
       "feel": "before(1, [2..5])",
       "result": true,
       "warns": false,
@@ -1248,8 +1320,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/131",
-      "about": "docs/functions.md, row 131",
+      "id": "functions/139",
+      "about": "docs/functions.md, row 139",
       "feel": "after(9, [2..5])",
       "result": true,
       "warns": false,
@@ -1257,8 +1329,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/132",
-      "about": "docs/functions.md, row 132",
+      "id": "functions/140",
+      "about": "docs/functions.md, row 140",
       "feel": "meets([1..3], [3..5])",
       "result": true,
       "warns": false,
@@ -1266,8 +1338,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/133",
-      "about": "docs/functions.md, row 133",
+      "id": "functions/141",
+      "about": "docs/functions.md, row 141",
       "feel": "met by([3..5], [1..3])",
       "result": true,
       "warns": false,
@@ -1275,8 +1347,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/134",
-      "about": "docs/functions.md, row 134",
+      "id": "functions/142",
+      "about": "docs/functions.md, row 142",
       "feel": "overlaps([1..4], [3..6])",
       "result": true,
       "warns": false,
@@ -1284,8 +1356,8 @@
       "doc": "true"
     },
     {
-      "id": "functions/135",
-      "about": "docs/functions.md, row 135",
+      "id": "functions/143",
+      "about": "docs/functions.md, row 143",
       "feel": "includes([1..5], 3)",
       "result": true,
       "warns": false,

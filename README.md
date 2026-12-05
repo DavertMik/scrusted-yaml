@@ -865,7 +865,7 @@ The built-in functions are FEEL's (`string join`, `starts with`, `substring`,
 `plural(n, "commit")` ("3 commits"), `sentence(list)` ("a, b and c"),
 `truncate(text, 20)`, `fixed(n, 2)` ("12.50"), `grouped(n, 2)` ("1,234.50"),
 `ordinal(n)` ("3rd"), `relative(date)` ("3 days ago"); `presence(a, b, …)`, the first
-value that is not null or blank; a lenient `number("12 tests")`; and `dig(map, key)`, the
+value that is not null or blank; `positive(typed, 200)`, a typed count of at least 1 with a default; a lenient `number("12 tests")`; and `dig(map, key)`, the
 one-word `get value(map, key)` for a key known only at run time.
 
 The validator refuses forms that would silently give a wrong answer, and says

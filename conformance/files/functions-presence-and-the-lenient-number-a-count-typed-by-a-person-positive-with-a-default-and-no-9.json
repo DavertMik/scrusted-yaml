@@ -1,0 +1,20 @@
+{
+  "id": "functions/presence-and-the-lenient-number/a-count-typed-by-a-person-positive-with-a-default-and-no/9",
+  "about": "the variables of the test: a count typed by a person: positive, with a default and no upper limit",
+  "test": "test/functions.test.ts: presence and the lenient number > a count typed by a person: positive, with a default and no upper limit",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  LIMIT: { optional: true }\nlimit!: positive(vars.LIMIT, 200)\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "LIMIT": 30
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "limit": 30
+  }
+}

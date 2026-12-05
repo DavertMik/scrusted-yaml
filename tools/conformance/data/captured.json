@@ -14677,10 +14677,10 @@
   "describe": [
    "presence and the lenient number"
   ],
-  "test": "a count typed by a person, with a default and a floor",
+  "test": "a count typed by a person: positive, with a default and no upper limit",
   "testLine": 191,
   "method": "loadText",
-  "input": "$vars:\n  LIMIT: { optional: true }\nlimit!: max(1, floor(presence(number(vars.LIMIT), 200)))\n",
+  "input": "$vars:\n  LIMIT: { optional: true }\nlimit!: positive(vars.LIMIT, 200)\n",
   "inputKind": "text",
   "entry": "x.yml",
   "base": false,
@@ -14701,7 +14701,7 @@
     "describe": [
      "presence and the lenient number"
     ],
-    "test": "a count typed by a person, with a default and a floor"
+    "test": "a count typed by a person: positive, with a default and no upper limit"
    },
    {
     "vars": {
@@ -14713,7 +14713,7 @@
     "describe": [
      "presence and the lenient number"
     ],
-    "test": "a count typed by a person, with a default and a floor"
+    "test": "a count typed by a person: positive, with a default and no upper limit"
    },
    {
     "vars": {
@@ -14725,7 +14725,7 @@
     "describe": [
      "presence and the lenient number"
     ],
-    "test": "a count typed by a person, with a default and a floor"
+    "test": "a count typed by a person: positive, with a default and no upper limit"
    },
    {
     "vars": {
@@ -14737,7 +14737,19 @@
     "describe": [
      "presence and the lenient number"
     ],
-    "test": "a count typed by a person, with a default and a floor"
+    "test": "a count typed by a person: positive, with a default and no upper limit"
+   },
+   {
+    "vars": {
+     "LIMIT": "12.7"
+    },
+    "functions": [],
+    "serializable": true,
+    "testFile": "test/functions.test.ts",
+    "describe": [
+     "presence and the lenient number"
+    ],
+    "test": "a count typed by a person: positive, with a default and no upper limit"
    },
    {
     "vars": {
@@ -14749,7 +14761,19 @@
     "describe": [
      "presence and the lenient number"
     ],
-    "test": "a count typed by a person, with a default and a floor"
+    "test": "a count typed by a person: positive, with a default and no upper limit"
+   },
+   {
+    "vars": {
+     "LIMIT": "-5"
+    },
+    "functions": [],
+    "serializable": true,
+    "testFile": "test/functions.test.ts",
+    "describe": [
+     "presence and the lenient number"
+    ],
+    "test": "a count typed by a person: positive, with a default and no upper limit"
    },
    {
     "vars": {
@@ -14761,7 +14785,7 @@
     "describe": [
      "presence and the lenient number"
     ],
-    "test": "a count typed by a person, with a default and a floor"
+    "test": "a count typed by a person: positive, with a default and no upper limit"
    },
    {
     "vars": {
@@ -14773,7 +14797,19 @@
     "describe": [
      "presence and the lenient number"
     ],
-    "test": "a count typed by a person, with a default and a floor"
+    "test": "a count typed by a person: positive, with a default and no upper limit"
+   },
+   {
+    "vars": {
+     "LIMIT": "5000"
+    },
+    "functions": [],
+    "serializable": true,
+    "testFile": "test/functions.test.ts",
+    "describe": [
+     "presence and the lenient number"
+    ],
+    "test": "a count typed by a person: positive, with a default and no upper limit"
    }
   ],
   "tested": false,

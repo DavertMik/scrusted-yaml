@@ -1,6 +1,6 @@
 # Conformance cases
 
-Generated from scripted-yaml 0.3.0 (commit `5f1960b`, fetched into `.scripted-yaml/` by `tools/fetch-reference.sh`) and
+Generated from scripted-yaml 0.3.0 (commit `2443af4`, fetched into `.scripted-yaml/` by `tools/fetch-reference.sh`) and
 `feelin` 8.2.2 by `tools/conformance/`. **Never edited by hand** (SPEC 11): change the
 generator and run it again. Every answer here is what the reference computed; nothing is
 copied from a test or a document by hand.
@@ -10,9 +10,9 @@ copied from a test or a document by hand.
 | Where | Cases |
 |---|---|
 | `feel/examples.json` | 127 |
-| `feel/functions.json` | 635 |
+| `feel/functions.json` | 643 |
 | `feel/dsntk.json` | 3300 |
-| `files/` | 294 |
+| `files/` | 297 |
 | `problems/` | 145 |
 | `differs/` | 22 |
 
