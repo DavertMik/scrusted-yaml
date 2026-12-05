@@ -29,8 +29,11 @@ pub const MAP_FUNCTIONS: &[&str] = &["dig"];
 
 /// True for a function scripted-yaml adds to FEEL's: a one-word text, display or map function.
 pub fn is_own(name: &str) -> bool {
-    TEXT_FUNCTIONS.contains(&name) || MAP_FUNCTIONS.contains(&name) || display_params(name).is_some()
+    TEXT_FUNCTIONS.contains(&name) || MAP_FUNCTIONS.contains(&name) || display_params(name).is_some() || VALUE_FUNCTIONS.contains(&name)
 }
+
+/// The value functions scripted-yaml adds, or puts in place of FEEL's: `presence(a, b, …)` and a lenient `number`.
+pub const VALUE_FUNCTIONS: &[&str] = &["presence", "number"];
 
 /// The parameters of a display function, as an error message names them: `count, word` for `plural`.
 pub fn display_params(name: &str) -> Option<&'static str> {
@@ -57,6 +60,7 @@ pub const BUILTINS: &[(&str, &[&str])] = &[
     ("grouped", &["number", "digits"]),
     ("ordinal", &["number"]),
     ("relative", &["when", "from"]),
+    ("presence", &["values"]),
     ("number", &["from", "grouping separator", "decimal separator"]),
     ("string", &["from"]),
     ("date", &["year", "month", "day", "from"]),
@@ -293,6 +297,7 @@ pub(crate) fn call(ev: &Evaluator<'_>, name: &'static str, args: CallArgs, local
             | "mode"
             | "context"
             | "context merge"
+            | "presence"
     );
     if !variadic && values.len() > params.len() {
         return ev.budget.soft_null(|| format!("{name}() takes {} arguments, not {}", params.len(), values.len()));
@@ -365,8 +370,20 @@ fn dispatch(a: &Args<'_, '_>, locals: &mut Locals) -> EvalResult {
         }
         // ── conversion ──
         "number" => {
-            let Some(from) = a.text(0) else { return a.wrong() };
+            // FEEL's number, made lenient by scripted-yaml: a number is itself, and text that is not a
+            // number as a whole gives the first number in it
+            let from = match a.one(0) {
+                Some(Value::Number(n)) => return Ok(dec(n)),
+                Some(Value::String(s)) => s,
+                _ => return a.wrong(),
+            };
             if [1, 2].iter().any(|i| a.get(*i).is_some_and(|v| !v.is_null()) && a.text(*i).is_none()) {
+                return a.wrong();
+            }
+            if let (Some(g), Some(d)) = (a.text(1), a.text(2))
+                && !g.is_empty()
+                && g == d
+            {
                 return a.wrong();
             }
             let mut text = from.to_string();
@@ -381,11 +398,15 @@ fn dispatch(a: &Args<'_, '_>, locals: &mut Locals) -> EvalResult {
             {
                 text = text.replace('.', "#").replace(&*d, ".");
             }
-            match js_number(&text) {
+            if js_trim(&text).is_empty() {
+                return a.wrong();
+            }
+            match js_number(&text).or_else(|| first_number(&text)) {
                 Some(n) => Ok(dec(n)),
-                None => a.fail(format!("expects a numeric string, got \"{from}\"")),
+                None => a.wrong(),
             }
         }
+        "presence" => Ok(a.values.iter().flatten().find(|v| !blank(v)).cloned().unwrap_or(Value::Null)),
         "string" => match a.get(0) {
             None | Some(Value::Null) => Ok(Value::Null),
             Some(v) => Ok(Value::from(v.to_feel_string())),
@@ -870,6 +891,38 @@ fn dispatch(a: &Args<'_, '_>, locals: &mut Locals) -> EvalResult {
 }
 
 /// JavaScript's `String.prototype.trim`: white space and line terminators at both ends.
+/// The first run of digits in a text, with its decimals and a minus sign that starts a word:
+/// "12 tests" is 12, "issue-5" is 5, "-3 items" is -3.
+fn first_number(text: &str) -> Option<Decimal> {
+    let chars: Vec<char> = text.chars().collect();
+    let start = chars.iter().position(char::is_ascii_digit)?;
+    let mut end = start;
+    while end < chars.len() && chars[end].is_ascii_digit() {
+        end += 1;
+    }
+    if end + 1 < chars.len() && chars[end] == '.' && chars[end + 1].is_ascii_digit() {
+        end += 1;
+        while end < chars.len() && chars[end].is_ascii_digit() {
+            end += 1;
+        }
+    }
+    let word = |c: char| c.is_alphanumeric() || matches!(c, '.' | '_' | '-');
+    let signed = start > 0 && chars[start - 1] == '-' && (start == 1 || !word(chars[start - 2]));
+    let digits: String = chars[start..end].iter().collect();
+    Decimal::from_str(&if signed { format!("-{digits}") } else { digits }).ok()
+}
+
+/// Blank for `presence`, as Rails' `blank?`: null, text of only spaces, an empty list or map.
+fn blank(value: &Value) -> bool {
+    match value {
+        Value::Null => true,
+        Value::String(s) => js_trim(s).is_empty(),
+        Value::List(l) => l.is_empty(),
+        Value::Map(m) => m.is_empty(),
+        _ => false,
+    }
+}
+
 fn js_trim(s: &str) -> &str {
     s.trim_matches(|c: char| c.is_whitespace() || c == '\u{feff}')
 }

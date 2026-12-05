@@ -14675,10 +14675,235 @@
  {
   "testFile": "test/functions.test.ts",
   "describe": [
+   "presence and the lenient number"
+  ],
+  "test": "a count typed by a person, with a default and a floor",
+  "testLine": 191,
+  "method": "loadText",
+  "input": "$vars:\n  LIMIT: { optional: true }\nlimit!: max(1, floor(presence(number(vars.LIMIT), 200)))\n",
+  "inputKind": "text",
+  "entry": "x.yml",
+  "base": false,
+  "setup": {
+   "markers": [],
+   "markersByName": false,
+   "computed": [],
+   "strict": false,
+   "files": "DiskFiles"
+  },
+  "reads": [],
+  "resolves": [
+   {
+    "vars": {},
+    "functions": [],
+    "serializable": true,
+    "testFile": "test/functions.test.ts",
+    "describe": [
+     "presence and the lenient number"
+    ],
+    "test": "a count typed by a person, with a default and a floor"
+   },
+   {
+    "vars": {
+     "LIMIT": ""
+    },
+    "functions": [],
+    "serializable": true,
+    "testFile": "test/functions.test.ts",
+    "describe": [
+     "presence and the lenient number"
+    ],
+    "test": "a count typed by a person, with a default and a floor"
+   },
+   {
+    "vars": {
+     "LIMIT": "50"
+    },
+    "functions": [],
+    "serializable": true,
+    "testFile": "test/functions.test.ts",
+    "describe": [
+     "presence and the lenient number"
+    ],
+    "test": "a count typed by a person, with a default and a floor"
+   },
+   {
+    "vars": {
+     "LIMIT": "50 issues"
+    },
+    "functions": [],
+    "serializable": true,
+    "testFile": "test/functions.test.ts",
+    "describe": [
+     "presence and the lenient number"
+    ],
+    "test": "a count typed by a person, with a default and a floor"
+   },
+   {
+    "vars": {
+     "LIMIT": "0"
+    },
+    "functions": [],
+    "serializable": true,
+    "testFile": "test/functions.test.ts",
+    "describe": [
+     "presence and the lenient number"
+    ],
+    "test": "a count typed by a person, with a default and a floor"
+   },
+   {
+    "vars": {
+     "LIMIT": "none"
+    },
+    "functions": [],
+    "serializable": true,
+    "testFile": "test/functions.test.ts",
+    "describe": [
+     "presence and the lenient number"
+    ],
+    "test": "a count typed by a person, with a default and a floor"
+   },
+   {
+    "vars": {
+     "LIMIT": 30
+    },
+    "functions": [],
+    "serializable": true,
+    "testFile": "test/functions.test.ts",
+    "describe": [
+     "presence and the lenient number"
+    ],
+    "test": "a count typed by a person, with a default and a floor"
+   }
+  ],
+  "tested": false,
+  "merged": false
+ },
+ {
+  "testFile": "test/functions.test.ts",
+  "describe": [
+   "presence and the lenient number"
+  ],
+  "test": "number takes its argument by name, as FEEL names it",
+  "testLine": 197,
+  "method": "loadText",
+  "input": "a!: 'number(from: \"12 tests\")'\n",
+  "inputKind": "text",
+  "entry": "x.yml",
+  "base": false,
+  "setup": {
+   "markers": [],
+   "markersByName": false,
+   "computed": [],
+   "strict": false,
+   "files": "DiskFiles"
+  },
+  "reads": [],
+  "resolves": [
+   {
+    "vars": {},
+    "functions": [],
+    "serializable": true,
+    "testFile": "test/functions.test.ts",
+    "describe": [
+     "presence and the lenient number"
+    ],
+    "test": "number takes its argument by name, as FEEL names it"
+   }
+  ],
+  "tested": false,
+  "merged": false
+ },
+ {
+  "testFile": "test/functions.test.ts",
+  "describe": [
+   "presence and the lenient number"
+  ],
+  "test": "presence keeps the value itself; a wrong separator, or the same for both, gives null",
+  "testLine": 201,
+  "method": "loadText",
+  "input": "a!: 'presence({}, { x: 1 }).x'\nb!: number(\"12\", 5)\nc!: presence()\nd!: number(\"1,000.21\", \".\", \".\")\n",
+  "inputKind": "text",
+  "entry": "x.yml",
+  "base": false,
+  "setup": {
+   "markers": [],
+   "markersByName": false,
+   "computed": [],
+   "strict": false,
+   "files": "DiskFiles"
+  },
+  "reads": [],
+  "resolves": [
+   {
+    "vars": {},
+    "functions": [],
+    "serializable": true,
+    "testFile": "test/functions.test.ts",
+    "describe": [
+     "presence and the lenient number"
+    ],
+    "test": "presence keeps the value itself; a wrong separator, or the same for both, gives null"
+   }
+  ],
+  "tested": false,
+  "merged": false
+ },
+ {
+  "testFile": "test/functions.test.ts",
+  "describe": [
+   "presence and the lenient number"
+  ],
+  "test": "$functions may not take the name of either",
+  "testLine": 205,
+  "method": "validateText",
+  "input": "$functions:\n  presence(a)!: a\nx!: presence(1)\n",
+  "inputKind": "text",
+  "entry": "x.yml",
+  "base": false,
+  "setup": {
+   "markers": [],
+   "markersByName": false,
+   "computed": [],
+   "strict": false,
+   "files": "DiskFiles"
+  },
+  "reads": [],
+  "resolves": [],
+  "tested": false,
+  "merged": false
+ },
+ {
+  "testFile": "test/functions.test.ts",
+  "describe": [
+   "presence and the lenient number"
+  ],
+  "test": "$functions may not take the name of either",
+  "testLine": 205,
+  "method": "validateText",
+  "input": "$functions:\n  number(a)!: a\nx!: number(1)\n",
+  "inputKind": "text",
+  "entry": "x.yml",
+  "base": false,
+  "setup": {
+   "markers": [],
+   "markersByName": false,
+   "computed": [],
+   "strict": false,
+   "files": "DiskFiles"
+  },
+  "reads": [],
+  "resolves": [],
+  "tested": false,
+  "merged": false
+ },
+ {
+  "testFile": "test/functions.test.ts",
+  "describe": [
    "built-in text functions"
   ],
   "test": "each one, called from a formula and from {{ }}",
-  "testLine": 191,
+  "testLine": 213,
   "method": "loadText",
   "input": "\ntitle: \"  Summer Sale: 50% off!  \"\nname: order line_items\ntrimmed!: trim(title)\nslug!: slug(title)\nsnake!: snakecase(name)\nkebab!: kebabcase(name)\ncamel!: camelcase(name)\npascal!: pascalcase(name)\ntitled!: titlecase(name)\ncapital!: capitalize(name)\nlower!: lowercase(\"Order ID\")\nupper!: uppercase(name)\npath: /pages/{{ slug(title) }}\n",
   "inputKind": "text",
@@ -14713,7 +14938,7 @@
    "built-in text functions"
   ],
   "test": "slug keeps a path readable: an issue URL becomes a branch name",
-  "testLine": 222,
+  "testLine": 244,
   "method": "loadText",
   "input": "$vars:\n  ISSUE_URL: {}\nbranch!: slug(replace(vars.ISSUE_URL, \"^[a-z]+://[^/]*|[?#].*$\", \"\"))\n",
   "inputKind": "text",
@@ -14750,7 +14975,7 @@
    "built-in text functions"
   ],
   "test": "anything that is not text gives null, as FEEL built-ins do",
-  "testLine": 227,
+  "testLine": 249,
   "method": "loadText",
   "input": "a!: slug(null)\nb!: snakecase(5)\nc!: trim(null) = null\n",
   "inputKind": "text",
@@ -14785,7 +15010,7 @@
    "built-in text functions"
   ],
   "test": "a key may have the name of one; the call is still the function",
-  "testLine": 231,
+  "testLine": 253,
   "method": "loadText",
   "input": "title: Summer Sale\nslug!: slug(title)\ncopy!: slug\n",
   "inputKind": "text",
@@ -14820,7 +15045,7 @@
    "built-in text functions"
   ],
   "test": "one formula may not read a key and call the built-in of its name",
-  "testLine": 235,
+  "testLine": 257,
   "method": "validateText",
   "input": "title: Summer Sale\nslug: summer-sale\nok!: slug = slug(title)\n",
   "inputKind": "text",
@@ -14844,7 +15069,7 @@
    "built-in text functions"
   ],
   "test": "one formula may not read a key and call the built-in of its name",
-  "testLine": 235,
+  "testLine": 257,
   "method": "validateText",
   "input": "$schema:\n  required: [pages*:Page]\n  Page:\n    required: [slug, title]\n    rules:\n      - valid!: slug = slug(title)\n        message: bad slug\npages:\n  - slug: summer-sale\n    title: Summer Sale\n",
   "inputKind": "text",
@@ -14868,7 +15093,7 @@
    "built-in text functions"
   ],
   "test": "$functions and $import may not take the name of one",
-  "testLine": 242,
+  "testLine": 264,
   "method": "validateText",
   "input": "$functions:\n  slug(text)!: lower case(text)\nx!: slug(\"A\")\n",
   "inputKind": "text",
@@ -14892,7 +15117,7 @@
    "built-in text functions"
   ],
   "test": "$functions and $import may not take the name of one",
-  "testLine": 242,
+  "testLine": 264,
   "method": "validateText",
   "input": "$functions:\n  snakecase(text):\nx!: snakecase(\"A\")\n",
   "inputKind": "text",
@@ -14916,7 +15141,7 @@
    "built-in text functions"
   ],
   "test": "a rule of a $schema may call one",
-  "testLine": 249,
+  "testLine": 271,
   "method": "validateText",
   "input": "\n$schema:\n  required: [pages*:Page]\n  Page:\n    required: [id, title]\n    rules:\n      - valid!: id = slug(title)\n        message: the id must be the slug of the title\npages:\n  - id: summer-sale\n    title: Summer Sale\n",
   "inputKind": "text",
@@ -14940,7 +15165,7 @@
    "built-in text functions"
   ],
   "test": "a rule of a $schema may call one",
-  "testLine": 249,
+  "testLine": 271,
   "method": "validateText",
   "input": "\n$schema:\n  required: [pages*:Page]\n  Page:\n    required: [id, title]\n    rules:\n      - valid!: id = slug(title)\n        message: the id must be the slug of the title\npages:\n  - id: summer\n    title: Summer Sale\n",
   "inputKind": "text",

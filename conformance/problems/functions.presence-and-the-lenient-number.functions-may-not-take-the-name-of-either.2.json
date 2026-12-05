@@ -1,0 +1,21 @@
+{
+  "id": "functions/presence-and-the-lenient-number/functions-may-not-take-the-name-of-either/2",
+  "test": "test/functions.test.ts: presence and the lenient number > $functions may not take the name of either",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$functions:\n  number(a)!: a\nx!: number(1)\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "$functions.number(a)!",
+      "severity": "error",
+      "message": "the function \"number\" has the name of a built-in function; give it another name"
+    }
+  ]
+}

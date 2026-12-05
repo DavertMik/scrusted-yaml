@@ -1,0 +1,21 @@
+{
+  "id": "functions/presence-and-the-lenient-number/presence-keeps-the-value-itself-a-wrong-separator-or-the",
+  "about": "the variables of the test: presence keeps the value itself; a wrong separator, or the same for both, gives null",
+  "test": "test/functions.test.ts: presence and the lenient number > presence keeps the value itself; a wrong separator, or the same for both, gives null",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a!: 'presence({}, { x: 1 }).x'\nb!: number(\"12\", 5)\nc!: presence()\nd!: number(\"1,000.21\", \".\", \".\")\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "a": 1,
+    "b": null,
+    "c": null,
+    "d": null
+  }
+}

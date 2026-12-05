@@ -1,0 +1,21 @@
+{
+  "id": "functions/presence-and-the-lenient-number/functions-may-not-take-the-name-of-either",
+  "test": "test/functions.test.ts: presence and the lenient number > $functions may not take the name of either",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$functions:\n  presence(a)!: a\nx!: presence(1)\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "stage": "validate",
+  "problems": [
+    {
+      "file": "x.yml",
+      "line": 2,
+      "key": "$functions.presence(a)!",
+      "severity": "error",
+      "message": "the function \"presence\" has the name of a built-in function; remove it and call presence(a, b), which is built in, or give it another name"
+    }
+  ]
+}

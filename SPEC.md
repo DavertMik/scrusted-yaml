@@ -290,6 +290,7 @@ results written there; every row is a conformance case (section 11). In short:
 |---|---|
 | Text, one word (added by scripted-yaml) | `trim`, `lowercase`, `uppercase`, `capitalize`, `slug`, `snakecase`, `kebabcase`, `camelcase`, `pascalcase`, `titlecase` |
 | Display, one word (added by scripted-yaml) | `plural`, `sentence`, `truncate`, `fixed`, `grouped`, `ordinal`, `relative` |
+| Missing values (added by scripted-yaml) | `presence(a, b, …)` |
 | Text, FEEL | `string`, `string length`, `substring`, `substring before`, `substring after`, `contains`, `starts with`, `ends with`, `split`, `string join`, `replace`, `matches`, `upper case`, `lower case` |
 | Numbers | `number`, `decimal`, `floor`, `ceiling`, `abs`, `round up`, `round down`, `round half up`, `round half down`, `modulo`, `sqrt`, `exp`, `log`, `odd`, `even` |
 | Lists | `count`, `sum`, `min`, `max`, `mean`, `median`, `mode`, `stddev`, `product`, `all`, `any`, `list contains`, `index of`, `sublist`, `append`, `concatenate`, `insert before`, `remove`, `list replace`, `reverse`, `union`, `distinct values`, `flatten`, `sort` |
@@ -314,6 +315,13 @@ Rules every built-in follows:
   `ordinal(22)` "22nd", `relative(when)` "3 days ago" or "tomorrow", seen
   from now (the clock `now()` reads) or from a second argument. `relative` takes a
   date, a date and time or ISO text; a date counts in whole days.
+- `presence(a, b, …)` gives the first value that is present, as Rails'
+  `presence`: not null, not blank text, not an empty list or map; `false` and
+  `0` are present; null when none is.
+- `number` is FEEL's, made lenient as scripted-yaml makes it: it also takes a
+  number, and text that is not a number as a whole gives the first number in
+  it (`"12 tests"` is 12, `"-3 items"` is -3, `"issue-5"` is 5). Text without
+  one, empty text and the same grouping and decimal separator give null.
 - `replace` and `matches` use the `regex` crate. Patterns that the `regex`
   crate does not support (look-around, back-references) are a validation error
   when written as a literal, and an error at resolve otherwise.
@@ -562,7 +570,7 @@ A file that starts with `$extends: ./base.yml` is a patch.
   Reading a merged file puts each `$base` back.
 - **Templates**: `$extends: scripted-yaml/state-machine` (also `navigation-ui`,
   `forms`) names a bundled template. The crate embeds the template files of
-  scripted-yaml (commit `858b593`) byte for byte (`include_str!`). The prefix stays
+  scripted-yaml (commit `0072aa8`) byte for byte (`include_str!`). The prefix stays
   `scripted-yaml/`, so files keep working in both libraries. The comment at the
   top of each template lists the rules the file and the application follow.
 
@@ -900,7 +908,7 @@ header comment of the file, and `NOTICE` names it.
 ## 11. Conformance
 
 One suite, shared by both libraries, generated from scripted-yaml and kept
-under `conformance/`. scripted-yaml 0.3.0 (commit `858b593`) is fetched into
+under `conformance/`. scripted-yaml 0.3.0 (commit `0072aa8`) is fetched into
 `.scripted-yaml/` by `tools/fetch-reference.sh`: the generator scripts run it with
 `bun` to record its answers. Paths in the tables below are relative to it.
 

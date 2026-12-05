@@ -1,0 +1,20 @@
+{
+  "id": "functions/presence-and-the-lenient-number/a-count-typed-by-a-person-with-a-default-and-a-floor/6",
+  "about": "the variables of the test: a count typed by a person, with a default and a floor",
+  "test": "test/functions.test.ts: presence and the lenient number > a count typed by a person, with a default and a floor",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  LIMIT: { optional: true }\nlimit!: max(1, floor(presence(number(vars.LIMIT), 200)))\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "LIMIT": "none"
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "limit": 200
+  }
+}
