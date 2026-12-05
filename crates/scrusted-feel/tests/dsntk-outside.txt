@@ -184,6 +184,10 @@ dsntk/bifs/bif_met_by/0027	a range of one type against a range of another: feeli
 dsntk/bifs/bif_not/0005	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
 dsntk/bifs/bif_not/0006	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
 dsntk/bifs/bif_number/0002	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/bifs/bif_number/0012	number() made lenient by scripted-yaml: it takes a number and finds the number in text (SPEC 3.6)
+dsntk/bifs/bif_number/0015	number() made lenient by scripted-yaml: it takes a number and finds the number in text (SPEC 3.6)
+dsntk/bifs/bif_number/0017	number() made lenient by scripted-yaml: it takes a number and finds the number in text (SPEC 3.6)
+dsntk/bifs/bif_number/0018	number() made lenient by scripted-yaml: it takes a number and finds the number in text (SPEC 3.6)
 dsntk/bifs/bif_odd/0011	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
 dsntk/bifs/bif_odd/0012	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
 dsntk/bifs/bif_overlaps_after/0001	range function FEEL names and scripted-yaml does not build (SPEC 3.6)
@@ -417,9 +421,6 @@ dsntk/instance_of/0036	syntax outside SPEC 3.2: names with spaces or operators (
 dsntk/instance_of/0037	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
 dsntk/instance_of/0063	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
 dsntk/multiplication/0012	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
-dsntk/name/test_name.2	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
-dsntk/name/test_name.4	a name the test defines outside the expression (external functions, DMN models)
-dsntk/name/test_name.6	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
 dsntk/name/test_name.10	a name the test defines outside the expression (external functions, DMN models)
 dsntk/name/test_name.11	a name the test defines outside the expression (external functions, DMN models)
 dsntk/name/test_name.12	a name the test defines outside the expression (external functions, DMN models)
@@ -430,9 +431,12 @@ dsntk/name/test_name.16	syntax outside SPEC 3.2: names with spaces or operators 
 dsntk/name/test_name.17	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
 dsntk/name/test_name.18	a name the test defines outside the expression (external functions, DMN models)
 dsntk/name/test_name.19	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
+dsntk/name/test_name.2	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
 dsntk/name/test_name.20	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
 dsntk/name/test_name.21	a name the test defines outside the expression (external functions, DMN models)
 dsntk/name/test_name.22	a name the test defines outside the expression (external functions, DMN models)
+dsntk/name/test_name.4	a name the test defines outside the expression (external functions, DMN models)
+dsntk/name/test_name.6	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
 dsntk/properties/0016	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions
 dsntk/properties/0018	IANA time zone names are not in the subset
 dsntk/properties/0023	syntax outside SPEC 3.2: names with spaces or operators (SPEC 4.3), parameter names with spaces, external functions

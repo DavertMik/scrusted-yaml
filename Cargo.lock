@@ -3142,6 +3142,7 @@ dependencies = [
  "heck",
  "indexmap",
  "logos",
+ "pluralizer",
  "regex",
  "rust_decimal",
  "rustc-hash",

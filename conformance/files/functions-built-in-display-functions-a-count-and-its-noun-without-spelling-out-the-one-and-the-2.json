@@ -1,0 +1,21 @@
+{
+  "id": "functions/built-in-display-functions/a-count-and-its-noun-without-spelling-out-the-one-and-the/2",
+  "about": "the variables of the test: a count and its noun, without spelling out the one and the many",
+  "test": "test/functions.test.ts: built-in display functions > a count and its noun, without spelling out the one and the many",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "$vars:\n  ahead: {}\nbutton!: if vars.ahead > 0 then \"Push \" + plural(vars.ahead, \"commit\") else \"Push\"\nsummary: Ahead by {{ plural(vars.ahead, \"commit\") }}\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {
+    "ahead": 1
+  },
+  "functions": [],
+  "problems": [],
+  "result": {
+    "button": "Push 1 commit",
+    "summary": "Ahead by 1 commit"
+  }
+}

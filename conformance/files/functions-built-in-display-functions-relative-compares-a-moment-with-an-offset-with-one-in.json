@@ -1,0 +1,19 @@
+{
+  "id": "functions/built-in-display-functions/relative-compares-a-moment-with-an-offset-with-one-in",
+  "about": "the variables of the test: relative compares a moment with an offset with one in another, and reads ISO text",
+  "test": "test/functions.test.ts: built-in display functions > relative compares a moment with an offset with one in another, and reads ISO text",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "x!: relative(date and time(\"2026-11-25T14:30:00+02:00\"), \"2026-11-25T14:30:00Z\")\ny!: relative(\"2026-11-25T14:00:00.000Z\", \"2026-11-25T14:30:00Z\")\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "x": "2 hours ago",
+    "y": "30 minutes ago"
+  }
+}

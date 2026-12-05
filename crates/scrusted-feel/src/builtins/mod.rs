@@ -4,6 +4,7 @@
 //! (SPEC 10.1).
 
 mod case;
+mod display;
 mod slug_table;
 
 use chrono::{Datelike, NaiveDate, NaiveTime};
@@ -17,6 +18,7 @@ use crate::temporal::{self, DateTime, ParsedDuration, Time};
 use crate::value::{Map, Value};
 
 pub use case::{camel_case, capital_case, kebab_case, pascal_case, slug, snake_case};
+pub use display::DISPLAY_FUNCTIONS;
 
 /// The one-word text functions scripted-yaml adds.
 pub const TEXT_FUNCTIONS: &[&str] =
@@ -25,9 +27,17 @@ pub const TEXT_FUNCTIONS: &[&str] =
 /// The one-word map functions scripted-yaml adds: `dig(map, key)` is `get value(map, key)`.
 pub const MAP_FUNCTIONS: &[&str] = &["dig"];
 
-/// True for a function scripted-yaml adds to FEEL's: a one-word text or map function.
+/// True for a function scripted-yaml adds to FEEL's: a one-word text, display or map function.
 pub fn is_own(name: &str) -> bool {
-    TEXT_FUNCTIONS.contains(&name) || MAP_FUNCTIONS.contains(&name)
+    TEXT_FUNCTIONS.contains(&name) || MAP_FUNCTIONS.contains(&name) || display_params(name).is_some() || VALUE_FUNCTIONS.contains(&name)
+}
+
+/// The value functions scripted-yaml adds, or puts in place of FEEL's: `presence(a, b, …)` and a lenient `number`.
+pub const VALUE_FUNCTIONS: &[&str] = &["presence", "positive", "number"];
+
+/// The parameters of a display function, as an error message names them: `count, word` for `plural`.
+pub fn display_params(name: &str) -> Option<&'static str> {
+    DISPLAY_FUNCTIONS.iter().find(|(n, _)| *n == name).map(|(_, params)| *params)
 }
 
 /// Every built-in function with its parameter names (for named arguments).
@@ -43,6 +53,15 @@ pub const BUILTINS: &[(&str, &[&str])] = &[
     ("pascalcase", &["text"]),
     ("titlecase", &["text"]),
     ("dig", &["map", "key"]),
+    ("plural", &["count", "word", "plural"]),
+    ("sentence", &["list", "word"]),
+    ("truncate", &["text", "length"]),
+    ("fixed", &["number", "digits"]),
+    ("grouped", &["number", "digits"]),
+    ("ordinal", &["number"]),
+    ("relative", &["when", "from"]),
+    ("presence", &["values"]),
+    ("positive", &["value", "default"]),
     ("number", &["from", "grouping separator", "decimal separator"]),
     ("string", &["from"]),
     ("date", &["year", "month", "day", "from"]),
@@ -279,6 +298,7 @@ pub(crate) fn call(ev: &Evaluator<'_>, name: &'static str, args: CallArgs, local
             | "mode"
             | "context"
             | "context merge"
+            | "presence"
     );
     if !variadic && values.len() > params.len() {
         return ev.budget.soft_null(|| format!("{name}() takes {} arguments, not {}", params.len(), values.len()));
@@ -327,29 +347,37 @@ fn dispatch(a: &Args<'_, '_>, locals: &mut Locals) -> EvalResult {
             };
             Ok(Value::from(out))
         }
-        // ── conversion ──
-        "number" => {
-            let Some(from) = a.text(0) else { return a.wrong() };
-            if [1, 2].iter().any(|i| a.get(*i).is_some_and(|v| !v.is_null()) && a.text(*i).is_none()) {
-                return a.wrong();
-            }
-            let mut text = from.to_string();
-            if let Some(g) = a.text(1)
-                && !g.is_empty()
-            {
-                text = text.replace(&*g, "");
-            }
-            if let Some(d) = a.text(2)
-                && !d.is_empty()
-                && &*d != "."
-            {
-                text = text.replace('.', "#").replace(&*d, ".");
-            }
-            match js_number(&text) {
-                Some(n) => Ok(dec(n)),
-                None => a.fail(format!("expects a numeric string, got \"{from}\"")),
-            }
+        // ── display, one word ──
+        "plural" | "sentence" | "truncate" | "fixed" | "grouped" | "ordinal" | "relative" => {
+            let out = match a.name {
+                "plural" => display::plural(a.get(0), a.get(1), a.get(2)),
+                "sentence" => display::sentence(a.get(0), a.get(1)),
+                "truncate" => display::truncate(a.get(0), a.get(1)),
+                "fixed" => display::fixed(a.get(0), a.get(1)),
+                "grouped" => display::grouped(a.get(0), a.get(1)),
+                "ordinal" => display::ordinal(a.get(0)),
+                _ => {
+                    let from = match a.get(1) {
+                        None | Some(Value::Null) => {
+                            let now = ev.budget.now();
+                            Value::DateTime(DateTime { date_time: now.naive_local(), offset: Some(*now.offset()) })
+                        }
+                        Some(v) => v.clone(),
+                    };
+                    display::relative(a.get(0), &from)
+                }
+            };
+            out.map_or_else(|| a.wrong(), |text| Ok(Value::from(text)))
         }
+        // ── conversion ──
+        // FEEL's number, made lenient by scripted-yaml
+        "number" => lenient_number(a, true).map_or_else(|| a.wrong(), |n| Ok(dec(n))),
+        // a count a person typed: the whole number in it, at least 1, or the default
+        "positive" => match lenient_number(a, false) {
+            Some(n) => Ok(dec(n.floor().max(Decimal::ONE))),
+            None => Ok(a.value(1)),
+        },
+        "presence" => Ok(a.values.iter().flatten().find(|v| !blank(v)).cloned().unwrap_or(Value::Null)),
         "string" => match a.get(0) {
             None | Some(Value::Null) => Ok(Value::Null),
             Some(v) => Ok(Value::from(v.to_feel_string())),
@@ -834,6 +862,75 @@ fn dispatch(a: &Args<'_, '_>, locals: &mut Locals) -> EvalResult {
 }
 
 /// JavaScript's `String.prototype.trim`: white space and line terminators at both ends.
+/// The lenient `number` of scripted-yaml: a number is itself, and text that is not a number as a
+/// whole gives the first number in it. `None` for anything else.
+/// `separators`: the second and third arguments are FEEL's grouping and decimal separators.
+fn lenient_number(a: &Args<'_, '_>, separators: bool) -> Option<Decimal> {
+    let from = match a.one(0) {
+        Some(Value::Number(n)) => return Some(n),
+        Some(Value::String(s)) => s,
+        _ => return None,
+    };
+    if separators && [1, 2].iter().any(|j| a.get(*j).is_some_and(|v| !v.is_null()) && a.text(*j).is_none()) {
+        return None;
+    }
+    let separators = if separators { (a.text(1), a.text(2)) } else { (None, None) };
+    if let (Some(g), Some(d)) = (&separators.0, &separators.1)
+        && !g.is_empty()
+        && g == d
+    {
+        return None;
+    }
+    let mut text = from.to_string();
+    if let Some(g) = &separators.0
+        && !g.is_empty()
+    {
+        text = text.replace(&**g, "");
+    }
+    if let Some(d) = &separators.1
+        && !d.is_empty()
+        && &**d != "."
+    {
+        text = text.replace('.', "#").replace(&**d, ".");
+    }
+    if js_trim(&text).is_empty() {
+        return None;
+    }
+    js_number(&text).or_else(|| first_number(&text))
+}
+
+/// The first run of digits in a text, with its decimals and a minus sign that starts a word:
+/// "12 tests" is 12, "issue-5" is 5, "-3 items" is -3.
+fn first_number(text: &str) -> Option<Decimal> {
+    let chars: Vec<char> = text.chars().collect();
+    let start = chars.iter().position(char::is_ascii_digit)?;
+    let mut end = start;
+    while end < chars.len() && chars[end].is_ascii_digit() {
+        end += 1;
+    }
+    if end + 1 < chars.len() && chars[end] == '.' && chars[end + 1].is_ascii_digit() {
+        end += 1;
+        while end < chars.len() && chars[end].is_ascii_digit() {
+            end += 1;
+        }
+    }
+    let word = |c: char| c.is_alphanumeric() || matches!(c, '.' | '_' | '-');
+    let signed = start > 0 && chars[start - 1] == '-' && (start == 1 || !word(chars[start - 2]));
+    let digits: String = chars[start..end].iter().collect();
+    Decimal::from_str(&if signed { format!("-{digits}") } else { digits }).ok()
+}
+
+/// Blank for `presence`, as Rails' `blank?`: null, text of only spaces, an empty list or map.
+fn blank(value: &Value) -> bool {
+    match value {
+        Value::Null => true,
+        Value::String(s) => js_trim(s).is_empty(),
+        Value::List(l) => l.is_empty(),
+        Value::Map(m) => m.is_empty(),
+        _ => false,
+    }
+}
+
 fn js_trim(s: &str) -> &str {
     s.trim_matches(|c: char| c.is_whitespace() || c == '\u{feff}')
 }

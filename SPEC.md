@@ -289,6 +289,8 @@ results written there; every row is a conformance case (section 11). In short:
 | Group | Functions |
 |---|---|
 | Text, one word (added by scripted-yaml) | `trim`, `lowercase`, `uppercase`, `capitalize`, `slug`, `snakecase`, `kebabcase`, `camelcase`, `pascalcase`, `titlecase` |
+| Display, one word (added by scripted-yaml) | `plural`, `sentence`, `truncate`, `fixed`, `grouped`, `ordinal`, `relative` |
+| Missing values (added by scripted-yaml) | `presence(a, b, …)`, `positive(value, default)` |
 | Text, FEEL | `string`, `string length`, `substring`, `substring before`, `substring after`, `contains`, `starts with`, `ends with`, `split`, `string join`, `replace`, `matches`, `upper case`, `lower case` |
 | Numbers | `number`, `decimal`, `floor`, `ceiling`, `abs`, `round up`, `round down`, `round half up`, `round half down`, `modulo`, `sqrt`, `exp`, `log`, `odd`, `even` |
 | Lists | `count`, `sum`, `min`, `max`, `mean`, `median`, `mode`, `stddev`, `product`, `all`, `any`, `list contains`, `index of`, `sublist`, `append`, `concatenate`, `insert before`, `remove`, `list replace`, `reverse`, `union`, `distinct values`, `flatten`, `sort` |
@@ -306,6 +308,24 @@ Rules every built-in follows:
   scripted-yaml takes them from `change-case` and `@sindresorhus/slugify`; the
   Rust versions are written to match, and the conformance suite carries a
   long list of tricky inputs (acronyms, digits, accents, emoji) for them.
+- The display functions give the words a message shows around a number, a
+  list or a date: `plural(3, "commit")` is "3 commits", `sentence(list)`
+  "a, b and c", `truncate(text, 20)` at most 20 characters ending in "…",
+  `fixed(12.5, 2)` "12.50", `grouped(1234567.5, 2)` "1,234,567.50",
+  `ordinal(22)` "22nd", `relative(when)` "3 days ago" or "tomorrow", seen
+  from now (the clock `now()` reads) or from a second argument. `relative` takes a
+  date, a date and time or ISO text; a date counts in whole days.
+- `presence(a, b, …)` gives the first value that is present, as Rails'
+  `presence`: not null, not blank text, not an empty list or map; `false` and
+  `0` are present; null when none is.
+- `positive(value, default)` reads a count a person typed: the whole number in
+  it (as the lenient `number` finds it, rounded down), at least 1, or the
+  default when there is none: `positive("50 issues", 200)` is 50,
+  `positive("0", 200)` is 1, `positive(null, 200)` is 200.
+- `number` is FEEL's, made lenient as scripted-yaml makes it: it also takes a
+  number, and text that is not a number as a whole gives the first number in
+  it (`"12 tests"` is 12, `"-3 items"` is -3, `"issue-5"` is 5). Text without
+  one, empty text and the same grouping and decimal separator give null.
 - `replace` and `matches` use the `regex` crate. Patterns that the `regex`
   crate does not support (look-around, back-references) are a validation error
   when written as a literal, and an error at resolve otherwise.
@@ -554,7 +574,7 @@ A file that starts with `$extends: ./base.yml` is a patch.
   Reading a merged file puts each `$base` back.
 - **Templates**: `$extends: scripted-yaml/state-machine` (also `navigation-ui`,
   `forms`) names a bundled template. The crate embeds the template files of
-  scripted-yaml (commit `5322356`) byte for byte (`include_str!`). The prefix stays
+  scripted-yaml (commit `2443af4`) byte for byte (`include_str!`). The prefix stays
   `scripted-yaml/`, so files keep working in both libraries. The comment at the
   top of each template lists the rules the file and the application follow.
 
@@ -892,7 +912,7 @@ header comment of the file, and `NOTICE` names it.
 ## 11. Conformance
 
 One suite, shared by both libraries, generated from scripted-yaml and kept
-under `conformance/`. scripted-yaml 0.3.0 (commit `5322356`) is fetched into
+under `conformance/`. scripted-yaml 0.3.0 (commit `2443af4`) is fetched into
 `.scripted-yaml/` by `tools/fetch-reference.sh`: the generator scripts run it with
 `bun` to record its answers. Paths in the tables below are relative to it.
 
@@ -1061,6 +1081,15 @@ where it looked wrong, the closest reading was taken. Each choice is listed here
 - The parameter names of the FEEL standard are accepted besides `feelin`'s for `before`, `after`,
   `includes`, `sublist` and `list contains` (`before(point1: 1, point2: 2)`).
 - `a ? b : c` is refused at the `?` (lexer); its message is 3.8's.
+- `plural` takes English plurals from the `pluralizer` crate, a port of the `pluralize` package that
+  scripted-yaml uses. It follows a newer revision of its rules, so a few rare words differ
+  (`canvas`, `species`, mixed-case words); a third argument gives the plural form of any word.
+- `fixed` and `grouped` round half away from zero on decimals; scripted-yaml rounds binary floats
+  (JavaScript's `toFixed` and `Intl.NumberFormat`), so a number that has no exact binary form can
+  round otherwise there (2.3).
+- `relative` reads a date and time without an offset in the offset of the other side, else as
+  local time. It gives "now" under 45 seconds, then minutes, hours under 22, days under 26, months
+  under 320 days, then years, with the words of `Intl.RelativeTimeFormat` (`numeric: "auto"`).
 
 **Files (4).**
 

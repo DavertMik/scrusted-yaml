@@ -1,0 +1,18 @@
+{
+  "id": "functions/presence-and-the-lenient-number/number-takes-its-argument-by-name-as-feel-names-it",
+  "about": "the variables of the test: number takes its argument by name, as FEEL names it",
+  "test": "test/functions.test.ts: presence and the lenient number > number takes its argument by name, as FEEL names it",
+  "file": "x.yml",
+  "files": {
+    "x.yml": "a!: 'number(from: \"12 tests\")'\n"
+  },
+  "markers": [],
+  "computed": [],
+  "strict": false,
+  "vars": {},
+  "functions": [],
+  "problems": [],
+  "result": {
+    "a": 12
+  }
+}
