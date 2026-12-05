@@ -1,9 +1,9 @@
 #!/bin/sh
-# Fetches scripted-yaml 0.3.0 (commit 0072aa8: PR #15, display and value functions), the reference the conformance suite and the slug
+# Fetches scripted-yaml 0.3.4 with PR #16 (commit 5f1960b: presence and a lenient number), the reference the conformance suite and the slug
 # table are generated from, into .scripted-yaml/ (ignored by git), and installs its packages.
 # Run from the repository root: sh tools/fetch-reference.sh
 set -e
-COMMIT=0072aa8b72ff08c555a28b53c5c6069dba7af63f
+COMMIT=5f1960b73542e3d4c51cc2fbcc6568993d9cd72b
 if [ ! -d .scripted-yaml/.git ]; then
   git clone --quiet https://github.com/DavertMik/scripted-yaml .scripted-yaml
 fi

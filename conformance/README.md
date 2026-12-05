@@ -1,6 +1,6 @@
 # Conformance cases
 
-Generated from scripted-yaml 0.3.0 (commit `0072aa8`, fetched into `.scripted-yaml/` by `tools/fetch-reference.sh`) and
+Generated from scripted-yaml 0.3.0 (commit `5f1960b`, fetched into `.scripted-yaml/` by `tools/fetch-reference.sh`) and
 `feelin` 8.2.2 by `tools/conformance/`. **Never edited by hand** (SPEC 11): change the
 generator and run it again. Every answer here is what the reference computed; nothing is
 copied from a test or a document by hand.

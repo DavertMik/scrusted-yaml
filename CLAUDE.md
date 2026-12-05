@@ -13,7 +13,7 @@ specification and wins over everything else in this repository.
 | `crates/scrusted-yaml-cli` | the `scrusted-yaml` binary (SPEC 9) |
 | `conformance/` | the shared cases (SPEC 11), generated; never edited by hand |
 | `tools/conformance/` | the `bun` scripts that generate `conformance/` from scripted-yaml |
-| `tools/fetch-reference.sh` | fetches scripted-yaml 0.3.0, commit `0072aa8`, into `.scripted-yaml/` (git-ignored, **read-only**) |
+| `tools/fetch-reference.sh` | fetches scripted-yaml 0.3.0, commit `5f1960b`, into `.scripted-yaml/` (git-ignored, **read-only**) |
 
 ## Decisions already made
 
