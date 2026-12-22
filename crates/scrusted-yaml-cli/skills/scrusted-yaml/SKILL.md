@@ -43,6 +43,8 @@ bucket: api-{{ vars.plan }}
   be identifiers: `per_minute`, not `per-minute`.
 - **`$vars`** declares the inputs; read them as `vars.NAME`. Required unless `optional: true` or a
   `default`. An unset optional variable is null. Values are not converted: text stays text.
+  `values: [a, b]` lists the only values it takes; `type: integer` with `min` and `max` bounds a
+  number. `resolve` refuses anything else, and a property (`for: all`) tries each value.
 - **`$value`** makes a map a value: `discount` is the number, `discount.note` the text. In Rust the
   map comes back with the key `$value`: `#[serde(rename = "$value")]`.
 - **Keys are definitions, not steps.** Order means nothing; a key is computed when first read, once

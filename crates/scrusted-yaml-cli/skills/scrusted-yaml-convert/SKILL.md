@@ -64,7 +64,10 @@ Each only as far as the code needs:
    not a reason.
 5. **Structure**: a `$schema` only when the file is a list of records (plans, routes, fields).
 6. **`$tests`**: one per arm of the old `match` or branch of the old `if`, with the values the old
-   code gives. Block YAML, as in the rules.
+   code gives. Block YAML, as in the rules. What the old code guaranteed for EVERY input (only a
+   manager invites) is a property: `holds!` with `for: all`. A rule about the order of events (a
+   payment, an order: never charged twice) is a formal spec: `$state`, `$actions`, `$invariants`.
+   Read `properties.md` and `formal-specs.md` of the scrusted-yaml skill.
 
 A state machine, a menu or a form starts from a bundled template (`scrusted-yaml templates`), not
 from an empty file. One rule, one file, at most 150 lines; split by rule (`pricing.yml`,
@@ -119,7 +122,8 @@ code until step 7 is done.
 ## 7. Prove nothing changed, then delete the old rules
 
 1. `scrusted-yaml validate --strict rules/pricing.yml` prints `ok`.
-2. `scrusted-yaml test rules/pricing.yml` prints `pass` for every test.
+2. `scrusted-yaml test rules/pricing.yml` prints `pass` for every test, property and invariant.
+   Add it to `cargo test` and CI (`pipeline.md` of the scrusted-yaml skill).
 3. A Rust test runs the old function and the file over a grid of inputs and compares
    (`examples/after.rs`, `same_as_before`). Cover the edges: zero, an empty list, the smallest plan,
    every enum variant. `cargo test` passes, and the project's own tests still pass.
