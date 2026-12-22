@@ -117,6 +117,9 @@ alignment are part of the rule.
 | list | draggable item cards with `+` and `–`, Alt+↑/↓ to move from the keyboard |
 | `$vars` | a table: name, required / optional / default, `about` |
 | `$tests` | a table: about, vars, expect, and pass or fail from the last check |
+| `$tests` property (`holds!`, `for`) | a row with the formula and what `for` tries; a failing one shows the smallest failing case, with a button that adds it as an example |
+| `$state` | a table: field, default, `values` or `min`–`max`, `about` |
+| `$actions`, `$invariants` | a card per action (`when!`, then the fields `set` changes); a card per invariant, its `rule` as the title and `holds!` below, with pass or fail and the shortest way there from the last check. A save that breaks one is refused |
 | `$import`, `$dsl`, `$extends` | read-only chips linking to the other file's card |
 | anything else | a small YAML editor for that node. Never drop a key. |
 
