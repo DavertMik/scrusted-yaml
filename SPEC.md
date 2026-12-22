@@ -440,8 +440,12 @@ $vars:
 ```
 
 - Required unless `optional: true` or a `default`.
-- `type` is checked when written: `text`, `number`, `boolean`, `list`. A
-  named type is not checked.
+- `type` is checked when written: `text`, `number`, `integer` (a whole
+  number), `boolean`, `list`. A named type is not checked.
+- `values: [free, pro]` lists the only values the variable takes; `min` and
+  `max` bound a number. `resolve` refuses any other value
+  (`variable "plan" is one of "free", "pro"; it is "gold"`), and a property
+  (4.8) tries exactly these.
 - A key between slashes is a regular expression over the whole name.
 - `secret: true` keeps the value out of `Debug` output, problems and traces.
 - Unset and empty variables are null. A variable read but not declared is a
@@ -503,6 +507,38 @@ $tests:
 - `$tests` is not part of the data.
 - Tests run at load when the builder asks for it, and always before a reload
   goes live (6).
+
+**Properties.** `holds!` is a formula that must be true; a test may have it
+beside `expect` or alone. `for` makes a test a property: it tries every
+combination of values of some variables, and the test's own `vars` stay fixed.
+
+```yaml
+$tests:
+  - about: Connect is always the last button
+    for: all
+    holds!: actions[-1].id = "connect"
+  - about: Any name
+    for:
+      name: [GitHub, Jira]
+    expect:
+      actions.connect.disabled: false
+```
+
+- `for: all` tries the variables the checked keys read, and only those; the
+  set grows as more are read. `for: [a, b]` names them; `for: { a: [1, 2] }`
+  gives the values too.
+- The values of a variable (its domain) are its `values`; else `false` and
+  `true` for a boolean; empty and the variable's name for text; for a number
+  with `min` or `max`, every integer between them (up to 100 of them) or else
+  the two ends, and 0 and 1 without; the default first. A variable with none
+  of these needs values under `for`.
+- Cases with fewer changes from the defaults come first, and the test stops at
+  the first that fails. It prints that case as a one-line flow-YAML test, with
+  what the checked keys are in it, to paste as an example (as block YAML).
+- With `for`, only what the test checks is computed. More than 10 000
+  combinations is a failure: name fewer variables.
+- `TestResult::cases` is the number of cases tried; the CLI prints
+  ` (N cases)` when it is more than one.
 
 ### 4.9 Structure keywords [4]
 
@@ -567,7 +603,8 @@ A file that starts with `$extends: ./base.yml` is a patch.
   plain field directly under an item is an error with a hint.
 - A plain key the base leaves empty (`states:`, `[]`, `{}`) is written in the
   patch as it is, with no `$replace`, plain, as a formula or marked.
-- `$vars`, `$functions`, `$import`, `$tests`, `$schema` merge entry by entry;
+- `$vars`, `$functions`, `$import`, `$tests`, `$schema`, `$state`, `$actions` and
+  `$invariants` merge entry by entry;
   `required` and `optional` lists are added; `$dsl` replaces.
 - **Merged form**: `document.merged()` gives one file with the base applied;
   where a formula reads `base`, the replaced entry is kept under `$base`.
@@ -588,6 +625,57 @@ A file that starts with `$extends: ./base.yml` is a patch.
 - Every node keeps its file, line and column for problems.
 - One document per file; `---` front matter followed by Markdown is not YAML
   (1, not goals).
+
+### 4.13 `$state`, `$actions`, `$invariants`: a formal spec [3.9]
+
+A file may describe how something changes: the fields of a state, the actions
+that change it, and the rules that must hold in every state an action reaches.
+
+```yaml
+$state:
+  status: { default: pending, values: [pending, paid, refunded] }
+  settlements: { type: integer, default: 0, min: 0, max: 3 }
+
+$actions:
+  settle:
+    when!: state.status = "pending"
+    set:
+      status: paid
+      settlements!: state.settlements + 1
+
+$invariants:
+  settled_once:
+    rule: A payment is settled at most once
+    holds!: state.settlements <= 1
+```
+
+- `$state` declares fields as `$vars` declares variables: `type` (`text`,
+  `number`, `integer`, `boolean`, `list`), `values`, `min`, `max`, `about`.
+  Each needs a `default`; together they are the start.
+- In a file with `$state`, any formula reads a field as `state.NAME`, and no
+  top key may be named `state`. In a file without it, `state` is a name like
+  any other.
+- An action has `when!` (always, when omitted) and `set`. Every formula of
+  `set` reads the state before the action; a field not in `set` keeps its
+  value. An invariant has `holds!` and `rule`, its text in a report. Both may
+  have `about` and `source`.
+- `when!` and `holds!` must give true or false; null is an error. Formulas
+  here read top keys, `vars` and functions, not the keys beside them.
+- An unknown key under an action, an invariant or a field is an error, with a
+  hint: a misspelt guard would never be checked. `set` naming a field
+  `$state` lacks, or a plain value `$state` refuses, is an error.
+- `Document::test` explores the model after `$tests`: breadth first from the
+  start, each state once, every invariant in each. It gives one result per
+  invariant, with the shortest path to a state that breaks it, then one,
+  "Every action can happen and keeps to $state", for the actions; the count is
+  in states.
+- More than 10 000 states stops the walk, and every result fails with "not
+  checked in every state".
+- `Model::tla` and `scrusted-yaml export tla` write the model as a TLA+ module
+  and a TLC configuration. Whole numbers, text, booleans, `and`, `or`, `not`,
+  `if`, comparisons, `between`, `in`, `+`, `-`, `*`, `vars`, keys and
+  `$functions` are translated; anything else is an `ExportFailed` naming every
+  refused part, never left out.
 
 ## 5. The Rust API
 
@@ -682,6 +770,7 @@ pub struct ResolveOptions {
     pub clock: Option<Clock>,          // now() and today()
     pub strict_nulls: bool,            // 3.4
     pub limits: Limits,                // 7
+    pub state: Option<Map>,            // 4.13: the state formulas read; the start when None
 }
 ```
 
@@ -748,6 +837,35 @@ let functions = Functions::new()
 - A function must be declared under `$functions` in the file. Passing one the
   file does not declare is an error (the file names every function it calls).
 
+### 5.9 Tests and the model
+
+```rust
+let results: Vec<TestResult> = document.test(&opts);  // about, failures, cases, unit
+let model: Model = document.model(&vars, &opts)?;    // a file with $state (4.13)
+
+model.start() -> Map
+model.actions() -> Vec<String>
+model.invariants() -> Vec<String>
+model.can(&state, "settle") -> Result<bool, ResolveError>
+model.next(&state, "settle") -> Result<Map, ResolveError>
+model.broken(&state) -> Result<Vec<String>, ResolveError>   // the invariants it breaks
+model.explore(None) -> Exploration       // states, counterexamples, errors, never, paths, complete
+model.tla(None) -> Result<TlaSpec, ExportFailed>             // name, module, config
+```
+
+- `TestResult::unit` is `CaseUnit::Cases` for `$tests` and `CaseUnit::States` for
+  the results of the model.
+- `Model` is `Clone + Send + Sync`; it holds the document, the variables and the
+  options, and every call takes `&self`.
+- `next` of an action `can` refuses is an error (`Cannot refund in {…}`); a state
+  that does not fit `$state` (a missing or extra field, a value it refuses) is
+  an error of `can`, `next` and `broken`.
+- `explore(limit)` walks breadth first, up to `limit` states (`model::LIMIT`,
+  10 000, when `None`). `paths` holds every action tried in every state reached,
+  as a `Path` from the start: following each on the application covers the
+  model. `Counterexample::path` is the shortest way to a state that breaks an
+  invariant.
+
 ## 6. Live reload
 
 ### 6.1 What the application writes
@@ -778,7 +896,9 @@ A change goes live only after all of these pass, in order:
 3. **Validate**: section 5.3; with `strict`, a warning fails too.
 4. **Dependents**: every file that `$extends`, `$import`s or `$dsl`s the
    changed file is loaded again against it and must pass gates 2–6 too.
-5. **Tests**: each `$tests` entry of every file in the set, when `run_tests`.
+5. **Tests**: each `$tests` entry of every file in the set, and every
+   invariant of its formal spec (4.13), when `run_tests`: what `Document::test`
+   gives.
 6. **Shape**: for each file registered with `.shape::<T>()`:
    - every field of `T` that is not `Option` and not `#[serde(default)]` is a
      key of the file (static: no values needed; known from `T`'s serde field
@@ -872,7 +992,20 @@ scrusted-yaml test <file>...         pass / FAIL per $tests entry
 scrusted-yaml resolve <file> --vars vars.yml [--json]
 scrusted-yaml merged <file>          the merged form (4.11)
 scrusted-yaml types <file>           Rust structs from $schema (phase 3)
+scrusted-yaml export tla <file> [--out name.tla] [--var NAME=value]... [--vars file]
 ```
+
+- `test` prints one line per test, with ` (N cases)` for a property that tried
+  more than one, then one line per invariant and one for the actions, with
+  ` (N states)`. The failures follow, indented.
+- `export tla` prints the module, then the configuration after the line
+  `Save the module as N.tla, and this as N.cfg beside it, for TLC:`. With
+  `--out dir/name.tla` it writes `name.tla` and `name.cfg`, creating missing
+  folders, and prints `wrote    …` for each. `--out` must name a `.tla` file whose
+  name is a TLA+ name: TLA+ names the module by its file. A wrong format,
+  a missing or second file, or a wrong `--out` is a usage error (exit 2); a file
+  without `$state` or a model that cannot be written is exit 1, and nothing is
+  written.
 
 Output and exit codes follow scripted-yaml's CLI, so editors and CI read both.
 
@@ -1122,3 +1255,26 @@ where it looked wrong, the closest reading was taken. Each choice is listed here
 - `scrusted-yaml types` writes untyped fields as `scrusted_yaml::Value` (a `key!` field computes any
   value), `x*` fields as `Many<T>` (a list or a map by name) and `x+` fields as `OneOrMany<T>`.
 - The crates are not published to crates.io from this repository yet (milestone 7).
+
+**Properties and formal specs (4.5, 4.8, 4.13, 5.9).** Ported from scripted-yaml commits
+`2f2bbb2` and `efb5e1f`.
+
+- The counterexample line of a failed property is written as the `yaml` package writes flow YAML
+  with no line width: text is quoted only where it would not read back as the same text, in single
+  quotes when it holds `"` and no `'`, else in double quotes. Text with a new line is written in
+  double quotes with `\n`; scripted-yaml folds it over several lines.
+- A state, in a message (`state: {…}`, `Cannot refund in {…}`), is JSON with the fields in the
+  order of `$state`, as `JSON.stringify` writes it.
+- A JavaScript `===` is the equality where scripted-yaml uses one: a value of `values`, and the
+  default of each variable when cases are ordered, compare by kind and value, and null equals null.
+- A call of a function the application passes per resolve cannot be written as TLA+: the message
+  says `the function "x" is Rust`, where scripted-yaml says `is JavaScript`.
+- The TLA+ module keeps scripted-yaml's header line (`\* Written by scripted-yaml from …`), so both
+  libraries write the same bytes for the same file.
+- `Exploration::paths` holds `Path`s, which share their beginnings, so a walk of 10 000 states
+  keeps each path once; scripted-yaml keeps arrays. `Path` compares with a slice of names and
+  prints as `settle -> settle`.
+- The model computes each state once for its guard, its `set` and every invariant: one resolution
+  per state, where scripted-yaml computes per formula. The results are the same.
+- `export`'s usage errors are printed as the other commands of this CLI print theirs (`error: …`,
+  the usage line of `export`, exit 2), not with the whole usage of every command.

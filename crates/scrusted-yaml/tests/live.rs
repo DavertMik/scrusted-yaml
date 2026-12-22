@@ -193,3 +193,14 @@ fn disk_files_are_watched_and_a_save_under_load_never_breaks_a_request() {
     assert!(live.generation() >= 2);
     live.stop();
 }
+
+#[test]
+fn the_test_gate_refuses_a_change_that_breaks_an_invariant() {
+    let spec = include_str!("fixtures/checkout.yml");
+    let files = Arc::new(MemoryFiles::from_pairs([("checkout.yml", spec)]));
+    let live = ScrustedYaml::builder().shared_files(files.clone()).run_tests(true).build().unwrap().live().unwrap();
+    files.set("checkout.yml", spec.replace(r#"when!: state.status = "pending""#, r#"when!: state.status != "refunded""#));
+    let refused = live.reload_now().unwrap_err().to_string();
+    assert!(refused.contains(r#"the test "A payment is settled at most once" fails: does not hold: state.settlements <= 1"#), "{refused}");
+    assert_eq!(live.generation(), 1);
+}

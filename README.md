@@ -828,6 +828,209 @@ impl OnboardUser {
 }
 ```
 
+## Tests inside the spec
+
+When an agent writes the code *and* its tests, both can share the same mistake. So the checks sit in
+the rule file, beside the rules you read and control, from the cheapest to the most thorough:
+
+| Check | Question it answers | In the file | Run it |
+|---|---|---|---|
+| Structure | Is the file well formed? | `$schema` | `scrusted-yaml validate` |
+| Examples | Do these inputs give these values? | `$tests` with `expect` | `scrusted-yaml test` |
+| [Properties](#rules-that-test-themselves) | Does the rule hold for every combination of inputs? | `$tests` with `holds!` | `scrusted-yaml test` |
+| [Formal spec](#formal-specs) | Can any order of steps break a rule? | `$state`, `$actions`, `$invariants` | `scrusted-yaml test` |
+
+The top two usually need tools of their own: a property-testing crate, and a language such as TLA+
+with its model checker. Here both are built in, use the same formulas as your rules, and run with
+one command, or with `Document::test` inside `cargo test`. A live server built with
+`.run_tests(true)` runs all of them before a change goes live. To go on with the tools of TLA+,
+export the formal spec: `scrusted-yaml export tla checkout.yml`.
+
+These check the **spec**. That your **application** follows it is for your own tests, and a formal
+spec gives them the paths to follow: every action in every state.
+
+## Rules that test themselves
+
+A rule file carries its tests. Beside the usual examples (these inputs, these values), write
+**properties**: what must hold for *every* input. `scrusted-yaml test` tries every combination of
+the variables a rule reads and shows the smallest case that breaks it. That is property-based
+testing, in a few lines of YAML and with no test code.
+
+What a user may do by plan, role and trial:
+
+```yaml
+# rules/access.yml
+$vars:
+  plan: { default: free, values: [free, pro, team] }
+  role: { default: member, values: [member, admin, owner] }
+  trial: { default: false }
+
+paid!: vars.plan != "free" or vars.trial
+manager!: vars.role in ["admin", "owner"]
+
+can:
+  export!: paid
+  invite!: manager and vars.plan = "team"
+  billing!: vars.role = "owner"
+
+menu:
+  - id: export
+    $if!: can.export
+  - id: invite
+    $if!: can.invite
+  - id: billing
+    $if!: can.billing
+  - id: upgrade
+    $if!: vars.plan = "free"
+
+$tests:
+  - about: A team owner sees everything but Upgrade
+    vars:
+      plan: team
+      role: owner
+    expect:
+      menu.id: [export, invite, billing]
+  - about: Only a manager invites
+    for: all
+    holds!: not(can.invite) or manager
+  - about: Billing is for the owner alone
+    for: all
+    holds!: list contains(menu.id, "billing") = (vars.role = "owner")
+```
+
+`values` lists the only values a variable takes: the property tries each, and `resolve` refuses
+any other. Someone "simplifies" the invite rule to `invite!: vars.plan = "team"`. The example still
+passes. The property does not:
+
+```text
+$ scrusted-yaml test access.yml
+pass     access.yml  A team owner sees everything but Upgrade
+FAIL     access.yml  Only a manager invites (9 cases)
+           does not hold: not(can.invite) or manager
+           smallest failing case:
+             - { about: Only a manager invites, vars: { plan: team }, expect: { can.invite: true, manager: false } }
+pass     access.yml  Billing is for the owner alone (18 cases)
+```
+
+Any member of a team workspace could now invite people, and the failing case says so in one line:
+`plan: team`, everything else at its default. Add it under `$tests` and it stays an example.
+
+## Formal specs
+
+Some rules are about **what happens next**: a payment is settled, then refunded, and never settled
+twice. Write the states, the actions and what must never break:
+
+```yaml
+# rules/checkout.yml
+$state:
+  status:      { default: pending, values: [pending, paid, refunded] }
+  settlements: { type: integer, default: 0, min: 0, max: 3, about: How many times money was taken. }
+
+$actions:
+  settle:
+    when!: state.status = "pending"
+    set:
+      status: paid
+      settlements!: state.settlements + 1
+  refund:
+    when!: state.status = "paid"
+    set:
+      status: refunded
+
+$invariants:
+  settled_once:
+    rule: A payment is settled at most once
+    holds!: state.settlements <= 1
+  refund_needs_payment:
+    rule: Only a settled payment is refunded
+    holds!: state.status != "refunded" or state.settlements > 0
+```
+
+`scrusted-yaml test` walks every state the actions can reach, as a TLA+ model checker does, and
+`scrusted-yaml export tla checkout.yml` writes the file as a TLA+ module. Forget the guard of
+`settle` (`when!: state.status != "refunded"`), and it shows the shortest path to the broken rule:
+
+```text
+$ scrusted-yaml test checkout.yml
+FAIL     checkout.yml  A payment is settled at most once (7 states)
+           does not hold: state.settlements <= 1
+           shortest way there: settle -> settle
+           state: {"status":"paid","settlements":2}
+pass     checkout.yml  Only a settled payment is refunded (7 states)
+pass     checkout.yml  Every action can happen and keeps to $state (7 states)
+```
+
+The same file drives a test of your application, action by action. `Model` is `Send + Sync`:
+
+```rust
+use scrusted_yaml::{Map, ResolveOptions, ScrustedYaml, Value, vars};
+
+# let spec = r#"
+# $state:
+#   status: { default: pending, values: [pending, paid, refunded] }
+#   settlements: { type: integer, default: 0, min: 0, max: 3 }
+# $actions:
+#   settle:
+#     when!: state.status = "pending"
+#     set:
+#       status: paid
+#       settlements!: state.settlements + 1
+#   refund:
+#     when!: state.status = "paid"
+#     set:
+#       status: refunded
+# $invariants:
+#   settled_once:
+#     rule: A payment is settled at most once
+#     holds!: state.settlements <= 1
+# "#;
+/// The application: a payment that refuses a second settle.
+struct Payment {
+    status: &'static str,
+    settlements: i64,
+}
+
+impl Payment {
+    fn act(&mut self, action: &str) -> Result<(), &'static str> {
+        match (action, self.status) {
+            ("settle", "pending") => {
+                self.status = "paid";
+                self.settlements += 1;
+            }
+            ("refund", "paid") => self.status = "refunded",
+            _ => return Err("refused"),
+        }
+        Ok(())
+    }
+
+    /// Its state, in the words of `$state`.
+    fn state(&self) -> Map {
+        Map::from_iter([("status".into(), Value::from(self.status)), ("settlements".into(), Value::from(self.settlements))])
+    }
+}
+
+let library = ScrustedYaml::builder().build()?;
+let model = library.load_text(spec, "checkout.yml")?.model(&vars! {}, &ResolveOptions::default())?;
+for path in model.explore(None).paths {
+    let mut payment = Payment { status: "pending", settlements: 0 };
+    let mut state = model.start();
+    for action in path.actions() {
+        if model.can(&state, action)? {
+            payment.act(action)?;
+            state = model.next(&state, action)?;
+        } else {
+            assert!(payment.act(action).is_err(), "{path}: {action} must be refused");
+        }
+        assert_eq!(payment.state(), state, "{path}");
+    }
+}
+assert_eq!(model.tla(None)?.name, "checkout");
+# Ok::<(), Box<dyn std::error::Error>>(())
+```
+
+`explore` gives every action tried in every reachable state, as a path from the start, so the loop
+covers the whole model. `model.tla(None)` gives the module and the TLC configuration as text.
+
 ## The file language
 
 | You write | It means |
@@ -1049,11 +1252,12 @@ Numbers are decimals: `0.1 + 0.2 = 0.3` is true.
 
 ```bash
 scrusted-yaml validate rules/*.yml --markers sh      # problems; exit code 1 on an error
-scrusted-yaml test rules/*.yml                       # pass / FAIL per $tests entry
+scrusted-yaml test rules/*.yml                       # pass / FAIL per $tests entry and invariant
 scrusted-yaml resolve rules/rate-limits.yml --vars vars.yml --json
 scrusted-yaml resolve rules/rate-limits.yml --var plan=pro
 scrusted-yaml merged rules/smoke.yml                 # a patch with its base applied
 scrusted-yaml types rules/pipeline.yml > src/pipeline.rs   # Rust structs from $schema
+scrusted-yaml export tla rules/checkout.yml --out specs/checkout.tla   # TLA+ and its TLC config
 scrusted-yaml templates                              # the bundled templates
 scrusted-yaml skill --install                        # the skills for coding agents (below)
 ```

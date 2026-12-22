@@ -84,6 +84,25 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .cap{font-size:15px;color:var(--muted);margin:10px 0 0}
 
 
+/* tests and formal specs: the file, and what the command printed for it */
+.checks{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.checks li{font-size:18px;max-width:52ch}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:10px;padding:3px;gap:3px;background:var(--ground);margin:4px 0 16px}
+.seg button{border:0;min-height:36px;background:transparent;color:var(--ink);font:600 15px Figtree,sans-serif;padding:6px 14px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--red);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.duo pre[aria-live]{white-space:pre-wrap}
+.pane header .exit{font:600 13px "Fira Code",monospace;margin-left:auto;align-self:center;padding:2px 10px;border-radius:99px;background:rgba(74,222,128,.15);color:#4ade80}
+.pane header .exit.bad{background:rgba(255,122,107,.16);color:#ff7a6b}
+.pane pre .ln.chg{background:rgba(255,90,60,.18);box-shadow:inset 3px 0 0 #ff5a3c}
+.pane pre .ln.cx{background:rgba(255,255,255,.07);box-shadow:inset 3px 0 0 #f8b75e}
+.tp-ok{color:#4ade80;font-weight:600}.tp-bad{color:#ff7a6b;font-weight:600}.tp-n{color:#8a857d}.tl-k{color:#c99bf0;font-weight:600}
+.tla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 22px}
+.tla>div{background:var(--ground);border:1px solid var(--edge);border-radius:14px;padding:18px 20px}
+.tla p{margin:8px 0 0;color:var(--muted);font-size:16px}
+@media(max-width:1100px){.checks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.duo,.tla{grid-template-columns:minmax(0,1fr)}}
+
 /* Laravel for Rust panel */
 .promo{background:#A81E00;color:#fff;border-radius:22px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin:clamp(16px,2vw,32px) 0}
 .promo h2{font-size:clamp(36px,4vw,56px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
@@ -249,6 +268,48 @@ RULES_MODE=auto</pre>
     <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.5 12 12l8.7-4.5M12 22V12"/></svg></span><div><b>Compiled for production</b>Built into the binary. A broken rule fails <code>cargo build</code>.</div></li>
     <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>Not buried in agent code</b>The decisions stay in a file you own.</div></li>
   </ul>
+</section>
+
+<section class="why checks" id="checks" aria-labelledby="checks-h">
+  <div>
+    <h2 id="checks-h">Tests inside the spec</h2>
+    <p class="live">When an agent writes the code <em>and</em> its tests, both can share the same mistake. So the checks sit in the spec, beside the rules you read and control, from the cheapest to the most thorough.</p>
+    <ul>
+      <li><strong>Structure</strong>: <code>$schema</code>, mistakes found without running.</li>
+      <li><strong>Examples</strong>: known inputs, known results.</li>
+      <li><strong>Properties</strong>: a rule holds for every combination of inputs.</li>
+      <li><strong>Formal spec</strong>: nothing breaks in any order of steps, and the file exports to TLA+.</li>
+    </ul>
+    <p class="note">The top two usually need crates and languages of their own: proptest, and a specification language with a model checker. Here both are built in, read the same formulas as your rules, and run with one command: <code>scrusted-yaml test</code>. A live reload runs them too, and refuses a change that breaks one.</p>
+  </div>
+  <figure class="figure"><img src="images/tests-inside-the-spec.svg" width="1100" height="612" alt="A pyramid of the checks a spec holds, from the base up: structure, mistakes found without running; examples, known inputs and known results; properties, every combination of inputs; formal spec, every order of steps, which exports to TLA+"></figure>
+</section>
+
+<section class="case" id="tests" aria-labelledby="tests-h">
+  <h2 id="tests-h">Rules that test themselves</h2>
+  <p class="live">Beside examples, a file states <strong>properties</strong>: what must hold for every input. <code>scrusted-yaml test</code> tries every combination of the variables a rule reads and prints the smallest case that breaks it. Property-based testing in one line of YAML, with no test code. <a href="https://github.com/DavertMik/scrusted-yaml/blob/main/crates/scrusted-yaml-cli/skills/scrusted-yaml/properties.md">How to write them</a></p>
+  <div class="seg" role="group" aria-label="Which version of the file" data-show="access"><button type="button" data-v="passing" aria-pressed="true">As written</button><button type="button" data-v="failing" aria-pressed="false">After a careless edit</button></div>
+  <div class="duo">
+    <div class="pane"><header><span class="lbl">Rules</span><span class="file">rules/access.yml</span></header><pre id="access-yaml"></pre></div>
+    <div class="pane"><header><span class="lbl" id="access-lbl">scrusted-yaml test</span><span class="file">access.yml</span><span class="exit" id="access-exit">exit 0</span></header><pre id="access-out" aria-live="polite"></pre></div>
+  </div>
+  <p class="cap" id="access-cap"></p>
+</section>
+
+<section class="case" id="formal" aria-labelledby="formal-h">
+  <h2 id="formal-h">Formal specs, checked the way TLA+ checks them</h2>
+  <p class="live">Some rules are about <strong>what happens next</strong>: a payment is settled, then refunded, and never settled twice. Write the states, the actions and what must never break. <code>scrusted-yaml test</code> walks every state the actions can reach and shows the shortest path to a broken rule. <code>Document::model</code> lets a Rust test follow the same spec on your code, and <code>scrusted-yaml export tla</code> writes it as TLA+.</p>
+  <div class="tla">
+    <div><h3>What TLA+ is</h3><p>A language for describing a system as a start, the steps it can take, and the rules that must hold after every step. Leslie Lamport created it. Its model checker, TLC, then tries <em>every</em> state those steps can reach. Amazon has used it on S3 and DynamoDB, Microsoft on Azure Cosmos DB.</p></div>
+    <div><h3>Why it matters</h3><p>Tests try the paths someone thought of. Bugs in orders, payments and subscriptions live in the paths nobody did: a second click on Pay, a cancel after shipping. A model checker tries them all and returns the shortest one that breaks a rule. Amazon's engineers found a DynamoDB bug this way that took 35 steps to show.</p></div>
+    <div><h3>Why few teams use it, and what changes here</h3><p>TLA+ is a new language with mathematical notation, so most specs are never written. Here the spec is YAML with the formulas your rules already use, checked by <code>cargo test</code> and by every live reload. When you need TLC, Apalache or a proof, export it.</p></div>
+  </div>
+  <div class="seg" role="group" aria-label="Which view of the spec" data-show="checkout"><button type="button" data-v="passing" aria-pressed="true">As written</button><button type="button" data-v="failing" aria-pressed="false">After a careless edit</button><button type="button" data-v="tla" aria-pressed="false">Exported to TLA+</button></div>
+  <div class="duo">
+    <div class="pane"><header><span class="lbl">Spec</span><span class="file">rules/checkout.yml</span></header><pre id="checkout-yaml"></pre></div>
+    <div class="pane"><header><span class="lbl" id="checkout-lbl">scrusted-yaml test</span><span class="file">checkout.yml</span><span class="exit" id="checkout-exit">exit 0</span></header><pre id="checkout-out" aria-live="polite"></pre></div>
+  </div>
+  <p class="cap" id="checkout-cap"></p>
 </section>
 
 <div id="cases"></div>
@@ -847,6 +908,108 @@ pub fn actions(order: &Order) -> Vec<Event> {
         .unwrap_or_default()
 }`,demo:true},
 
+{id:'order-spec',title:'The same order, as a formal spec',
+seam:'A Rust test walks every path of the spec, fires each event on the state machine above, and compares the two after every step.',
+live:'What must never break, whatever the order of clicks: nothing ships unpaid, money goes back at most once. <code>scrusted-yaml test</code> checks it in every state the actions reach, and a live reload refuses a change that breaks it.',
+rust:R`// tests/orders.rs: the paths someone thought of
+#[tokio::test]
+async fn an_unpaid_order_does_not_ship() {
+    let mut order = Order::draft(100);
+    assert!(fire(&mut order, Event::Ship).await.is_err());
+}
+
+#[tokio::test]
+async fn cancelling_a_paid_order_refunds_it() {
+    let mut order = Order::draft(100);
+    fire(&mut order, Event::Pay).await.unwrap();
+    fire(&mut order, Event::Cancel).await.unwrap();
+    assert_eq!(order.state, State::Refunded);
+    assert_eq!(refunds_of(&order).await, 1);
+}
+
+// and the paths nobody thought of: cancel after shipping?
+// return after a cancel? pay twice? Each one is a test
+// someone has to imagine first.`,
+yaml:R`# rules/orders/order-spec.yml
+# The life of an order, as a formal spec: what it can be, what can happen to it, and what must never break.
+# A test follows it on the state machine of order-states.yml, event by event.
+$state:
+  status:  { default: draft, values: [draft, paid, shipped, delivered, cancelled, refunded] }
+  charged: { type: boolean, default: false, about: The customer paid. }
+  refunds: { type: integer, default: 0, min: 0, max: 2, about: How many times money went back. }
+
+$actions:
+  pay:
+    when!: state.status = "draft"
+    set:
+      status: paid
+      charged: true
+  ship:
+    when!: state.status = "paid"
+    set:
+      status: shipped
+  deliver:
+    when!: state.status = "shipped"
+    set:
+      status: delivered
+  cancel:
+    when!: state.status in ["draft", "paid"]
+    set:
+      status!: if state.charged then "refunded" else "cancelled"
+      refunds!: if state.charged then state.refunds + 1 else state.refunds
+  return:
+    when!: state.status = "shipped"
+    set:
+      status: refunded
+      refunds!: state.refunds + 1
+
+$invariants:
+  paid_before_shipping:
+    rule: Nothing ships before it is paid
+    holds!: not(state.status in ["shipped", "delivered"]) or state.charged
+  refund_once:
+    rule: Money goes back at most once
+    holds!: state.refunds <= 1
+  refund_needs_payment:
+    rule: Only money that was taken goes back
+    holds!: state.refunds = 0 or state.charged`,
+after:R`// tests/order_spec.rs: every event in every state, from the spec
+use scrusted_yaml::{DiskFiles, Marked, ResolveOptions, ScrustedYaml, vars};
+
+#[derive(Deserialize)]
+struct Fired {
+    moved: bool,
+    to: String,
+    effects: Vec<Marked<Job>>,
+}
+
+#[test]
+fn the_state_machine_follows_the_spec() {
+    let rules = ScrustedYaml::builder().files(DiskFiles::new("rules/")).build().unwrap();
+    let spec = rules.load("orders/order-spec.yml").unwrap()
+        .model(&vars! {}, &ResolveOptions::default()).unwrap();
+    let machine = rules.load("orders/order-states.yml").unwrap();
+    let options = ResolveOptions::default().functions(jobs());
+    let order = Order::sample(100);
+
+    for path in spec.explore(None).paths {
+        let (mut status, mut charged, mut refunds) = ("draft".to_string(), false, 0);
+        let mut state = spec.start();
+        for event in path.actions() {
+            let fired: Fired = machine.resolve_as(&vars! { state: status, event: event, order: order }, &options).unwrap();
+            assert_eq!(fired.moved, spec.can(&state, event).unwrap(), "{path}: may {event} happen?");
+            if fired.moved {
+                status = fired.to;
+                charged |= event == "pay";
+                refunds += fired.effects.iter().filter(|job| matches!(job.get(), Job::RefundPayment(_))).count();
+                state = spec.next(&state, event).unwrap();
+            }
+            assert_eq!(state, vars! { status: status, charged: charged, refunds: refunds });
+        }
+    }
+}
+// a machine that lets a shipped order be cancelled fails here: pay -> ship -> cancel`},
+
 {id:'pricing',title:'Pricing, discounts and shipping options',
 seam:'The checkout handler loads the cart and the customer, passes them in, and reads the totals and the options to offer.',
 live:'Who counts as VIP, discount rates and thresholds, free-shipping limit, which options a customer sees, the message.',
@@ -973,9 +1136,9 @@ fn shared_props(request: &Request) -> laravel::Result<Navigation> {
 // at /admin/users an admin gets breadcrumbs: Admin › Users`}
 ];
 
-const NAV={'rate-limits':'Rate limits',validation:'Validation',notifications:'Notifications',authorization:'Authorization',workflows:'Workflows','order-states':'Order states',pricing:'Pricing',navigation:'Navigation UI'};
+const NAV={'rate-limits':'Rate limits',validation:'Validation',notifications:'Notifications',authorization:'Authorization',workflows:'Workflows','order-states':'Order states','order-spec':'Order spec',pricing:'Pricing',navigation:'Navigation UI'};
 const COLS=[['rust','Rust today'],['yaml','Rules'],['after','Rules applied in Rust with Scrusted-yaml']];
-document.getElementById('toc').innerHTML='<a href="#laravel">Laravel</a>'+cases.map(c=>'<a href="#'+c.id+'">'+NAV[c.id]+'</a>').join('')+'<a href="#skills">Skills</a><a href="#guarantees">Guarantees</a>';
+document.getElementById('toc').innerHTML='<a href="#laravel">Laravel</a><a href="#tests">Tests</a><a href="#formal">Formal specs</a>'+cases.map(c=>'<a href="#'+c.id+'">'+NAV[c.id]+'</a>').join('')+'<a href="#skills">Skills</a><a href="#guarantees">Guarantees</a>';
 const pane=(c,k,label)=>{
   const file=k==='yaml'?(c.yaml.match(/^# (\S+)/)||[,''])[1]:'';
   return '<div class="pane'+(k==='yaml'?' sel':'')+'" data-col="'+k+'" tabindex="0" aria-current="'+(k==='yaml')+'"><header><span class="lbl">'+label+'</span>'+(file?'<span class="file">'+esc(file)+'</span>':'')+'<button data-copy="'+c.id+'" data-k="'+k+'">Copy</button></header><pre>'+lines(hl(k==='yaml'?'yaml':'rust',c[k]))+'</pre></div>';
@@ -987,6 +1150,216 @@ document.getElementById('cases').innerHTML=cases.map((c,i)=>`
   <div class="cmp">${pane(c,'rust',COLS[0][1])}${gut(0)}${pane(c,'yaml',COLS[1][1])}${gut(1)}${pane(c,'after',COLS[2][1])}</div>
   ${c.demo?'<div class="demo">'+demoHtml()+'</div>':''}
 </section>`).join('');
+
+
+/* ---------- tests and formal specs: each file, and what scrusted-yaml printed for it (crates/scrusted-yaml-cli/tests/site.rs keeps them true) ---------- */
+const SHOWN={
+access:{file:'access.yml',
+yaml:R`# What a user may do in a workspace, by plan, role and trial. The application passes the three.
+$vars:
+  plan:  { default: free, values: [free, pro, team] }
+  role:  { default: member, values: [member, admin, owner] }
+  trial: { default: false, about: A free workspace trying the paid features. }
+
+paid!: vars.plan != "free" or vars.trial
+manager!: vars.role in ["admin", "owner"]
+
+can:
+  export!: paid
+  invite!: manager and vars.plan = "team"
+  billing!: vars.role = "owner"
+
+menu:
+  - id: export
+    $if!: can.export
+  - id: invite
+    $if!: can.invite
+  - id: billing
+    $if!: can.billing
+  - id: upgrade
+    $if!: vars.plan = "free"
+
+$tests:
+  - { about: A free member sees only Upgrade, vars: {}, expect: { menu.id: [upgrade] } }
+  - { about: A team owner sees everything but Upgrade, vars: { plan: team, role: owner }, expect: { menu.id: [export, invite, billing] } }
+  - { about: Only a manager invites, for: all, holds!: not(can.invite) or manager }
+  - { about: Billing is for the owner alone, for: all, holds!: 'list contains(menu.id, "billing") = (vars.role = "owner")' }
+  - { about: Upgrade shows exactly on the free plan, for: all, holds!: 'list contains(menu.id, "upgrade") = (vars.plan = "free")' }
+  - { about: Every item in the menu is allowed, for: all, holds!: 'every item in menu satisfies item.id = "upgrade" or get value(can, item.id)' }`,
+careless:R`# What a user may do in a workspace, by plan, role and trial. The application passes the three.
+$vars:
+  plan:  { default: free, values: [free, pro, team] }
+  role:  { default: member, values: [member, admin, owner] }
+  trial: { default: false, about: A free workspace trying the paid features. }
+
+paid!: vars.plan != "free" or vars.trial
+manager!: vars.role in ["admin", "owner"]
+
+can:
+  export!: paid
+  invite!: vars.plan = "team"
+  billing!: vars.role = "owner"
+
+menu:
+  - id: export
+    $if!: can.export
+  - id: invite
+    $if!: can.invite
+  - id: billing
+    $if!: can.billing
+  - id: upgrade
+    $if!: vars.plan = "free"
+
+$tests:
+  - { about: A free member sees only Upgrade, vars: {}, expect: { menu.id: [upgrade] } }
+  - { about: A team owner sees everything but Upgrade, vars: { plan: team, role: owner }, expect: { menu.id: [export, invite, billing] } }
+  - { about: Only a manager invites, for: all, holds!: not(can.invite) or manager }
+  - { about: Billing is for the owner alone, for: all, holds!: 'list contains(menu.id, "billing") = (vars.role = "owner")' }
+  - { about: Upgrade shows exactly on the free plan, for: all, holds!: 'list contains(menu.id, "upgrade") = (vars.plan = "free")' }
+  - { about: Every item in the menu is allowed, for: all, holds!: 'every item in menu satisfies item.id = "upgrade" or get value(can, item.id)' }`,
+passing:R`pass     access.yml  A free member sees only Upgrade
+pass     access.yml  A team owner sees everything but Upgrade
+pass     access.yml  Only a manager invites (9 cases)
+pass     access.yml  Billing is for the owner alone (18 cases)
+pass     access.yml  Upgrade shows exactly on the free plan (18 cases)
+pass     access.yml  Every item in the menu is allowed (18 cases)`,
+failing:R`pass     access.yml  A free member sees only Upgrade
+pass     access.yml  A team owner sees everything but Upgrade
+FAIL     access.yml  Only a manager invites (9 cases)
+           does not hold: not(can.invite) or manager
+           smallest failing case:
+             - { about: Only a manager invites, vars: { plan: team }, expect: { can.invite: true, manager: false } }
+pass     access.yml  Billing is for the owner alone (18 cases)
+pass     access.yml  Upgrade shows exactly on the free plan (18 cases)
+pass     access.yml  Every item in the menu is allowed (18 cases)`,
+mark:'invite!:',
+caps:{passing:'Two examples, four properties. The examples try one case each; the properties try 63: every plan, every role, with and without a trial.',
+failing:'The invite rule lost <code>manager and</code>. Both examples still pass. The property finds that any member of a team workspace could now invite, and gives the smallest case as a test line to paste.'}},
+checkout:{file:'checkout.yml',
+yaml:R`# A payment, as a formal spec: what it can be, what can happen to it, and what must never break.
+$state:
+  status:      { default: pending, values: [pending, paid, refunded] }
+  settlements: { type: integer, default: 0, min: 0, max: 3, about: How many times money was taken. }
+
+$actions:
+  settle:
+    when!: state.status = "pending"
+    set:
+      status: paid
+      settlements!: state.settlements + 1
+  refund:
+    when!: state.status = "paid"
+    set:
+      status: refunded
+
+$invariants:
+  settled_once:
+    rule: A payment is settled at most once
+    holds!: state.settlements <= 1
+  refund_needs_payment:
+    rule: Only a settled payment is refunded
+    holds!: state.status != "refunded" or state.settlements > 0`,
+careless:R`# A payment, as a formal spec: what it can be, what can happen to it, and what must never break.
+$state:
+  status:      { default: pending, values: [pending, paid, refunded] }
+  settlements: { type: integer, default: 0, min: 0, max: 3, about: How many times money was taken. }
+
+$actions:
+  settle:
+    when!: state.status != "refunded"
+    set:
+      status: paid
+      settlements!: state.settlements + 1
+  refund:
+    when!: state.status = "paid"
+    set:
+      status: refunded
+
+$invariants:
+  settled_once:
+    rule: A payment is settled at most once
+    holds!: state.settlements <= 1
+  refund_needs_payment:
+    rule: Only a settled payment is refunded
+    holds!: state.status != "refunded" or state.settlements > 0`,
+passing:R`pass     checkout.yml  A payment is settled at most once (3 states)
+pass     checkout.yml  Only a settled payment is refunded (3 states)
+pass     checkout.yml  Every action can happen and keeps to $state (3 states)`,
+failing:R`FAIL     checkout.yml  A payment is settled at most once (7 states)
+           does not hold: state.settlements <= 1
+           shortest way there: settle -> settle
+           state: {"status":"paid","settlements":2}
+pass     checkout.yml  Only a settled payment is refunded (7 states)
+pass     checkout.yml  Every action can happen and keeps to $state (7 states)`,
+tla:R`---- MODULE checkout ----
+\* Written by scripted-yaml from checkout.yml. Change that file, not this one.
+EXTENDS Integers
+VARIABLES status, settlements
+vars == <<status, settlements>>
+
+TypeOK == /\ status \in {"pending", "paid", "refunded"}
+          /\ settlements \in 0..3
+
+Init == /\ status = "pending"
+        /\ settlements = 0
+
+settle == /\ status = "pending"
+          /\ status' = "paid"
+          /\ settlements' = settlements + 1
+
+refund == /\ status = "paid"
+          /\ status' = "refunded"
+          /\ UNCHANGED settlements
+
+Next == settle \/ refund
+Spec == Init /\ [][Next]_vars
+
+\* A payment is settled at most once
+settled_once == settlements <= 1
+
+\* Only a settled payment is refunded
+refund_needs_payment == status /= "refunded" \/ settlements > 0
+
+====
+
+Save the module as checkout.tla, and this as checkout.cfg beside it, for TLC:
+
+SPECIFICATION Spec
+INVARIANT TypeOK
+INVARIANT settled_once
+INVARIANT refund_needs_payment
+\* A state with no next action, such as the last one, is not a mistake.
+CHECK_DEADLOCK FALSE`,
+mark:'!= "refunded"',
+caps:{passing:'Three states reachable from the defaults, every invariant checked in each. The last line checks the spec itself: every action can happen, and none leads out of <code>$state</code>.',
+failing:'The guard of <code>settle</code> now reads <code>!= "refunded"</code>. No single step looks wrong, but two clicks on Pay take the money twice, and the walk gives the shortest path that does it.',
+tla:'The same file as a TLA+ module, with the configuration for TLC beside it, the same text scripted-yaml writes. A pass of <code>scrusted-yaml test</code> means what a pass of TLC means: no reachable state breaks an invariant.'}}
+};
+function marked(h,pick){return h.split('\n').map((l,i)=>{const m=l.match(/^(<span[^>]*>)?( *)/);return '<span class="ln'+(pick(i)?' '+pick(i):'')+'" style="--i:'+m[2].length+'ch">'+((m[1]||'')+l.slice(m[0].length)||' ')+'</span>'}).join('')}
+function hlOut(src,file){
+  return esc('$ scrusted-yaml test '+file)+'\n'+src.split('\n').map(l=>{
+    const m=l.match(/^(pass|FAIL)( +)(\S+)( +)(.*?)( \(\d+ (?:cases|states)\))?$/);
+    if(m)return sp(m[1]==='pass'?'tp-ok':'tp-bad',m[1])+esc(m[2])+sp('tp-n',m[3])+esc(m[4])+esc(m[5])+(m[6]?sp('tp-n',m[6]):'');
+    return esc(l);
+  }).join('\n');
+}
+function hlTla(src,file){
+  return esc('$ scrusted-yaml export tla '+file)+'\n'+src.split('\n').map(l=>{
+    if(/^\s*\\\*/.test(l)||/^Save the module/.test(l))return sp('c',l);
+    return esc(l).replace(/\b(MODULE|EXTENDS|VARIABLES|UNCHANGED|SPECIFICATION|INVARIANT|CHECK_DEADLOCK|BOOLEAN|IF|THEN|ELSE|TRUE|FALSE)\b/g,'<span class="tl-k">$1</span>').replace(/(&quot;[^&]*?&quot;)/g,'<span class="s">$1</span>');
+  }).join('\n');
+}
+function show(id,v){
+  const d=SHOWN[id],yaml=v==='failing'?d.careless:d.yaml,changed=yaml.split('\n').findIndex(l=>l.includes(d.mark));
+  document.getElementById(id+'-yaml').innerHTML=marked(hl('yaml',yaml),i=>v==='failing'&&i===changed?'chg':'');
+  const out=d[v],ol=('x\n'+out).split('\n');
+  document.getElementById(id+'-out').innerHTML=v==='tla'?marked(hlTla(out,d.file),()=>''):marked(hlOut(out,d.file),i=>/^ +(- \{|shortest way there)/.test(ol[i])?'cx':'');
+  document.getElementById(id+'-lbl').textContent=v==='tla'?'scrusted-yaml export tla':'scrusted-yaml test';
+  const ex=document.getElementById(id+'-exit');ex.textContent=v==='failing'?'exit 1':'exit 0';ex.classList.toggle('bad',v==='failing');
+  document.getElementById(id+'-cap').innerHTML=d.caps[v];
+  document.querySelectorAll('.seg[data-show="'+id+'"] button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+}
+document.querySelectorAll('.seg[data-show]').forEach(seg=>{seg.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)show(seg.dataset.show,b.dataset.v)});show(seg.dataset.show,'passing')});
 
 /* ---------- resizable columns and code size, shared by every case, kept between visits ---------- */
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};

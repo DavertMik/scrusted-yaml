@@ -1,0 +1,48 @@
+# The card of a service: its buttons and its dot. The app shows each list in order.
+$vars:
+  added: { default: false, about: The service is connected to the workspace. }
+  needs_auth: { default: false, about: Added but holding no credential yet. }
+  busy: { default: false, about: It is being added. }
+  status: { default: unknown, values: [connected, disconnected, unknown] }
+
+tones: [success, failed, muted]
+
+actions:
+  - id: sign_in
+    $if!: vars.added and vars.needs_auth
+  - id: connected
+    $if!: vars.added and not(vars.needs_auth)
+  - id: connect
+    disabled!: vars.busy
+
+dot:
+  - id: connected
+    tone: success
+    $if!: vars.added and vars.status = "connected"
+  - id: failed
+    tone: failed
+    $if!: vars.added and vars.status = "disconnected"
+  - id: off
+    tone: muted
+
+$tests:
+  - about: A new service offers to connect
+    expect:
+      actions.id: [connect]
+  - about: Added without a credential asks to sign in
+    vars:
+      added: true
+      needs_auth: true
+    expect:
+      actions.id: [sign_in, connect]
+  - about: Every dot has a known tone
+    holds!: every d in dot satisfies list contains(tones, d.tone)
+  - about: Connect is always the last button
+    for: all
+    holds!: actions[-1].id = "connect"
+  - about: Connected shows only when nothing is missing
+    for: all
+    holds!: list contains(actions.id, "connected") = (vars.added and not(vars.needs_auth))
+  - about: The dot is never empty
+    for: all
+    holds!: count(dot) > 0

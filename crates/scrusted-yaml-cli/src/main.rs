@@ -41,7 +41,8 @@ enum Command {
         #[command(flatten)]
         markers: Markers,
     },
-    /// Runs the $tests of each file; the exit code is 1 when a test fails or a file has an error.
+    /// Runs the $tests of each file and checks its $invariants in every reachable state; the exit
+    /// code is 1 when a test fails or a file has an error.
     Test {
         /// The files.
         #[arg(required = true)]
@@ -62,6 +63,26 @@ enum Command {
         /// Prints JSON instead of YAML.
         #[arg(long)]
         json: bool,
+        #[command(flatten)]
+        markers: Markers,
+    },
+    /// Writes $state, $actions and $invariants as TLA+, to stdout, or with --out to a .tla file and
+    /// the .cfg file its model checker TLC reads beside it.
+    #[command(
+        override_usage = "scrusted-yaml export tla <FILE> [--out name.tla] [--var NAME=value]... [--vars file] [--markers sh,mdq] [--computed task]"
+    )]
+    Export {
+        /// The format, `tla`, and the file.
+        args: Vec<String>,
+        /// The .tla file to write, with its .cfg beside it; stdout when left out.
+        #[arg(long)]
+        out: Option<String>,
+        /// Variables from a YAML or JSON file; their values are written into the module.
+        #[arg(long)]
+        vars: Option<String>,
+        /// One variable, as text: NAME=value.
+        #[arg(long = "var")]
+        var: Vec<String>,
         #[command(flatten)]
         markers: Markers,
     },
@@ -141,7 +162,91 @@ fn read_vars(path: &str) -> Result<Value, String> {
     scrusted_yaml::reader::parse_data(&text, path).map_err(|p| format!("cannot read --vars {path}:\n{}", fail(&p)))
 }
 
-fn run(cli: Cli) -> Result<bool, String> {
+/// Why a command did not run to its end.
+enum Failure {
+    /// The exit code is 1: a file or a value is wrong.
+    Failed(String),
+    /// The exit code is 2: the command was called wrongly.
+    Usage(String),
+}
+
+impl From<String> for Failure {
+    fn from(message: String) -> Self {
+        Failure::Failed(message)
+    }
+}
+
+/// The variables of `--vars`, then each `--var NAME=value` over them. Values of `--var` are text.
+fn variables(vars: Option<String>, var: Vec<String>) -> Result<scrusted_yaml::Map, String> {
+    let mut values = scrusted_yaml::Map::new();
+    if let Some(path) = vars {
+        match read_vars(&path)? {
+            Value::Map(m) => values.extend(m.iter().map(|(k, v)| (k.clone(), v.clone()))),
+            Value::Null => {}
+            _ => return Err(format!("--vars {path} must hold a map of variables")),
+        }
+    }
+    for pair in var {
+        let Some((name, value)) = pair.split_once('=').filter(|(n, _)| !n.is_empty()) else {
+            return Err(format!("--var takes NAME=value, not \"{pair}\""));
+        };
+        values.insert(name.into(), Value::from(value));
+    }
+    Ok(values)
+}
+
+/// `export tla`: the model as a TLA+ module and the configuration of TLC.
+fn export(args: Vec<String>, out: Option<String>, vars: Option<String>, var: Vec<String>, markers: Markers) -> Result<bool, Failure> {
+    let file = match args.as_slice() {
+        [] => return Err(Failure::Usage("export needs a format: tla".into())),
+        [format, ..] if format != "tla" => {
+            return Err(Failure::Usage(format!("export does not know the format \"{format}\"; it writes tla")));
+        }
+        [_, file] => file.clone(),
+        _ => return Err(Failure::Usage("export tla takes one file".into())),
+    };
+    let name = match &out {
+        None => None,
+        Some(out) => {
+            let base = Path::new(out).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+            match base.strip_suffix(".tla") {
+                Some(name) if scrusted_yaml::TlaSpec::is_name(name) => Some(name.to_string()),
+                _ => {
+                    return Err(Failure::Usage(format!(
+                        "--out names a .tla file with letters, digits and _, starting with a letter: TLA+ names the module by its file; not \"{out}\""
+                    )));
+                }
+            }
+        }
+    };
+    let values = variables(vars, var).map_err(Failure::Usage)?;
+    let doc = library(&markers).load(&file).map_err(|e| fail(e.problems()))?;
+    let model = doc.model(&values, &ResolveOptions::default()).map_err(|e| fail(&e.problems))?;
+    let spec = model.tla(name.as_deref()).map_err(|e| fail(&e.problems))?;
+    let Some(out) = out else {
+        // TLA+ reads nothing after the end of a module, so one output can hold both files.
+        println!(
+            "{}\nSave the module as {name}.tla, and this as {name}.cfg beside it, for TLC:\n\n{}",
+            spec.module,
+            spec.config.trim_end(),
+            name = spec.name
+        );
+        return Ok(true);
+    };
+    let config = format!("{}.cfg", out.strip_suffix(".tla").unwrap_or(&out));
+    let write = |path: &str, text: &str| -> Result<(), String> {
+        if let Some(parent) = Path::new(path).parent().filter(|p| !p.as_os_str().is_empty()) {
+            std::fs::create_dir_all(parent).map_err(|e| format!("error    {path}  cannot write the file: {e}"))?;
+        }
+        std::fs::write(path, text).map_err(|e| format!("error    {path}  cannot write the file: {e}"))
+    };
+    write(&out, &spec.module)?;
+    write(&config, &spec.config)?;
+    println!("wrote    {out}\nwrote    {config}");
+    Ok(true)
+}
+
+fn run(cli: Cli) -> Result<bool, Failure> {
     match cli.command {
         Command::Validate { files, markers } => {
             let lib = library(&markers);
@@ -173,7 +278,8 @@ fn run(cli: Cli) -> Result<bool, String> {
                         }
                         for result in results {
                             ok &= result.passed();
-                            println!("{}     {file}  {}", if result.passed() { "pass" } else { "FAIL" }, result.about);
+                            let cases = if result.cases > 1 { format!(" ({} {})", result.cases, result.unit) } else { String::new() };
+                            println!("{}     {file}  {}{cases}", if result.passed() { "pass" } else { "FAIL" }, result.about);
                             for failure in &result.failures {
                                 println!("           {failure}");
                             }
@@ -183,21 +289,9 @@ fn run(cli: Cli) -> Result<bool, String> {
             }
             Ok(ok)
         }
+        Command::Export { args, out, vars, var, markers } => export(args, out, vars, var, markers),
         Command::Resolve { file, vars, var, json, markers } => {
-            let mut values = scrusted_yaml::Map::new();
-            if let Some(path) = vars {
-                match read_vars(&path)? {
-                    Value::Map(m) => values.extend(m.iter().map(|(k, v)| (k.clone(), v.clone()))),
-                    Value::Null => {}
-                    _ => return Err(format!("--vars {path} must hold a map of variables")),
-                }
-            }
-            for pair in var {
-                let Some((name, value)) = pair.split_once('=').filter(|(n, _)| !n.is_empty()) else {
-                    return Err(format!("--var takes NAME=value, not \"{pair}\""));
-                };
-                values.insert(name.into(), Value::from(value));
-            }
+            let values = variables(vars, var)?;
             let doc = library(&markers).load(&file).map_err(|e| fail(e.problems()))?;
             let value = doc.resolve(&values, &ResolveOptions::default()).map_err(|e| fail(&e.problems))?;
             if json {
@@ -219,7 +313,7 @@ fn run(cli: Cli) -> Result<bool, String> {
                     print!("{code}");
                     Ok(true)
                 }
-                None => Err(format!("{file} has no $schema and no $dsl with one")),
+                None => Err(Failure::Failed(format!("{file} has no $schema and no $dsl with one"))),
             }
         }
         Command::Skill { install } => {
@@ -258,9 +352,15 @@ fn main() -> ExitCode {
     match run(cli) {
         Ok(true) => ExitCode::SUCCESS,
         Ok(false) => ExitCode::from(1),
-        Err(message) => {
+        Err(Failure::Failed(message)) => {
             eprintln!("{message}");
             ExitCode::from(1)
+        }
+        Err(Failure::Usage(message)) => {
+            eprintln!(
+                "error: {message}\n\nUsage: scrusted-yaml export tla <FILE> [--out name.tla] [--var NAME=value]... [--vars file] [--markers sh,mdq] [--computed task]\n\nFor more information, try '--help'."
+            );
+            ExitCode::from(2)
         }
     }
 }

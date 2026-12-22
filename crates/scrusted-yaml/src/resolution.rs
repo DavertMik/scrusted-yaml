@@ -71,6 +71,10 @@ pub struct Resolution<'d> {
     check_rules: std::cell::Cell<bool>,
     data: Rc<Vec<EntryId>>,
     targets: RefCell<HashMap<TargetKey, Target>>,
+    /// The fields of `$state` as formulas read them.
+    state: Map,
+    /// The variables the formulas computed so far read, by name, in the order read.
+    vars_read: RefCell<indexmap::IndexSet<String>>,
 }
 
 fn problem(at: Place, message: impl Into<String>) -> Fail {
@@ -102,6 +106,17 @@ struct FileEnv<'r, 'd> {
 impl<'d> Resolution<'d> {
     /// Checks the variables and functions; computes nothing yet.
     pub fn new(doc: &'d DocInner, input: &Map, functions: &'d HostFunctions, options: EvalOptions) -> R<Resolution<'d>> {
+        Resolution::in_state(doc, input, functions, options, None)
+    }
+
+    /// The same, with formulas reading `state.NAME` from a state: the defaults of `$state` when None.
+    pub fn in_state(
+        doc: &'d DocInner,
+        input: &Map,
+        functions: &'d HostFunctions,
+        options: EvalOptions,
+        state: Option<&Map>,
+    ) -> R<Resolution<'d>> {
         let scope = Scope { model: &doc.model, shapes: &doc.checked.shapes };
         let vv = doc.model.variables.values(input);
         let tree = &doc.model.tree;
@@ -113,6 +128,11 @@ impl<'d> Resolution<'d> {
         }
         if !vv.mismatches.is_empty() {
             return Err(problem(at("$vars"), vv.mismatches.join("; ")));
+        }
+        let state = state.cloned().unwrap_or_else(|| doc.model.start());
+        let misfits = doc.model.misfits(&state);
+        if !misfits.is_empty() {
+            return Err(problem(at("$state"), misfits.join("; ")));
         }
         let mut wrong = Vec::new();
         for name in doc.model.hosted.keys() {
@@ -143,6 +163,8 @@ impl<'d> Resolution<'d> {
             check_rules: std::cell::Cell::new(true),
             data: Rc::new(doc.model.data()),
             targets: Default::default(),
+            state,
+            vars_read: Default::default(),
         })
     }
 
@@ -170,6 +192,16 @@ impl<'d> Resolution<'d> {
         // a second pass, all cached: marked values that a formula read hold what was read
         self.check_rules.set(false);
         self.output(root, 0)
+    }
+
+    /// One node computed on its own, such as the `when!` of an action or the `set` of one.
+    pub fn part(&self, node: NodeId) -> R<Value> {
+        self.output(node, 0)
+    }
+
+    /// The variables the formulas computed so far read, in the order first read.
+    pub fn vars_read(&self) -> Vec<String> {
+        self.vars_read.borrow().iter().cloned().collect()
     }
 
     /// The file as a formula of another file sees it.
@@ -665,8 +697,18 @@ impl<'d> Resolution<'d> {
         };
         Ok(match target {
             Target::Vars => match path.first() {
-                Some(name) => Some((self.vars.get(&**name).cloned().unwrap_or(Value::Null), 1)),
-                None => Some((Value::from(self.vars.clone()), 0)),
+                Some(name) => {
+                    self.vars_read.borrow_mut().insert(name.to_string());
+                    Some((self.vars.get(&**name).cloned().unwrap_or(Value::Null), 1))
+                }
+                None => {
+                    self.vars_read.borrow_mut().extend(self.vars.keys().map(|k| k.to_string()));
+                    Some((Value::from(self.vars.clone()), 0))
+                }
+            },
+            Target::State => match path.first() {
+                Some(name) => Some((self.state.get(&**name).cloned().unwrap_or(Value::Null), 1)),
+                None => Some((Value::from(self.state.clone()), 0)),
             },
             Target::Each(owner) => Some((self.given(owner, frame), 0)),
             Target::Given => Some((Value::Null, 0)),

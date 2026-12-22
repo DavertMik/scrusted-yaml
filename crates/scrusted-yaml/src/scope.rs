@@ -44,6 +44,8 @@ pub enum Target {
     Builtin,
     /// `vars`
     Vars,
+    /// `state`: the fields of `$state`, in a file that has it.
+    State,
     /// The `$as` name of a `$each!` item.
     Each(NodeId),
     /// A name a schema says the application supplies (`with`).
@@ -126,6 +128,9 @@ impl Scope<'_> {
         if &*r.head == "vars" {
             return Target::Vars;
         }
+        if &*r.head == "state" && self.model.has_state() {
+            return Target::State;
+        }
         let replaced = chain.clone().find_map(|n| tree.node(n).entry.and_then(|e| tree.entry(e).base));
         if &*r.head == "base"
             && let Some(b) = replaced
@@ -151,6 +156,9 @@ impl Scope<'_> {
     pub fn resolve_root(&self, r: &Reference) -> Target {
         if &*r.head == "vars" {
             return Target::Vars;
+        }
+        if &*r.head == "state" && self.model.has_state() {
+            return Target::State;
         }
         if r.call
             && let Some(t) = self.callable(&r.head, true)
@@ -212,6 +220,9 @@ impl Scope<'_> {
     pub fn names(&self, reader: NodeId) -> Vec<String> {
         let tree = self.tree();
         let mut out = vec!["vars".to_string()];
+        if self.model.has_state() {
+            out.push("state".to_string());
+        }
         for map in self.maps(reader) {
             for e in tree.entries_of(map) {
                 let entry = tree.entry(*e);

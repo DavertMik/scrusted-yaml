@@ -1,6 +1,6 @@
 ---
 name: scrusted-yaml
-description: Write and check scripted-yaml rule files for a Rust application that uses the scrusted-yaml crate - YAML with marked formulas (`key!:` in FEEL), `{{ }}` in text, application markers (`run!job:`) and `$` keywords ($vars, $value, $functions, $import, $if, $each, $when, $schema, $dsl, $extends, $tests). Use when creating, editing, reviewing or debugging such a file (rate limits, validation rules, policies, prices, state machines, menus), when reading one from Rust with `resolve_as`, or when `scrusted-yaml validate` or a refused live reload reports a problem.
+description: Write and check scripted-yaml rule files for a Rust application that uses the scrusted-yaml crate - YAML with marked formulas (`key!:` in FEEL), `{{ }}` in text, application markers (`run!job:`) and `$` keywords ($vars, $value, $functions, $import, $if, $each, $when, $schema, $dsl, $extends, $tests with examples and properties, formal specs with $state, $actions, $invariants and export to TLA+). Use when creating, editing, reviewing or debugging such a file (rate limits, validation rules, policies, prices, state machines, menus), when reading one from Rust with `resolve_as`, when `scrusted-yaml validate`, `test` or a refused live reload reports a problem, or when adding these checks to `cargo test` or CI.
 ---
 
 # scrusted-yaml
@@ -181,6 +181,11 @@ $tests:
 - **`$tests`**: `vars` in, `expect` out, as paths. Write one per branch of the rule. Run them with
   `scrusted-yaml test`; a live server registered with `.run_tests(true)` runs them before every
   reload, so a change that breaks a test never goes live.
+  What must hold for EVERY input is a property: `holds!:` a formula that must be true; `for: all` tries
+  every value of the variables it reads. Write properties too, and read `properties.md` beside this
+  skill first (`examples/card.yml`). For rules about the order of events (`$state`, `$actions`,
+  `$invariants`), read `formal-specs.md` beside it. To run any of these in `cargo test` or CI, read
+  `pipeline.md` beside it.
 - **Style**: block YAML, one key per line, list items as block maps (`- name: …` with the other keys
   under it), never `- { a: 1, b: 2 }`. Short inline maps are fine inside `$vars`.
 
@@ -306,13 +311,15 @@ scrusted-yaml test <file>... [--markers job]
 scrusted-yaml resolve <file> [--var NAME=value]... [--vars vars.yml] [--json] [--markers job]
 scrusted-yaml merged <file>
 scrusted-yaml types <file>
+scrusted-yaml export tla <file> [--out name.tla] [--var NAME=value]... [--vars vars.yml]
 ```
 
 1. `validate` prints `ok` and the file, or one line per problem: severity, `file:line`, key,
    message. The exit code is 1 when there is an error. Name the markers the files use:
    `--markers job`. Use `--strict` when the server is built with `.strict(true)`.
 2. Fix every error. Fix warnings too, unless the variable really comes from outside undeclared.
-3. `test` prints `pass` or `FAIL` per `$tests` entry.
+3. `test` prints `pass` or `FAIL` per `$tests` entry, with `(N cases)` for a property, and one line
+   per invariant with `(N states)` for a formal spec.
 4. `resolve` prints the file with every formula computed for the variables you pass. `--var` gives
    text; a number or a list goes in a `--vars` file. Use it to see that conditions give true or
    false, not null.

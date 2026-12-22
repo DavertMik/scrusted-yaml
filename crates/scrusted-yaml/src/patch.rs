@@ -4,7 +4,7 @@ use crate::node::{EntryId, KeyKind, NodeId, NodeKind, Tree, js_string};
 use crate::problem::Problems;
 
 /// Keys of a patch's top level that are merged into the base, entry by entry.
-const MERGED: &[&str] = &["$vars", "$functions", "$import", "$tests", "$schema"];
+const MERGED: &[&str] = &["$vars", "$functions", "$import", "$tests", "$schema", "$state", "$actions", "$invariants"];
 /// Keys of a patch's top level that replace the base's.
 const REPLACED: &[&str] = &["$dsl"];
 

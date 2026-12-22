@@ -1,0 +1,42 @@
+# The life of an order, as a formal spec: what it can be, what can happen to it, and what must never break.
+# A test follows it on the state machine of order-states.yml, event by event.
+$state:
+  status:  { default: draft, values: [draft, paid, shipped, delivered, cancelled, refunded] }
+  charged: { type: boolean, default: false, about: The customer paid. }
+  refunds: { type: integer, default: 0, min: 0, max: 2, about: How many times money went back. }
+
+$actions:
+  pay:
+    when!: state.status = "draft"
+    set:
+      status: paid
+      charged: true
+  ship:
+    when!: state.status = "paid"
+    set:
+      status: shipped
+  deliver:
+    when!: state.status = "shipped"
+    set:
+      status: delivered
+  cancel:
+    when!: state.status in ["draft", "paid"]
+    set:
+      status!: if state.charged then "refunded" else "cancelled"
+      refunds!: if state.charged then state.refunds + 1 else state.refunds
+  return:
+    when!: state.status = "shipped"
+    set:
+      status: refunded
+      refunds!: state.refunds + 1
+
+$invariants:
+  paid_before_shipping:
+    rule: Nothing ships before it is paid
+    holds!: not(state.status in ["shipped", "delivered"]) or state.charged
+  refund_once:
+    rule: Money goes back at most once
+    holds!: state.refunds <= 1
+  refund_needs_payment:
+    rule: Only money that was taken goes back
+    holds!: state.refunds = 0 or state.charged

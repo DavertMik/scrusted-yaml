@@ -1,0 +1,23 @@
+# A payment, as a formal spec: what it can be, what can happen to it, and what must never break.
+$state:
+  status:      { default: pending, values: [pending, paid, refunded] }
+  settlements: { type: integer, default: 0, min: 0, max: 3, about: How many times money was taken. }
+
+$actions:
+  settle:
+    when!: state.status = "pending"
+    set:
+      status: paid
+      settlements!: state.settlements + 1
+  refund:
+    when!: state.status = "paid"
+    set:
+      status: refunded
+
+$invariants:
+  settled_once:
+    rule: A payment is settled at most once
+    holds!: state.settlements <= 1
+  refund_needs_payment:
+    rule: Only a settled payment is refunded
+    holds!: state.status != "refunded" or state.settlements > 0
