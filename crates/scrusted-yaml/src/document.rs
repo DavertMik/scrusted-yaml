@@ -50,16 +50,52 @@ impl MarkedKey {
     }
 }
 
-/// The result of one test of `$tests`.
+/// The result of one test of `$tests`, or of one invariant checked in every reachable state.
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 pub struct TestResult {
     /// What the test says it checks.
     pub about: String,
     /// One line per expectation that did not hold.
     pub failures: Vec<String>,
+    /// How many combinations of variables the test tried (1 without `for`), or how many states an
+    /// invariant was checked in.
+    pub cases: usize,
+    /// What `cases` counts.
+    pub unit: CaseUnit,
+}
+
+/// What [`TestResult::cases`] counts.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum CaseUnit {
+    /// Combinations of variables of a test of `$tests`.
+    Cases,
+    /// States of a model an invariant or the actions were checked in.
+    States,
+}
+
+impl CaseUnit {
+    /// The word: `cases` or `states`.
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            CaseUnit::Cases => "cases",
+            CaseUnit::States => "states",
+        }
+    }
+}
+
+impl std::fmt::Display for CaseUnit {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
 }
 
 impl TestResult {
+    /// A result of one case.
+    pub fn new(about: impl Into<String>, failures: Vec<String>) -> TestResult {
+        TestResult { about: about.into(), failures, cases: 1, unit: CaseUnit::Cases }
+    }
+
     /// True when every expectation held.
     pub fn passed(&self) -> bool {
         self.failures.is_empty()
@@ -77,6 +113,8 @@ pub struct ResolveOptions {
     pub strict_nulls: bool,
     /// The limits of SPEC 7.
     pub limits: scrusted_feel::Limits,
+    /// The state formulas read as `state.NAME`: every field of `$state`. The defaults when None.
+    pub state: Option<Map>,
 }
 
 impl ResolveOptions {
@@ -89,6 +127,12 @@ impl ResolveOptions {
     /// Sets the functions.
     pub fn functions(mut self, functions: crate::api::Functions) -> Self {
         self.functions = functions;
+        self
+    }
+
+    /// Sets the state formulas read as `state.NAME`.
+    pub fn state(mut self, state: impl Into<Map>) -> Self {
+        self.state = Some(state.into());
         self
     }
 
@@ -318,9 +362,20 @@ impl Document {
     /// All variables in, all values out (SPEC 5.5).
     pub fn resolve(&self, vars: &(impl crate::api::AsVars + ?Sized), options: &ResolveOptions) -> Result<Value, ResolveError> {
         let vars = vars.as_vars();
-        let resolution = Resolution::new(&self.inner, vars, &options.functions.0, options.eval_options())
+        let resolution = Resolution::in_state(&self.inner, vars, &options.functions.0, options.eval_options(), options.state.as_ref())
             .map_err(|p| ResolveError { problems: vec![*p] })?;
         resolution.run().map_err(|p| ResolveError { problems: vec![*p] })
+    }
+
+    /// The formal part of the file: `$state`, `$actions` and `$invariants` (SPEC 4.13). With it a
+    /// test walks the application and the file side by side. `vars` and `options` are those of
+    /// `resolve`; `options.state` is not used.
+    pub fn model(&self, vars: &(impl crate::api::AsVars + ?Sized), options: &ResolveOptions) -> Result<crate::model::Model, ResolveError> {
+        if !self.inner.model.has_state() {
+            let message = format!("{} has no $state, so it has no model", self.file());
+            return Err(ResolveError { problems: vec![crate::model::whole_file(self.file(), message)] });
+        }
+        Ok(crate::model::Model::new(self.clone(), vars.as_vars().clone(), options.clone()))
     }
 
     /// Resolves into any `Deserialize` type: `$value` maps with `#[serde(rename = "$value")]`.
@@ -348,39 +403,31 @@ impl Document {
         resolution.view().map_err(|p| vec![*p])
     }
 
-    /// Runs the file's `$tests` (SPEC 4.8).
+    /// Runs the file's `$tests` (SPEC 4.8): examples with `expect`, and properties with `holds!`
+    /// and `for`. A file with `$actions` or `$invariants` is also explored: one result per invariant,
+    /// checked in every reachable state, and one for the actions (SPEC 4.13).
     pub fn test(&self, options: &ResolveOptions) -> Vec<TestResult> {
-        let tests = self.inner.model.tests();
-        tests
+        let model = &self.inner.model;
+        let resolve = |vars: &Map| Resolution::new(&self.inner, vars, &options.functions.0, options.eval_options());
+        let mut results: Vec<TestResult> = model
+            .tests()
             .iter()
             .enumerate()
             .map(|(index, test)| {
-                let get = |k: &str| test.as_map().and_then(|m| m.get(k)).cloned().unwrap_or(Value::Null);
-                let about = get("about").as_str().map(str::to_string).unwrap_or_else(|| format!("test {}", index + 1));
-                let vars = get("vars").as_map().cloned().unwrap_or_default();
-                let expect = get("expect").as_map().cloned().unwrap_or_default();
-                let mut failures = Vec::new();
-                match Resolution::new(&self.inner, &vars, &options.functions.0, options.eval_options()) {
-                    Err(p) => failures.push(p.to_string()),
-                    Ok(resolution) => match resolution.run() {
-                        Err(p) => failures.push(p.to_string()),
-                        Ok(_) => {
-                            for (path, expected) in expect.iter() {
-                                match resolution.probe(path) {
-                                    Ok(actual) => {
-                                        if actual.feel_eq(expected) != Some(true) {
-                                            failures.push(format!("{path}: expected {}, got {}", show(expected), show(&actual)));
-                                        }
-                                    }
-                                    Err(p) => failures.push(p.to_string()),
-                                }
-                            }
-                        }
-                    },
-                }
-                TestResult { about, failures }
+                let spec = test.as_map().cloned().unwrap_or_default();
+                let about = spec.get("about").and_then(|v| v.as_str()).map(str::to_string).unwrap_or_else(|| format!("test {}", index + 1));
+                let outcome = crate::property::Property { spec: &spec, variables: &model.variables, resolve: &resolve }.run();
+                TestResult { about, failures: outcome.failures, cases: outcome.cases, unit: CaseUnit::Cases }
             })
-            .collect()
+            .collect();
+        let root = model.root;
+        if model.tree.get(root, "$actions").is_some() || model.tree.get(root, "$invariants").is_some() {
+            match self.model(&Map::new(), options) {
+                Ok(formal) => results.extend(formal.results()),
+                Err(e) => results.push(TestResult::new("The model", e.problems.iter().map(|p| p.to_string()).collect())),
+            }
+        }
+        results
     }
 
     /// The merged form (SPEC 4.11): one file with the base applied, as data.
@@ -399,13 +446,6 @@ impl Document {
     /// The parsed formula or template of a node, for tools.
     pub fn expressions(&self) -> usize {
         self.inner.checked.expressions.len()
-    }
-}
-
-fn show(v: &Value) -> String {
-    match v {
-        Value::Null => "null".into(),
-        other => scrusted_feel::json::to_json(other).to_string(),
     }
 }
 

@@ -118,3 +118,45 @@ fn inline(value: &Value) -> String {
         other => scalar(other),
     }
 }
+
+/// A value as one line of flow YAML, as the `yaml` package writes it with `collectionStyle: 'flow'`
+/// and `lineWidth: 0`: `{ about: A, vars: { added: true } }`. Text is quoted only where YAML would
+/// read it otherwise.
+pub fn to_flow(value: &Value) -> String {
+    match value {
+        Value::Map(map) if map.is_empty() => "{}".into(),
+        Value::List(items) if items.is_empty() => "[]".into(),
+        Value::Map(map) => {
+            let pairs: Vec<String> = map.iter().map(|(k, v)| format!("{}: {}", flow_text(k), to_flow(v))).collect();
+            format!("{{ {} }}", pairs.join(", "))
+        }
+        Value::List(items) => format!("[ {} ]", items.iter().map(to_flow).collect::<Vec<_>>().join(", ")),
+        Value::String(s) => flow_text(s),
+        other => scalar(other),
+    }
+}
+
+/// Text in a flow collection: plain when YAML reads it back as the same text, else quoted.
+fn flow_text(s: &str) -> String {
+    static NOT_PLAIN: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(
+            r#"^[\n\t ,\[\]{}#&*!|>'"%@`]|^[?-]$|^[?-][ \t]|[\n:][ \t]|[ \t]\n|[\n\t ]#|[\n\t :]$|^(?:%|---|\.\.\.)|[\[\]{},]|\n"#,
+        )
+        .expect("a pattern")
+    });
+    static OTHER_TYPE: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(concat!(
+            r"^(?:~|[Nn]ull|NULL)?$|^(?:[Tt]rue|TRUE|[Ff]alse|FALSE)$|^[-+]?[0-9]+$|^0o[0-7]+$|^0x[0-9a-fA-F]+$",
+            r"|^(?:[-+]?\.(?:inf|Inf|INF)|\.nan|\.NaN|\.NAN)$|^[-+]?(?:\.[0-9]+|[0-9]+(?:\.[0-9]*)?)[eE][-+]?[0-9]+$",
+            r"|^[-+]?(?:\.[0-9]+|[0-9]+\.[0-9]*)$",
+        ))
+        .expect("a pattern")
+    });
+    if !NOT_PLAIN.is_match(s) && !OTHER_TYPE.is_match(s) {
+        return s.to_string();
+    }
+    if s.contains('"') && !s.contains('\'') {
+        return format!("'{s}'");
+    }
+    serde_json::Value::String(s.to_string()).to_string()
+}

@@ -1,0 +1,31 @@
+# What a user may do in a workspace, by plan, role and trial. The application passes the three.
+$vars:
+  plan:  { default: free, values: [free, pro, team] }
+  role:  { default: member, values: [member, admin, owner] }
+  trial: { default: false, about: A free workspace trying the paid features. }
+
+paid!: vars.plan != "free" or vars.trial
+manager!: vars.role in ["admin", "owner"]
+
+can:
+  export!: paid
+  invite!: manager and vars.plan = "team"
+  billing!: vars.role = "owner"
+
+menu:
+  - id: export
+    $if!: can.export
+  - id: invite
+    $if!: can.invite
+  - id: billing
+    $if!: can.billing
+  - id: upgrade
+    $if!: vars.plan = "free"
+
+$tests:
+  - { about: A free member sees only Upgrade, vars: {}, expect: { menu.id: [upgrade] } }
+  - { about: A team owner sees everything but Upgrade, vars: { plan: team, role: owner }, expect: { menu.id: [export, invite, billing] } }
+  - { about: Only a manager invites, for: all, holds!: not(can.invite) or manager }
+  - { about: Billing is for the owner alone, for: all, holds!: 'list contains(menu.id, "billing") = (vars.role = "owner")' }
+  - { about: Upgrade shows exactly on the free plan, for: all, holds!: 'list contains(menu.id, "upgrade") = (vars.plan = "free")' }
+  - { about: Every item in the menu is allowed, for: all, holds!: 'every item in menu satisfies item.id = "upgrade" or get value(can, item.id)' }

@@ -1,0 +1,15 @@
+$vars:
+  added: { default: false }
+  needs_auth: { default: false }
+
+actions:
+  - id: connected
+    $if!: vars.added
+  - id: sign_in
+    $if!: vars.added and vars.needs_auth
+  - id: connect
+
+$tests:
+  - about: A service that needs a sign-in asks for it first
+    for: all
+    holds!: not(vars.added and vars.needs_auth) or actions[1].id = "sign_in"

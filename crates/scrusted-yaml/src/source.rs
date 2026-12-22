@@ -3,7 +3,8 @@
 
 use indexmap::IndexMap;
 use regex::Regex;
-use scrusted_feel::Value;
+use rust_decimal::Decimal;
+use scrusted_feel::{Map, Value};
 use std::sync::Arc;
 
 use crate::files::Files;
@@ -14,7 +15,8 @@ use crate::schema::Schema;
 use crate::{merged, reader};
 
 /// `$` keys that are words of the language at the top of a file, not data.
-pub const ROOT_KEYWORDS: &[&str] = &["$vars", "$functions", "$import", "$schema", "$dsl", "$extends", "$tests"];
+pub const ROOT_KEYWORDS: &[&str] =
+    &["$vars", "$functions", "$import", "$schema", "$dsl", "$extends", "$tests", "$state", "$actions", "$invariants"];
 
 /// What the application hands over: text, or data already parsed (front matter).
 #[derive(Debug, Clone)]
@@ -25,7 +27,7 @@ pub enum Input {
     Data(Value),
 }
 
-/// One variable a file declares under `$vars` (SPEC 4.5).
+/// One variable a file declares under `$vars` (SPEC 4.5), or one field of `$state` (SPEC 4.13).
 #[derive(Debug, Clone, PartialEq)]
 pub struct Variable {
     /// Its name.
@@ -42,6 +44,24 @@ pub struct Variable {
     pub about: Option<String>,
     /// `default`
     pub default: Option<Value>,
+    /// `values`: the only values it may take. A property of `$tests` tries each.
+    pub values: Option<Vec<Value>>,
+    /// `min`: the least number it may be.
+    pub min: Option<Decimal>,
+    /// `max`: the greatest number it may be.
+    pub max: Option<Decimal>,
+    /// What a problem calls it: "variable", or "field" for `$state`.
+    pub(crate) noun: &'static str,
+}
+
+/// Equal as JavaScript's `===` says for the values of a YAML file: null is null.
+pub(crate) fn identical(a: &Value, b: &Value) -> bool {
+    (a.is_null() && b.is_null()) || a.same(b)
+}
+
+/// A value as `JSON.stringify` writes it in a message: keys in the order they have.
+pub(crate) fn json_text(v: &Value) -> String {
+    serde_json::to_string(v).unwrap_or_else(|_| scrusted_feel::json::to_json(v).to_string())
 }
 
 impl Variable {
@@ -50,33 +70,115 @@ impl Variable {
         !self.optional && self.default.is_none()
     }
 
-    /// Why a value does not fit the declared type.
+    /// Why a value does not fit what is declared: `values`, `type`, `min` and `max`.
     pub fn mismatch(&self, value: &Value) -> Option<String> {
         if value.is_null() {
             return None;
         }
-        let fits = match self.ty.as_deref()? {
-            "text" => matches!(value, Value::String(_)),
-            "number" => matches!(value, Value::Number(_)),
-            "boolean" => matches!(value, Value::Bool(_)),
-            "list" => matches!(value, Value::List(_)),
-            _ => return None,
-        };
-        if fits {
-            None
-        } else {
-            Some(format!("variable \"{}\" must be a {}; variables are not converted", self.name, self.ty.as_deref().unwrap_or("")))
+        let noun = self.noun;
+        let name = &self.name;
+        if let Some(values) = &self.values
+            && !values.iter().any(|known| identical(known, value))
+        {
+            let known: Vec<String> = values.iter().map(json_text).collect();
+            return Some(format!("{noun} \"{name}\" is one of {}; it is {}", known.join(", "), json_text(value)));
         }
+        if let Some(ty) = self.ty.as_deref() {
+            let fits = match ty {
+                "text" => Some(matches!(value, Value::String(_))),
+                "number" => Some(matches!(value, Value::Number(_))),
+                "integer" => Some(matches!(value, Value::Number(n) if n.fract().is_zero())),
+                "boolean" => Some(matches!(value, Value::Bool(_))),
+                "list" => Some(matches!(value, Value::List(_))),
+                _ => None,
+            };
+            if fits == Some(false) {
+                let article = if ty == "integer" { "an" } else { "a" };
+                return Some(format!("{noun} \"{name}\" must be {article} {ty}; {noun}s are not converted"));
+            }
+        }
+        let Value::Number(n) = value else { return None };
+        let number = |d: &Decimal| scrusted_feel::value::format_number(d);
+        if let Some(min) = &self.min
+            && n < min
+        {
+            return Some(format!("{noun} \"{name}\" is at least {}; it is {}", number(min), number(n)));
+        }
+        if let Some(max) = &self.max
+            && n > max
+        {
+            return Some(format!("{noun} \"{name}\" is at most {}; it is {}", number(max), number(n)));
+        }
+        None
+    }
+
+    /// The values a property of `$tests` tries, the default first: `values` when listed, false and
+    /// true for a boolean, empty and its name for text, 0 and 1 for a number, or what `min` and `max`
+    /// allow. None when nothing tells.
+    pub fn domain(&self) -> Option<Vec<Value>> {
+        let kind = match (&self.ty, &self.default) {
+            (Some(ty), _) => Some(ty.as_str()),
+            (None, Some(Value::String(_))) => Some("text"),
+            (None, Some(Value::Number(_))) => Some("number"),
+            (None, Some(Value::Bool(_))) => Some("boolean"),
+            _ => None,
+        };
+        let more: Vec<Value> = if let Some(values) = &self.values {
+            values.clone()
+        } else {
+            match kind {
+                Some("boolean") => vec![Value::Bool(false), Value::Bool(true)],
+                Some("text") => vec![Value::from(""), Value::from(self.name.as_str())],
+                Some(kind @ ("number" | "integer")) => self.numbers(kind == "integer"),
+                _ => return None,
+            }
+        };
+        let mut domain: Vec<Value> = Vec::new();
+        for value in self.default.iter().cloned().chain(more) {
+            let blank = |known: &Value| (known.as_str() == Some("") && value.is_null()) || (known.is_null() && value.as_str() == Some(""));
+            if !domain.iter().any(|known| identical(known, &value) || blank(known)) {
+                domain.push(value);
+            }
+        }
+        Some(domain)
+    }
+
+    /// 0 and 1, or what `min` and `max` allow: each integer of a range of up to 100, else its two ends.
+    fn numbers(&self, integer: bool) -> Vec<Value> {
+        if self.min.is_none() && self.max.is_none() {
+            return vec![Value::from(0), Value::from(1)];
+        }
+        let low = self.min.unwrap_or_else(|| Decimal::ZERO.min(self.max.unwrap_or(Decimal::ONE) - Decimal::ONE));
+        let high = self.max.unwrap_or_else(|| Decimal::ONE.max(low + Decimal::ONE));
+        if integer && high - low <= Decimal::from(100) {
+            let mut out = Vec::new();
+            let mut at = low;
+            while at <= high {
+                out.push(Value::Number(at.normalize()));
+                at += Decimal::ONE;
+            }
+            return out;
+        }
+        vec![Value::Number(low.normalize()), Value::Number(high.normalize())]
     }
 }
 
-/// The inputs of a file: what `$vars` declares, and the names a DSL makes known.
-#[derive(Debug, Clone, Default)]
+/// The inputs of a file: what `$vars` declares, and the names a DSL makes known. The fields of
+/// `$state` are read the same way.
+#[derive(Debug, Clone)]
 pub struct Variables {
     /// Declared variables, in order.
     pub declared: IndexMap<String, Variable>,
     patterns: Vec<Regex>,
     known: Vec<String>,
+    keyword: &'static str,
+    noun: &'static str,
+}
+
+impl Default for Variables {
+    fn default() -> Self {
+        Variables { declared: IndexMap::new(), patterns: Vec::new(), known: Vec::new(), keyword: "$vars", noun: "variable" }
+    }
 }
 
 /// The values of the variables for one resolve, and what is wrong with them.
@@ -90,11 +192,17 @@ pub struct VarValues {
 }
 
 impl Variables {
+    /// The fields of `$state`: read as variables are, and called fields in problems.
+    pub fn state() -> Variables {
+        Variables { keyword: "$state", noun: "field", ..Variables::default() }
+    }
+
     /// Reads a `$vars` map. With `for_checking`, the names only become known.
     pub fn add(&mut self, tree: &Tree, node: Option<NodeId>, problems: &mut Problems, for_checking: bool) {
         let Some(node) = node else { return };
+        let (keyword, noun) = (self.keyword, self.noun);
         if !tree.is_map(node) {
-            problems.error(&tree.place(node), "$vars must be a map of variable names");
+            problems.error(&tree.place(node), format!("{keyword} must be a map of {noun} names"));
             return;
         }
         for e in tree.entries_of(node) {
@@ -112,7 +220,7 @@ impl Variables {
                 if !settings.is_null() && !tree.is_map(entry.value) {
                     problems.error(
                         &tree.place(entry.value),
-                        format!("variable \"{name}\" is declared with a map: {{ default: …, optional: true }}"),
+                        format!("{noun} \"{name}\" is declared with a map: {{ default: …, optional: true }}"),
                     );
                     continue;
                 }
@@ -126,6 +234,10 @@ impl Variables {
                     ty: text("type"),
                     about: text("about"),
                     default: settings.as_map().and_then(|m| m.get("default")).filter(|v| !v.is_null()).cloned(),
+                    values: get("values").and_then(|v| v.as_list().map(<[Value]>::to_vec)),
+                    min: get("min").and_then(|v| v.as_number()),
+                    max: get("max").and_then(|v| v.as_number()),
+                    noun,
                 };
                 self.declared.insert(name, variable);
             }
@@ -232,6 +344,8 @@ pub struct Model {
     pub root: NodeId,
     /// `$vars`, and the names its DSL makes known.
     pub variables: Variables,
+    /// The fields of `$state`.
+    pub state: Variables,
     /// `$functions` with a formula, by name.
     pub functions: IndexMap<String, EntryId>,
     /// The FEEL text of a function whose parameters are in its key.
@@ -254,6 +368,26 @@ impl Model {
     /// The entries that are the file's data: everything but the top keywords.
     pub fn data(&self) -> Vec<EntryId> {
         self.tree.entries_of(self.root).iter().copied().filter(|e| !ROOT_KEYWORDS.contains(&&*self.tree.entry(*e).key.name)).collect()
+    }
+
+    /// True when the file has `$state`: a formal spec, read as `state.NAME`.
+    pub fn has_state(&self) -> bool {
+        self.tree.get(self.root, "$state").is_some()
+    }
+
+    /// The state a model starts in: the default of each field of `$state`.
+    pub fn start(&self) -> Map {
+        self.state.declared.values().map(|f| (f.name.as_str().into(), f.default.clone().unwrap_or(Value::Null))).collect()
+    }
+
+    /// What is wrong with a state: a field missing, unknown, or outside what `$state` allows.
+    pub fn misfits(&self, state: &Map) -> Vec<String> {
+        let fields = &self.state.declared;
+        let mut out: Vec<String> =
+            fields.keys().filter(|name| !state.contains_key(name.as_str())).map(|name| format!("the state has no \"{name}\"")).collect();
+        out.extend(state.keys().filter(|name| !fields.contains_key(&***name)).map(|name| format!("\"{name}\" is not a field of $state")));
+        out.extend(fields.values().filter_map(|f| f.mismatch(state.get(f.name.as_str()).unwrap_or(&Value::Null))));
+        out
     }
 
     /// `$tests` as plain data.
@@ -387,6 +521,7 @@ impl Loader<'_> {
             tree,
             root,
             variables: Variables::default(),
+            state: Variables::state(),
             functions: IndexMap::new(),
             function_text: Default::default(),
             hosted: IndexMap::new(),
@@ -395,6 +530,11 @@ impl Loader<'_> {
         };
         let vars = model.tree.get(root, "$vars").map(|e| model.tree.entry(e).value);
         model.variables.add(&model.tree, vars, problems, false);
+        if let Some(state) = model.tree.get(root, "$state").map(|e| model.tree.entry(e).value).filter(|n| model.tree.is_map(*n)) {
+            let mut fields = Variables::state();
+            fields.add(&model.tree, Some(state), problems, false);
+            model.state = fields;
+        }
         model.read_functions(problems);
         model.read_imports(self, problems);
         let dsl = self.read_dsl(&mut model, problems);

@@ -26,14 +26,18 @@ pub mod files;
 pub mod live;
 pub mod marker;
 pub mod merged;
+pub mod model;
+mod model_checker;
 pub mod node;
 pub mod patch;
 pub mod problem;
+mod property;
 pub mod reader;
 pub mod resolution;
 pub mod schema;
 pub mod scope;
 pub mod source;
+pub mod tla;
 pub mod types;
 pub mod yaml_out;
 
@@ -42,12 +46,14 @@ use std::collections::HashSet;
 use std::sync::Arc;
 
 pub use api::{AsVars, FromValue, Functions, HostFunction, IntoValue, Marked, Typed, Vars};
-pub use document::{Data, Document, MarkedKey, ResolveError, ResolveOptions, TestResult};
+pub use document::{CaseUnit, Data, Document, MarkedKey, ResolveError, ResolveOptions, TestResult};
 pub use files::{DiskFiles, Files, MemoryFiles, Source, Templates};
 pub use marker::{MarkerFn, MarkerOutput, Placeholder, placeholder};
+pub use model::{ActionError, Counterexample, Exploration, Model, Path};
 pub use problem::{Problem, Severity};
 pub use scrusted_feel::{self as feel, HostError, HostValue, Limits, Map, Value};
 pub use source::{HostFunctionDecl, Input, Variable};
+pub use tla::{ExportFailed, TlaSpec};
 
 use crate::checker::Checker;
 use crate::files::WithTemplates;

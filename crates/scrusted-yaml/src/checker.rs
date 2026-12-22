@@ -112,6 +112,15 @@ impl<'a> Checker<'a> {
         for e in self.model.functions.values().copied().collect::<Vec<_>>() {
             self.formula(e);
         }
+        for keyword in ["$actions", "$invariants"] {
+            if let Some(e) = self.tree().get(root, keyword)
+                && self.tree().is_map(self.tree().entry(e).value)
+            {
+                let node = self.tree().entry(e).value;
+                self.check_map(node, false);
+            }
+        }
+        crate::model_checker::ModelChecker { model: self.model, problems: self.problems }.run();
         self.check_function_names();
         if self.model.schema.is_some() && !self.model.data().is_empty() {
             let schema = self.model.schema.take();
@@ -412,6 +421,17 @@ impl<'a> Checker<'a> {
                         &at,
                         format!("the variable \"{name}\" is not declared in $vars; it is null unless the application passes it"),
                     );
+                }
+                Some(Ok(()))
+            }
+            Target::State => {
+                if let Some(name) = r.path.first()
+                    && !self.model.state.declared.contains_key(&**name)
+                {
+                    let fields: Vec<String> = self.model.state.declared.keys().cloned().collect();
+                    let message = format!("\"{}\": there is no \"{name}\" in $state{}", r.name(), hint(name, &fields, ""));
+                    let at = self.at(node);
+                    self.problems.error(&at, message);
                 }
                 Some(Ok(()))
             }
